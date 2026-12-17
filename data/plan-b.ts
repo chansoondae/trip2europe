@@ -226,12 +226,10 @@ const hikingDay: Plan = {
     ...(home[4].notes ?? []).filter((note) => !note.includes("좌석을 예약")),
   ],
 };
-/** 로마→파리에서 스위스에 도착한 오후 */
-const grindelwald: Place = { name: "그린델발트 탐방", main: true, text: `아이거 북벽 바로 아래에 있는 산악 마을입니다. ${swissGuide}와 함께 둘러봅니다.` };
-/** 인터라켄에 도착한 오후 */
-const interlakenFree: Place[] = [
+/** 스위스에 도착한 오후. 두 방향이 함께 쓴다. */
+const swissArrival: Place[] = [
+  { name: "그린델발트 탐방", main: true, text: `아이거 북벽 바로 아래에 있는 산악 마을입니다. ${swissGuide}와 함께 둘러봅니다.` },
   { name: swissGuide, text: "오늘부터 모레까지 사흘 동안 함께합니다. 내일은 융프라우 하이킹을 합니다." },
-  { name: "자유 시간", mode: "자유 시간", text: "인터라켄 시내와 회에마테 공원을 각자 둘러봅니다." },
 ];
 
 /** 벤츠 밴 투어는 8박 10일에서는 선택관광이지만 여기서는 요금에 포함한다. */
@@ -344,7 +342,7 @@ const romeToParis: Draft[] = [
     hotel: "interlaken",
     plan: {
       summary: "알프스를 넘어 스위스로 들어갑니다. 오후에는 아이거 아래 마을 그린델발트를 둘러봅니다.",
-      stops: [{ city: "인터라켄", arrive: "밀라노에서 전용 차량으로 약 4시간", places: [grindelwald, interlakenFree[0]] }],
+      stops: [{ city: "인터라켄", arrive: "밀라노에서 전용 차량으로 약 4시간", places: swissArrival }],
       dishes: { 석식: home[3].dishes?.석식 },
       notes: ["호텔은 스위스의 다른 지역으로 바뀔 수 있습니다."],
     },
@@ -447,18 +445,18 @@ const parisToRome: Draft[] = [
   },
   {
     cities: ["파리", "로잔", "인터라켄"],
-    brief: "TGV Lyria로 로잔까지, 인터라켄 자유 시간",
+    brief: "TGV Lyria로 로잔까지, 그린델발트 탐방",
     art: "툰 호수",
     hotel: "interlaken",
     plan: {
-      summary: "아침 열차로 국경을 넘어 로잔으로 갑니다. 오후는 두 호수 사이의 마을 인터라켄에서 쉽니다.",
+      summary: "아침 열차로 국경을 넘어 로잔으로 갑니다. 오후에는 아이거 아래 마을 그린델발트를 둘러봅니다.",
       stops: [
         {
           city: "로잔",
           arrive: "파리에서 TGV Lyria로 3시간 43분",
           places: [{ name: "TGV Lyria 9261", mode: "요금 포함", text: "호텔에서 걸어서 리옹역으로 갑니다. 파리 07:54 출발, 로잔 11:37 도착 예정입니다." }],
         },
-        { city: "인터라켄", arrive: "로잔에서 전용 차량으로 이동", places: interlakenFree },
+        { city: "인터라켄", arrive: "로잔에서 전용 차량으로 이동", places: swissArrival },
       ],
       dishes: { 석식: home[3].dishes?.석식 },
       notes: ["열차 시간은 현지 사정에 따라 바뀔 수 있습니다.", "호텔은 스위스의 다른 지역으로 바뀔 수 있습니다."],
