@@ -1,0 +1,66 @@
+"use client";
+
+import "leaflet/dist/leaflet.css";
+import type { Map as LeafletMap } from "leaflet";
+import { useEffect, useRef } from "react";
+import type { Spot } from "@/data/plan-b";
+
+type Props = {
+  label: string;
+  center: Spot;
+  spots: Spot[];
+  /** 가까이 볼 호텔의 순서. 비우면 시내 중심과 모든 호텔을 보여 준다. */
+  focus: number | null;
+};
+
+const CLOSE_UP = 16;
+
+/** 시내 중심과 예정 호텔을 번호 핀으로 표시한다. 지도 그림은 오픈스트리트맵이고 API 키가 필요 없다. */
+export default function CityMap({ label, center, spots, focus }: Props) {
+  const box = useRef<HTMLDivElement>(null);
+  const map = useRef<LeafletMap>(null);
+  const view = useRef<() => void>(() => {});
+
+  useEffect(() => {
+    view.current = () => {
+      if (focus === null) map.current?.fitBounds([center, ...spots].map(({ at }) => at), { padding: [56, 56], maxZoom: CLOSE_UP });
+      else map.current?.setView(spots[focus].at, CLOSE_UP);
+    };
+    view.current();
+  }, [center, spots, focus]);
+
+  useEffect(() => {
+    let gone = false;
+    import("leaflet").then(({ default: L }) => {
+      if (gone || !box.current) return;
+      // 페이지를 넘기다 지도에 걸리지 않게 휠 확대와 한 손가락 끌기를 끈다.
+      const made = L.map(box.current, { scrollWheelZoom: false, dragging: !L.Browser.mobile });
+      map.current = made;
+      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        maxZoom: 19,
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+      }).addTo(made);
+      L.marker(center.at, { icon: L.divIcon({ className: "pin center", iconSize: [16, 16] }), alt: center.name, zIndexOffset: -500 })
+        .bindTooltip(center.name, { permanent: true, direction: "bottom", offset: [0, 8] })
+        .addTo(made);
+      spots.forEach((spot, i) => {
+        L.marker(spot.at, {
+          icon: L.divIcon({ className: "pin", html: String(i + 1), iconSize: [30, 30] }),
+          alt: spot.name,
+          // 겹치면 앞 번호가 위로 온다.
+          zIndexOffset: (spots.length - i) * 1000,
+        })
+          .bindTooltip(spot.name, { direction: "top", offset: [0, -14] })
+          .addTo(made);
+      });
+      view.current();
+    });
+    return () => {
+      gone = true;
+      map.current?.remove();
+      map.current = null;
+    };
+  }, [center, spots]);
+
+  return <div ref={box} className="citymap" role="region" aria-label={label} />;
+}

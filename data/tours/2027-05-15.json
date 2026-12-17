@@ -1,0 +1,1319 @@
+{
+  "source": {
+    "url": "https://sstour.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWP161270515QRM&prePage=major-products",
+    "code": "EWP161270515QRM",
+    "scrapedAt": "2026-12-17T17:42:32+09:00"
+  },
+  "title": "[밍글링 20+]파리부터 로마까지, 유럽의 낭만을 즐기는 서유럽 3국 10일",
+  "tags": [
+    "노쇼핑",
+    "노투어매니저/기사경비",
+    "4성호텔 4박업그레이드",
+    "스위스2박",
+    "융프라우VIP패스",
+    "세느강유람",
+    "다양한 현지식 체험"
+  ],
+  "nights": "8박 10일",
+  "airline": "카타르항공",
+  "route": "파리(2)-제네바-루체른-인터라켄(2)-밀라노(1)-베네치아(1)-피렌체(1)-로마(1)",
+  "seats": 31,
+  "minimum": 15,
+  "ages": "1993년생 ~ 2008년생",
+  "price": {
+    "adult": 4099000,
+    "child": 4099000,
+    "infant": 409900
+  },
+  "localJoinPrice": {
+    "adult": 3500000,
+    "child": 3500000,
+    "infant": 350000
+  },
+  "singleRoom": 500000,
+  "meeting": {
+    "time": "05월 14일 오후 21:50",
+    "place": "인천공항 제1여객터미널 3층 출국장 14번 출입문(N카운터옆) 하나투어 1~4 테이블"
+  },
+  "included": [
+    {
+      "label": "교통",
+      "items": [
+        "기차",
+        "왕복항공권",
+        "전용 차량비"
+      ]
+    },
+    {
+      "label": "제세금",
+      "items": [
+        "투어리스트 텍스",
+        "유류할증료",
+        "전쟁보험료",
+        "관광진흥개발기금",
+        "현지공항세",
+        "국내공항세"
+      ]
+    },
+    {
+      "label": "숙박",
+      "items": [
+        "숙박비"
+      ]
+    },
+    {
+      "label": "식사",
+      "items": [
+        "식사비"
+      ]
+    },
+    {
+      "label": "관광",
+      "items": [
+        "관광지 입장료"
+      ]
+    },
+    {
+      "label": "여행자보험",
+      "items": [
+        "1억원 여행자보험"
+      ]
+    },
+    {
+      "label": "현지 투어매니저/기사",
+      "items": [
+        "현지 투어매니저/기사 경비"
+      ]
+    },
+    {
+      "label": "인솔 투어매니저",
+      "items": [
+        "인솔 투어매니저 경비(현지 기타경비외)"
+      ]
+    }
+  ],
+  "excluded": [
+    "개인 여행경비(물값, 자유시간시 개인비용 등)",
+    "각종 매너팁(테이블팁, 객실팁, 포터비, 마사지팁 등)",
+    "매너팁은 소비자의 자율적 선택으로 지불여부에 따른 불이익은 없습니다."
+  ],
+  "days": [
+    {
+      "day": 1,
+      "date": "05/15(토)",
+      "cities": [
+        "인천",
+        "도하",
+        "파리"
+      ],
+      "highlights": [
+        "밍글링 20+",
+        "카타르 항공",
+        "에펠탑",
+        "개선문",
+        "샹제리제 거리",
+        "콩코르드 광장"
+      ],
+      "flights": [
+        {
+          "airline": "카타르항공",
+          "number": "QR0859",
+          "duration": "10시간 00분",
+          "from": {
+            "time": "01:20",
+            "date": "2027.05.15(토)",
+            "city": "서울",
+            "code": "ICN"
+          },
+          "to": {
+            "time": "05:20",
+            "date": "2027.05.15(토)",
+            "city": "도하",
+            "code": "DOH"
+          }
+        },
+        {
+          "airline": "카타르항공",
+          "number": "QR0039",
+          "duration": "06시간 50분",
+          "from": {
+            "time": "08:35",
+            "date": "2027.05.15(토)",
+            "city": "도하",
+            "code": "DOH"
+          },
+          "to": {
+            "time": "14:25",
+            "date": "2027.05.15(토)",
+            "city": "파리",
+            "code": "CDG"
+          }
+        }
+      ],
+      "stops": [
+        {
+          "city": "인천",
+          "items": [
+            {
+              "type": "note",
+              "title": "[주의] 출발 전날 공항 미팅"
+            },
+            {
+              "type": "card",
+              "title": "밍글링 20+"
+            },
+            {
+              "type": "card",
+              "title": "밍글러 약속"
+            },
+            {
+              "type": "card",
+              "title": "카타르 항공"
+            },
+            {
+              "type": "card",
+              "title": "공항에서 환승 시 주의사항"
+            }
+          ]
+        },
+        {
+          "city": "도하",
+          "items": [
+            {
+              "type": "meal",
+              "title": "조식",
+              "menu": "기내식",
+              "special": false
+            },
+            {
+              "type": "meal",
+              "title": "중식",
+              "menu": "기내식",
+              "special": false
+            }
+          ]
+        },
+        {
+          "city": "파리",
+          "items": [
+            {
+              "type": "card",
+              "title": "파리"
+            },
+            {
+              "type": "card",
+              "title": "에펠탑"
+            },
+            {
+              "type": "card",
+              "title": "개선문"
+            },
+            {
+              "type": "card",
+              "title": "샹제리제 거리"
+            },
+            {
+              "type": "card",
+              "title": "콩코르드 광장"
+            },
+            {
+              "type": "note",
+              "title": "샹제리제거리,에펠탑전망대(외부),개선문(외부), 콩코르드 광장 (차창) 등을 관광합니다."
+            },
+            {
+              "type": "meal",
+              "title": "석식",
+              "menu": "현지식[양식]",
+              "special": false
+            },
+            {
+              "type": "card",
+              "title": "달팽이 요리"
+            },
+            {
+              "type": "card",
+              "title": "비프 부르기뇽"
+            },
+            {
+              "type": "note",
+              "title": "호텔로 이동하여 휴식을 취합니다."
+            },
+            {
+              "type": "note",
+              "title": "파리 관광 순서는 변경될 수 있습니다."
+            }
+          ]
+        }
+      ],
+      "options": [],
+      "hotels": [
+        {
+          "name": "이비스 파리 노르 빌르팡트 박람회장",
+          "nameEn": "ibis Paris Nord Villepinte parc des Expositions",
+          "stars": 3.0
+        },
+        {
+          "name": "이비스 스타일스 파크 데 엑스포시시옹 드 빌팽트",
+          "nameEn": "ibis Styles Parc des Expositions de Villepinte",
+          "stars": 3.0
+        },
+        {
+          "name": "캄파닐 파리 에스트 - 포르트 드 바뇰레",
+          "nameEn": "Campanile Paris Est - Porte de Bagnolet",
+          "stars": 3.0
+        }
+      ],
+      "meals": {
+        "조식": {
+          "menu": "기내식",
+          "special": false
+        },
+        "중식": {
+          "menu": "기내식",
+          "special": false
+        },
+        "석식": {
+          "menu": "현지식[양식]",
+          "special": false
+        }
+      }
+    },
+    {
+      "day": 2,
+      "date": "05/16(일)",
+      "cities": [
+        "파리"
+      ],
+      "highlights": [
+        "루브르 박물관",
+        "오르세 미술관",
+        "에펠탑",
+        "트로카데로 광장",
+        "[밍글링투어] 세느강유람선"
+      ],
+      "flights": [],
+      "stops": [
+        {
+          "city": "파리",
+          "items": [
+            {
+              "type": "meal",
+              "title": "조식",
+              "menu": "호텔식",
+              "special": false
+            },
+            {
+              "type": "note",
+              "title": "루브르 박물관 또는 오르세 미술관 관람으로 진행됩니다. (1곳만 관람 진행됩니다.)"
+            },
+            {
+              "type": "card",
+              "title": "루브르 박물관"
+            },
+            {
+              "type": "note",
+              "title": "내부관람"
+            },
+            {
+              "type": "note",
+              "title": "루브르 박물관 그룹 예약이 어려운 경우, 대체 입장지(오르세 or 퐁피두센터)로 진행될 수 있습니다."
+            },
+            {
+              "type": "note",
+              "title": "가이드와 함께 루브르 박물관 투어를 한 후 자유롭게 추가 관광을 합니다."
+            },
+            {
+              "type": "note",
+              "title": "관람실 사정에 따라 관람 작품이 달라질 수 있습니다."
+            },
+            {
+              "type": "note",
+              "title": "또는"
+            },
+            {
+              "type": "card",
+              "title": "오르세 미술관"
+            },
+            {
+              "type": "note",
+              "title": "내부관광"
+            },
+            {
+              "type": "note",
+              "title": "루브르 박물관 그룹 예약이 어려운 경우, 대체 입장지(오르세 or 퐁피두센터)로 진행될 수 있습니다."
+            },
+            {
+              "type": "note",
+              "title": "외부에서 가이드의 설명을 들은 후 내부는 수신기를 이용해 자유롭게 관람합니다."
+            },
+            {
+              "type": "note",
+              "title": "관람실 사정에 따라 관람 작품이 달라질 수 있습니다."
+            },
+            {
+              "type": "meal",
+              "title": "중식",
+              "menu": "현지식[양식]",
+              "special": false
+            },
+            {
+              "type": "card",
+              "title": "안젤리나"
+            },
+            {
+              "type": "card",
+              "title": "에펠탑"
+            },
+            {
+              "type": "card",
+              "title": "트로카데로 광장"
+            },
+            {
+              "type": "note",
+              "title": "밍글링타임"
+            },
+            {
+              "type": "note",
+              "title": "#에펠탑배경으로 인생샷 촬영하기!"
+            },
+            {
+              "type": "included",
+              "title": "세느강 유람선"
+            },
+            {
+              "type": "note",
+              "title": "일정 중 자유시간이 주어집니다."
+            },
+            {
+              "type": "meal",
+              "title": "석식",
+              "menu": "불포함",
+              "special": false
+            }
+          ]
+        }
+      ],
+      "options": [],
+      "hotels": [
+        {
+          "name": "이비스 파리 노르 빌르팡트 박람회장",
+          "nameEn": "ibis Paris Nord Villepinte parc des Expositions",
+          "stars": 3.0
+        },
+        {
+          "name": "이비스 스타일스 파크 데 엑스포시시옹 드 빌팽트",
+          "nameEn": "ibis Styles Parc des Expositions de Villepinte",
+          "stars": 3.0
+        },
+        {
+          "name": "캄파닐 파리 에스트 - 포르트 드 바뇰레",
+          "nameEn": "Campanile Paris Est - Porte de Bagnolet",
+          "stars": 3.0
+        }
+      ],
+      "meals": {
+        "조식": {
+          "menu": "호텔식",
+          "special": false
+        },
+        "중식": {
+          "menu": "현지식[양식]",
+          "special": false
+        },
+        "석식": {
+          "menu": "불포함",
+          "special": false
+        }
+      }
+    },
+    {
+      "day": 3,
+      "date": "05/17(월)",
+      "cities": [
+        "파리",
+        "제네바",
+        "루체른",
+        "인터라켄"
+      ],
+      "highlights": [
+        "TGV LYRIA",
+        "루체른 구시가지",
+        "빈사의 사자상",
+        "카펠교",
+        "무제크성벽"
+      ],
+      "flights": [],
+      "stops": [
+        {
+          "city": "파리",
+          "items": [
+            {
+              "type": "meal",
+              "title": "조식",
+              "menu": "호텔식, 또는 도시락",
+              "special": false
+            },
+            {
+              "type": "note",
+              "title": "기차역으로 이동합니다."
+            },
+            {
+              "type": "move",
+              "title": "파리-제네바로 이동 (교통수단 : 기차, 약 3시간18분 소요)"
+            },
+            {
+              "type": "card",
+              "title": "TGV LYRIA"
+            },
+            {
+              "type": "meal",
+              "title": "중식",
+              "menu": "도시락",
+              "special": false
+            },
+            {
+              "type": "note",
+              "title": "열차 시간에 따라 중식은 도시락으로 진행됩니다."
+            },
+            {
+              "type": "move",
+              "title": "제네바-루체른으로 이동 (약 3시간30분 소요)"
+            }
+          ]
+        },
+        {
+          "city": "루체른",
+          "items": [
+            {
+              "type": "card",
+              "title": "루체른(Luzern)"
+            },
+            {
+              "type": "card",
+              "title": "루체른 구시가지"
+            },
+            {
+              "type": "card",
+              "title": "빈사의 사자상"
+            },
+            {
+              "type": "card",
+              "title": "카펠교"
+            },
+            {
+              "type": "card",
+              "title": "무제크성벽"
+            },
+            {
+              "type": "note",
+              "title": "구시가지, 카펠교, 빈사의 사자상. 무제크 성벽 (외부관광)"
+            },
+            {
+              "type": "move",
+              "title": "루체른-인터라켄으로 이동 (약 1시간30분 소요)"
+            }
+          ]
+        },
+        {
+          "city": "인터라켄",
+          "items": [
+            {
+              "type": "meal",
+              "title": "석식",
+              "menu": "현지식[양식]",
+              "special": false
+            },
+            {
+              "type": "card",
+              "title": "치즈 퐁뒤"
+            },
+            {
+              "type": "note",
+              "title": "스위스 호텔은 현지 사정으로 인해 다른 지역으로 변경될 수 있습니다."
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "title": "루체른 유람선 투어",
+          "price": "성인 50CHF / 아동 50CHF",
+          "duration": "약 1시간",
+          "alternative": "선택관광을 안하실 경우에는 루체른에서 자유시간을 갖습니다.",
+          "minimum": "10명"
+        }
+      ],
+      "hotels": [
+        {
+          "name": "헤이 호텔의 게스트하우스",
+          "nameEn": "The Guesthouse by the Hey Hotel",
+          "stars": 3.0
+        },
+        {
+          "name": "에센셜 바이 도린트 인터라켄",
+          "nameEn": "Essential by Dorint Interlaken",
+          "stars": 3.0
+        },
+        {
+          "name": "아이거블릭",
+          "nameEn": "Eigerblick",
+          "stars": 3.0
+        },
+        {
+          "name": "호텔 팔켄 벵겐",
+          "nameEn": "HOTEL FALKEN WENGEN",
+          "stars": 3.0
+        }
+      ],
+      "meals": {
+        "조식": {
+          "menu": "호텔식 또는 도시락",
+          "special": false
+        },
+        "중식": {
+          "menu": "도시락",
+          "special": false
+        },
+        "석식": {
+          "menu": "현지식[양식]",
+          "special": false
+        }
+      }
+    },
+    {
+      "day": 4,
+      "date": "05/18(화)",
+      "cities": [
+        "인터라켄"
+      ],
+      "highlights": [],
+      "flights": [],
+      "stops": [
+        {
+          "city": "인터라켄",
+          "items": [
+            {
+              "type": "meal",
+              "title": "조식",
+              "menu": "호텔식",
+              "special": false
+            },
+            {
+              "type": "note",
+              "title": "일일 자유일정으로 진행됩니다."
+            },
+            {
+              "type": "card",
+              "title": "[여름] 융프라우 VIP 패스"
+            },
+            {
+              "type": "meal",
+              "title": "중식",
+              "menu": "불포함",
+              "special": false
+            },
+            {
+              "type": "meal",
+              "title": "석식",
+              "menu": "불포함",
+              "special": false
+            }
+          ]
+        }
+      ],
+      "options": [],
+      "hotels": [
+        {
+          "name": "헤이 호텔의 게스트하우스",
+          "nameEn": "The Guesthouse by the Hey Hotel",
+          "stars": 3.0
+        },
+        {
+          "name": "에센셜 바이 도린트 인터라켄",
+          "nameEn": "Essential by Dorint Interlaken",
+          "stars": 3.0
+        },
+        {
+          "name": "아이거블릭",
+          "nameEn": "Eigerblick",
+          "stars": 3.0
+        },
+        {
+          "name": "호텔 팔켄 벵겐",
+          "nameEn": "HOTEL FALKEN WENGEN",
+          "stars": 3.0
+        }
+      ],
+      "meals": {
+        "조식": {
+          "menu": "호텔식",
+          "special": false
+        },
+        "중식": {
+          "menu": "불포함",
+          "special": false
+        },
+        "석식": {
+          "menu": "불포함",
+          "special": false
+        }
+      }
+    },
+    {
+      "day": 5,
+      "date": "05/19(수)",
+      "cities": [
+        "인터라켄",
+        "밀라노"
+      ],
+      "highlights": [
+        "밀라노 두오모",
+        "비토리오 에마누엘레 2세 갤러리아"
+      ],
+      "flights": [],
+      "stops": [
+        {
+          "city": "인터라켄",
+          "items": [
+            {
+              "type": "meal",
+              "title": "조식",
+              "menu": "호텔식",
+              "special": false
+            },
+            {
+              "type": "move",
+              "title": "인터라켄-밀라노로 이동 (약 4시간 소요)"
+            }
+          ]
+        },
+        {
+          "city": "밀라노",
+          "items": [
+            {
+              "type": "meal",
+              "title": "중식",
+              "menu": "현지식[양식]",
+              "special": false
+            },
+            {
+              "type": "card",
+              "title": "이탈리아 정통 피자"
+            },
+            {
+              "type": "card",
+              "title": "밀라노(Milano)"
+            },
+            {
+              "type": "card",
+              "title": "밀라노 두오모"
+            },
+            {
+              "type": "card",
+              "title": "비토리오 에마누엘레 2세 갤러리아"
+            },
+            {
+              "type": "note",
+              "title": "인솔투어 매니저 간단 안내후 자유시간"
+            },
+            {
+              "type": "note",
+              "title": "외부 관광"
+            },
+            {
+              "type": "note",
+              "title": "일정 중 자유시간이 주어집니다."
+            },
+            {
+              "type": "meal",
+              "title": "석식",
+              "menu": "불포함",
+              "special": false
+            },
+            {
+              "type": "note",
+              "title": "숙박도시는 현지 사정에 의해 인근의 다른 도시로 변경될 수 있습니다."
+            }
+          ]
+        }
+      ],
+      "options": [],
+      "hotels": [
+        {
+          "name": "이비스 밀라노 피에라",
+          "nameEn": "Ibis Milano Fiera",
+          "stars": 4.0
+        },
+        {
+          "name": "저스트 호텔 로마조 피에라",
+          "nameEn": "Just Hotel Lomazzo Fiera",
+          "stars": 4.0
+        },
+        {
+          "name": "우나호텔 바레세",
+          "nameEn": "UNAHOTELS Varese",
+          "stars": 4.0
+        },
+        {
+          "name": "HOTEL DELLA ROTONDA",
+          "nameEn": "HOTEL DELLA ROTONDA",
+          "stars": 4.0
+        }
+      ],
+      "meals": {
+        "조식": {
+          "menu": "호텔식",
+          "special": false
+        },
+        "중식": {
+          "menu": "현지식[양식]",
+          "special": false
+        },
+        "석식": {
+          "menu": "불포함",
+          "special": false
+        }
+      }
+    },
+    {
+      "day": 6,
+      "date": "05/20(목)",
+      "cities": [
+        "밀라노",
+        "베네치아"
+      ],
+      "highlights": [
+        "산 마르코 광장",
+        "탄식의 다리"
+      ],
+      "flights": [],
+      "stops": [
+        {
+          "city": "밀라노",
+          "items": [
+            {
+              "type": "meal",
+              "title": "조식",
+              "menu": "호텔식",
+              "special": false
+            },
+            {
+              "type": "move",
+              "title": "밀라노-베네치아로 이동 (약 3시간30분 소요)"
+            }
+          ]
+        },
+        {
+          "city": "베네치아",
+          "items": [
+            {
+              "type": "meal",
+              "title": "중식",
+              "menu": "현지식[한식]",
+              "special": false
+            },
+            {
+              "type": "card",
+              "title": "베네치아(베니스)"
+            },
+            {
+              "type": "card",
+              "title": "산 마르코 광장"
+            },
+            {
+              "type": "card",
+              "title": "탄식의 다리"
+            },
+            {
+              "type": "note",
+              "title": "외부관광"
+            },
+            {
+              "type": "note",
+              "title": "일정 중 자유시간이 주어집니다."
+            },
+            {
+              "type": "meal",
+              "title": "석식",
+              "menu": "현지식[양식]",
+              "special": false
+            },
+            {
+              "type": "card",
+              "title": "해물 파스타"
+            },
+            {
+              "type": "note",
+              "title": "숙박도시는 인근의 다른 지역으로 변경될 수 있습니다."
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "title": "베네치아 대운하(수상택시) 투어",
+          "price": "성인 60EUR / 아동 60EUR",
+          "duration": "약 30분",
+          "alternative": "선택관광을 하지 않으실 경우에는 처음 베네치아로 들어갈 때 탑승하셨던 일반 배를 타고 육지로 이동합니다.",
+          "minimum": "10명"
+        },
+        {
+          "title": "베네치아 곤돌라",
+          "price": "성인 60EUR / 아동 60EUR",
+          "duration": "약 30-40분",
+          "alternative": "선택관광을 안하실 경우에는 산마르코 광장에서 자유시간을 갖습니다.",
+          "minimum": "10명"
+        }
+      ],
+      "hotels": [
+        {
+          "name": "투란도트 매그놀리아 호텔 리스토란테",
+          "nameEn": "TURANDOT MAGNOLIA HOTEL RISTORANTE",
+          "stars": 4.0
+        },
+        {
+          "name": "호텔 카스텔리",
+          "nameEn": "Hotel Castelli",
+          "stars": 4.0
+        },
+        {
+          "name": "호텔 콘티넨탈",
+          "nameEn": "Hotel Continental",
+          "stars": 4.0
+        },
+        {
+          "name": "안토니 호텔",
+          "nameEn": "Antony Hotel",
+          "stars": 4.0
+        }
+      ],
+      "meals": {
+        "조식": {
+          "menu": "호텔식",
+          "special": false
+        },
+        "중식": {
+          "menu": "현지식[한식]",
+          "special": false
+        },
+        "석식": {
+          "menu": "현지식[양식]",
+          "special": false
+        }
+      }
+    },
+    {
+      "day": 7,
+      "date": "05/21(금)",
+      "cities": [
+        "베네치아",
+        "피렌체"
+      ],
+      "highlights": [
+        "두오모 성당",
+        "미켈란젤로 광장"
+      ],
+      "flights": [],
+      "stops": [
+        {
+          "city": "베네치아",
+          "items": [
+            {
+              "type": "meal",
+              "title": "조식",
+              "menu": "호텔식",
+              "special": false
+            },
+            {
+              "type": "move",
+              "title": "베네치아-피렌체로 이동 (약 3시간 소요)"
+            }
+          ]
+        },
+        {
+          "city": "피렌체",
+          "items": [
+            {
+              "type": "meal",
+              "title": "중식",
+              "menu": "현지식[양식]",
+              "special": true
+            },
+            {
+              "type": "card",
+              "title": "피오렌티나 스테이크 T"
+            },
+            {
+              "type": "card",
+              "title": "피렌체(Firenze)"
+            },
+            {
+              "type": "card",
+              "title": "두오모 성당"
+            },
+            {
+              "type": "card",
+              "title": "미켈란젤로 광장"
+            },
+            {
+              "type": "note",
+              "title": "유네스코 세계 문화유산 '피렌체 역사지구' 관광"
+            },
+            {
+              "type": "note",
+              "title": "두오모 (외부관광)"
+            },
+            {
+              "type": "note",
+              "title": "일정 중 자유시간이 주어집니다."
+            },
+            {
+              "type": "meal",
+              "title": "석식",
+              "menu": "불포함",
+              "special": false
+            }
+          ]
+        }
+      ],
+      "options": [],
+      "hotels": [
+        {
+          "name": "메리디아나 컨트리",
+          "nameEn": "MERIDIANA COUNTRY",
+          "stars": 4.0
+        },
+        {
+          "name": "오텔 콜룸비아 웰니스 스파",
+          "nameEn": "Hotel Columbia Wellness SPA",
+          "stars": 4.0
+        },
+        {
+          "name": "그랜드 호텔 테르메",
+          "nameEn": "Grand Hotel Terme",
+          "stars": 4.0
+        },
+        {
+          "name": "샤르므",
+          "nameEn": "Charme",
+          "stars": 4.0
+        },
+        {
+          "name": "베스트 웨스턴 호텔 아이 트리앙골리",
+          "nameEn": "Best Western Hotel I Triangoli",
+          "stars": 4.0
+        }
+      ],
+      "meals": {
+        "조식": {
+          "menu": "호텔식",
+          "special": false
+        },
+        "중식": {
+          "menu": "현지식[양식]",
+          "special": true
+        },
+        "석식": {
+          "menu": "불포함",
+          "special": false
+        }
+      }
+    },
+    {
+      "day": 8,
+      "date": "05/22(토)",
+      "cities": [
+        "피렌체",
+        "로마"
+      ],
+      "highlights": [
+        "바티칸 박물관",
+        "성 베드로 대성당"
+      ],
+      "flights": [],
+      "stops": [
+        {
+          "city": "피렌체",
+          "items": [
+            {
+              "type": "meal",
+              "title": "조식",
+              "menu": "호텔식, 또는 도시락",
+              "special": false
+            },
+            {
+              "type": "move",
+              "title": "피렌체-로마로 이동 (약 3시간30분 소요)"
+            }
+          ]
+        },
+        {
+          "city": "로마",
+          "items": [
+            {
+              "type": "meal",
+              "title": "중식",
+              "menu": "현지식[양식]",
+              "special": false
+            },
+            {
+              "type": "card",
+              "title": "바티칸 박물관"
+            },
+            {
+              "type": "card",
+              "title": "바티칸 시티"
+            },
+            {
+              "type": "card",
+              "title": "성 베드로 대성당"
+            },
+            {
+              "type": "note",
+              "title": "사전예약제 진행 (불가시 1인당 10유로 환불)"
+            },
+            {
+              "type": "note",
+              "title": "바티칸박물관, 시스티나예배당, 성베드로 성당 (내부관광)"
+            },
+            {
+              "type": "note",
+              "title": "바티칸박물관은 일정 및 현지 상황에 따라 오전과 오후 일정 순서 변경될 수 있습니다."
+            },
+            {
+              "type": "note",
+              "title": "바티칸박물관은 장시간 대기시 원활한 일정진행을 위해 타 관광지로 대체될 수 있습니다."
+            },
+            {
+              "type": "note",
+              "title": "바티칸박물관(+시스티나예배당)은 일요일과 각종 카톨릭기념일에 휴관으로 타 관광지로 대체될 수 있습니다."
+            },
+            {
+              "type": "meal",
+              "title": "석식",
+              "menu": "현지식[한식], 삼겹살 파티",
+              "special": true
+            },
+            {
+              "type": "card",
+              "title": "한식 업그레이드"
+            }
+          ]
+        }
+      ],
+      "options": [],
+      "hotels": [
+        {
+          "name": "SHG 호텔 안토넬라",
+          "nameEn": "SHG Hotel Antonella",
+          "stars": 4.0
+        },
+        {
+          "name": "얼지페 팰리스",
+          "nameEn": "ERGIFE PALACE",
+          "stars": 4.0
+        },
+        {
+          "name": "벨스테이 로마 아우렐리아",
+          "nameEn": "BELSTAY ROMA AURELIA",
+          "stars": 4.0
+        },
+        {
+          "name": "머큐어 에우르 로마 웨스트",
+          "nameEn": "Mercure Eur Roma West",
+          "stars": 4.0
+        },
+        {
+          "name": "베스트 웨스턴 호텔 아이 트리앙골리",
+          "nameEn": "Best Western Hotel I Triangoli",
+          "stars": 4.0
+        }
+      ],
+      "meals": {
+        "조식": {
+          "menu": "호텔식 또는 도시락",
+          "special": false
+        },
+        "중식": {
+          "menu": "현지식[양식]",
+          "special": false
+        },
+        "석식": {
+          "menu": "현지식[한식] 삼겹살 파티",
+          "special": true
+        }
+      }
+    },
+    {
+      "day": 9,
+      "date": "05/23(일)",
+      "cities": [
+        "로마",
+        "도하"
+      ],
+      "highlights": [
+        "콜로세움",
+        "트레비 분수",
+        "포로 로마노"
+      ],
+      "flights": [
+        {
+          "airline": "카타르항공",
+          "number": "QR0132",
+          "duration": "05시간 25분",
+          "from": {
+            "time": "16:10",
+            "date": "2027.05.23(일)",
+            "city": "로마",
+            "code": "FCO"
+          },
+          "to": {
+            "time": "22:35",
+            "date": "2027.05.23(일)",
+            "city": "도하",
+            "code": "DOH"
+          }
+        }
+      ],
+      "stops": [
+        {
+          "city": "로마",
+          "items": [
+            {
+              "type": "meal",
+              "title": "조식",
+              "menu": "호텔식",
+              "special": false
+            },
+            {
+              "type": "card",
+              "title": "로마"
+            },
+            {
+              "type": "card",
+              "title": "콜로세움"
+            },
+            {
+              "type": "card",
+              "title": "트레비 분수"
+            },
+            {
+              "type": "card",
+              "title": "포로 로마노"
+            },
+            {
+              "type": "note",
+              "title": "유네스코 세계 문화유산 '로마 역사지구' 관광"
+            },
+            {
+              "type": "note",
+              "title": "콜로세움, 포로로마노 (외부관광)"
+            },
+            {
+              "type": "meal",
+              "title": "중식",
+              "menu": "현지식[양식]",
+              "special": false
+            },
+            {
+              "type": "note",
+              "title": "공항으로 이동합니다."
+            }
+          ]
+        },
+        {
+          "city": "도하",
+          "items": [
+            {
+              "type": "meal",
+              "title": "석식",
+              "menu": "기내식",
+              "special": false
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "title": "벤츠 밴 탑승 로마 투어",
+          "price": "성인 70EUR / 아동 70EUR",
+          "duration": "약 3시간 내외",
+          "alternative": "선택관광을 안하실 경우에는 인솔자(혹은 현지가이드) 와 함께 도보로 이동하여 콜로세움 외관, 포로로마노 외관, 트레비 분수 등을 관광합니다. 가이드는 벤츠 투어 선택관광을 진행합니다.",
+          "minimum": "10명"
+        }
+      ],
+      "hotels": [],
+      "meals": {
+        "조식": {
+          "menu": "호텔식",
+          "special": false
+        },
+        "중식": {
+          "menu": "현지식[양식]",
+          "special": false
+        },
+        "석식": {
+          "menu": "기내식",
+          "special": false
+        }
+      }
+    },
+    {
+      "day": 10,
+      "date": "05/24(월)",
+      "cities": [
+        "인천"
+      ],
+      "highlights": [],
+      "flights": [
+        {
+          "airline": "카타르항공",
+          "number": "QR0858",
+          "duration": "08시간 45분",
+          "from": {
+            "time": "02:20",
+            "date": "2027.05.24(월)",
+            "city": "도하",
+            "code": "DOH"
+          },
+          "to": {
+            "time": "17:05",
+            "date": "2027.05.24(월)",
+            "city": "서울",
+            "code": "ICN"
+          }
+        }
+      ],
+      "stops": [
+        {
+          "city": "",
+          "items": [
+            {
+              "type": "meal",
+              "title": "조식",
+              "menu": "기내식",
+              "special": false
+            }
+          ]
+        },
+        {
+          "city": "인천",
+          "items": [
+            {
+              "type": "card",
+              "title": "여행 전 필수 확인 사항"
+            }
+          ]
+        }
+      ],
+      "options": [],
+      "hotels": [],
+      "meals": {
+        "조식": {
+          "menu": "기내식",
+          "special": false
+        }
+      }
+    }
+  ]
+}

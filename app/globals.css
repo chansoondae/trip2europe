@@ -1,0 +1,343 @@
+:root {
+  /* Refreshing Summer Fun. 바탕은 다섯 색을 그대로, 흰 바탕의 글자는 같은 계열의 진한 색을 쓴다 */
+  --sky: #8ecae6;
+  --ocean: #219ebc;
+  --navy: #023047;
+  --amber: #ffb703;
+  --orange: #fb8500;
+  --ink: #0b2533;
+  --mute: #52656f;
+  --rule: #d7e2e8;
+  --wall: var(--navy);
+  --on-wall: #fff;
+  --accent: #126f90;
+  --gutter: max(5vw, 18px);
+  color-scheme: light;
+}
+* { box-sizing: border-box; min-width: 0; margin: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+body { background: #fff; color: var(--ink); font: 16px/1.65 var(--body), "Apple SD Gothic Neo", sans-serif; word-break: keep-all; overflow-wrap: break-word; overflow-x: clip; }
+h1, h2, .brand, .when { font-family: var(--display), "AppleMyungjo", serif; font-weight: 600; line-height: 1.25; text-wrap: balance; }
+h2 { font-size: clamp(27px, 3vw, 38px); }
+h3 { font-size: 17px; }
+ul, ol { list-style: none; padding: 0; }
+a { color: inherit; }
+img { display: block; max-width: 100%; height: auto; }
+:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.note { color: var(--mute); font-size: 14px; }
+.button { display: inline-flex; align-items: center; min-height: 46px; padding: 0 20px; border: 1px solid currentColor; background: none; color: inherit; font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; }
+.button.solid { background: var(--amber); border-color: var(--amber); color: var(--ink); }
+.button:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+/* 헤더와 첫 화면 */
+.top { display: flex; align-items: center; gap: 28px; min-height: 68px; padding-inline: var(--gutter); }
+.brand, .button { white-space: nowrap; }
+.brand { font-size: 23px; text-decoration: none; }
+.top nav { display: flex; gap: 4px; }
+.top nav a { padding: 10px; text-decoration: none; }
+.top nav a:hover { text-decoration: underline; text-underline-offset: 5px; }
+.top .sections { margin-left: auto; }
+.top .pages { gap: 18px; }
+.top .pages a { padding: 10px 0; color: var(--mute); white-space: nowrap; }
+.top .pages a[aria-current] { box-shadow: inset 0 -2px var(--accent); color: var(--accent); font-weight: 600; }
+.hero { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); background: var(--navy); color: #fff; }
+.hero-text { align-self: center; padding: 48px clamp(24px, 4vw, 64px) 48px var(--gutter); }
+.hero h1 { font-size: clamp(30px, 3.2vw, 46px); }
+.hero-text > p { margin-top: 18px; max-width: 32em; }
+.hero dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 24px; margin: 30px 0; }
+.hero dt { font-size: 14px; opacity: .85; }
+.hero dd { font-size: 18px; font-weight: 600; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.hero figure { position: relative; min-height: min(660px, 80vh); }
+.hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hero figcaption { position: absolute; right: 0; bottom: 0; padding: 6px 12px; background: var(--navy); font-size: 13px; }
+
+/* 화면 오른쪽 아래에 고정된 문의 버튼 */
+.kakao { position: fixed; z-index: 10; right: max(24px, env(safe-area-inset-right)); bottom: max(24px, env(safe-area-inset-bottom)); display: flex; align-items: center; gap: 8px; min-height: 52px; padding: 0 20px 0 16px; border-radius: 26px; background: #fee500; color: #191600; box-shadow: 0 4px 14px rgb(0 0 0 / .28); font-weight: 600; text-decoration: none; white-space: nowrap; }
+.kakao:hover { background: #f5dc00; }
+.kakao:focus-visible { outline-color: var(--ink); }
+
+/* 출발일 */
+.departures { padding: 44px var(--gutter) 8px; }
+.departures h2 { font-size: 26px; }
+.departures ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 18px; }
+.departures a { display: block; height: 100%; padding: 16px 18px; border: 1px solid #9fb3be; text-decoration: none; font-size: 15px; }
+.departures a:hover { border-color: var(--accent); }
+.departures b { display: block; margin-bottom: 4px; font-size: 20px; }
+.departures span { display: block; }
+.departures a[aria-current] { background: var(--navy); border-color: var(--navy); color: #fff; }
+
+/* 경로 */
+/* 아래 날짜 줄과 같은 10칸을 쓴다. 도시는 머무는 날만큼 칸을 차지한다 */
+.route { padding: 40px calc(var(--gutter) - 12px) 30px; }
+.route ol { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); }
+.route li { position: relative; padding: 0 8px 0 12px; line-height: 1.45; }
+.route li::before { content: ""; position: absolute; left: 12px; right: -12px; top: 37px; height: 6px; background: var(--wall); }
+.route li::after { content: ""; position: absolute; left: 12px; top: 28px; box-sizing: border-box; width: 24px; height: 24px; border: 5px solid var(--accent); border-radius: 50%; background: #fff; }
+.route .home { --wall: var(--rule); --accent: #8fa3ae; }
+.route .home::before { display: none; }
+.route .country { height: 22px; margin-bottom: 38px; color: var(--accent); font-size: 15px; font-weight: 600; }
+.route .home .country { color: var(--mute); }
+.route a { display: block; width: fit-content; font-family: var(--display), "AppleMyungjo", serif; font-size: clamp(20px, 1.9vw, 27px); font-weight: 600; line-height: 1.3; text-decoration: none; white-space: nowrap; }
+.route a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 5px; }
+.route p { font-size: 15px; }
+.route .move { margin-top: 4px; color: var(--mute); font-size: 13px; }
+
+/* B안: 제목, 일정 선택, 호텔 지도 */
+.plans ul { gap: 24px; }
+.plans strong { display: block; font-weight: 600; font-size: 17px; }
+.plans button { width: 100%; height: 100%; padding: 16px 0 4px; border: 0; border-top: 1px solid var(--rule); background: none; color: var(--mute); font: inherit; text-align: left; cursor: pointer; transition: color .2s, box-shadow .2s; }
+.plans button b { font-family: var(--display), "AppleMyungjo", serif; font-size: 25px; line-height: 1.3; }
+.plans button:hover { color: var(--ink); }
+.plans button[aria-pressed=true] { box-shadow: inset 0 3px var(--accent); color: var(--ink); }
+.plans button[aria-pressed=true] b { color: var(--accent); }
+.hotels { display: grid; grid-template-columns: minmax(260px, 3fr) minmax(0, 7fr); gap: 24px 40px; padding: 44px var(--gutter) 52px; scroll-margin-top: 0; }
+.hotels h2 { margin-bottom: 14px; font-size: 26px; scroll-margin-top: 24px; }
+.hotels li button { display: block; width: 100%; padding: 12px 0; border: 0; background: none; color: inherit; font: inherit; line-height: 1.5; text-align: left; cursor: pointer; }
+.hotels li button b { display: block; font-size: 17px; transition: color .2s; }
+.hotels li button:hover b, .hotels li button[aria-pressed=true] b { color: var(--accent); }
+.hotels li button[aria-pressed=true] b { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.hotels li button span { color: var(--mute); font-size: 14px; }
+.hotels .note { margin-top: 10px; }
+.cities { display: flex; gap: 26px; overflow-x: auto; scrollbar-width: none; border-bottom: 1px solid var(--rule); }
+.cities button { flex: none; min-height: 46px; padding: 0 1px; border: 0; background: none; color: var(--mute); font: inherit; cursor: pointer; transition: color .2s, box-shadow .2s; }
+.cities button:hover { color: var(--ink); }
+.cities button[aria-pressed=true] { box-shadow: inset 0 -3px var(--accent); color: var(--accent); font-weight: 600; }
+.cities button:focus-visible { outline-offset: -3px; }
+.where { min-height: 48px; padding: 10px 0 12px; }
+.where ol { display: grid; gap: 0; margin-top: 6px; }
+.where li { display: flex; align-items: center; gap: 12px; }
+.where li button { display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.where li button:hover b, .where li button[aria-pressed=true] b { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
+.where li i, .pin { display: grid; flex: none; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 14px; font-style: normal; font-weight: 600; }
+.where li span, .where li a { flex: none; color: var(--mute); font-size: 14px; }
+.citymap { height: 600px; background: var(--rule); isolation: isolate; font: inherit; }
+.citymap .leaflet-tooltip { color: var(--ink); font-family: inherit; font-size: 14px; }
+.leaflet-marker-icon.pin { display: grid; }
+.pin { border: 2px solid #fff; box-shadow: 0 1px 5px rgb(0 0 0 / .45); }
+.pin.center { background: var(--orange); }
+.map iframe { display: block; width: 100%; height: 700px; border: 0; background: var(--rule); }
+
+/* 일자 이동 */
+.daynav { position: sticky; top: 0; z-index: 5; background: #fff; border-block: 1px solid var(--rule); }
+.daynav ol { position: relative; display: flex; overflow-x: auto; scrollbar-width: none; padding-inline: calc(var(--gutter) - 12px); }
+.daynav li { flex: 1 0 0; min-width: max-content; }
+.daynav a { display: block; padding: 9px 12px 7px; border-bottom: 4px solid transparent; text-decoration: none; line-height: 1.35; white-space: nowrap; }
+.daynav b { display: block; font-size: 15px; }
+.daynav a > span { font-size: 13px; color: var(--mute); }
+.daynav a[aria-current] { border-color: var(--accent); }
+.daynav a[aria-current] b { color: var(--accent); }
+
+/* 하루 */
+.day { display: grid; grid-template-columns: minmax(0, 42fr) minmax(0, 58fr); }
+.wall-france { --wall: var(--navy); --on-wall: #fff; --accent: var(--navy); }
+.wall-swiss { --wall: var(--sky); --on-wall: var(--ink); --accent: #126f90; }
+.wall-italy { --wall: var(--amber); --on-wall: var(--ink); --accent: #a34f00; }
+.wall { border-bottom: 1px solid rgb(255 255 255 / .4); background: var(--wall); color: var(--on-wall); padding: clamp(28px, 4.5vw, 72px); }
+.wall img { width: 100%; box-shadow: 0 12px 26px rgb(2 30 45 / .35); }
+.hang { position: sticky; top: 100px; }
+.wall .oval { border-radius: 50%; max-width: 520px; }
+.wall figcaption { margin-top: 22px; max-width: 34em; }
+.wall figcaption b { display: block; font-size: 17px; }
+.wall figcaption span { font-size: 14px; }
+.wall figcaption p { margin-top: 8px; font-size: 15px; }
+.plan { padding: clamp(32px, 4.5vw, 72px) var(--gutter) clamp(32px, 4.5vw, 72px) clamp(24px, 4.5vw, 72px); border-bottom: 1px solid var(--rule); }
+.plan > * { max-width: 680px; }
+.plan header { margin-bottom: 30px; }
+.plan header p { font-weight: 600; color: var(--accent); }
+.plan header span { margin-left: 6px; font-weight: 400; color: var(--mute); }
+.plan header .summary { margin-top: 10px; color: var(--ink); font-size: 17px; font-weight: 400; }
+
+/* 동선: 도시는 점, 이동은 선. 꼭 볼 곳은 크게, 나머지는 작게 */
+.stops { margin-bottom: 56px; }
+.stops > li { position: relative; padding: 0 0 36px 34px; }
+.stops > li:last-child { padding-bottom: 0; }
+.stops > li::before { content: ""; position: absolute; left: 6px; top: 0; bottom: 0; border-left: 2px solid color-mix(in srgb, var(--accent) 35%, #fff); }
+.stops > li:first-child::before { top: 12px; }
+.stops h3 { position: relative; color: var(--accent); font-size: 17px; line-height: 1.6; }
+.stops h3::before { content: ""; position: absolute; left: -34px; top: 7px; width: 14px; height: 14px; border-radius: 50%; background: var(--accent); }
+.arrive { padding-bottom: 10px; color: var(--mute); font-size: 14px; }
+.stops ul { display: grid; gap: 18px; margin-top: 12px; }
+.stops ul li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; }
+.stops h4 { font-size: 16px; line-height: 1.5; }
+.stops ul span { color: var(--accent); font-size: 14px; white-space: nowrap; }
+.stops ul p { flex-basis: 100%; color: var(--mute); font-size: 15px; line-height: 1.6; }
+.stops .main h4 { font-family: var(--display), "AppleMyungjo", serif; font-size: clamp(25px, 2.3vw, 32px); font-weight: 600; line-height: 1.3; }
+.stops .main span { font-weight: 600; }
+.stops .main p { margin-top: 6px; color: var(--ink); font-size: 17px; line-height: 1.7; }
+.stops .main:not(:last-child) { margin-bottom: 14px; }
+.stops li:not(.main) + .main { margin-top: 14px; }
+
+/* 식사, 숙소, 선택관광, 유의사항. 선 없이 여백으로 나눈다 */
+.row { margin-top: 36px; }
+.row h3 { margin-bottom: 6px; color: var(--accent); font-size: 15px; }
+.meals { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.meals dt { color: var(--mute); font-size: 14px; }
+.meals dd { font-size: 17px; font-weight: 600; line-height: 1.45; }
+.meals dd span { display: block; color: var(--mute); font-size: 14px; font-weight: 400; }
+.meals .off dd { color: var(--mute); font-weight: 400; }
+.hotel b { display: block; font-size: 17px; line-height: 1.5; }
+.hotel span { color: var(--mute); font-size: 14px; }
+.hotel + details { margin-top: 6px; }
+.hotel + details summary { font-size: 15px; font-weight: 400; }
+summary { cursor: pointer; font-weight: 600; }
+summary span { margin-left: 6px; color: var(--mute); font-weight: 400; }
+details ul { display: grid; gap: 8px; padding: 12px 0 8px; }
+details li span { display: block; color: var(--mute); font-size: 14px; line-height: 1.4; }
+.notes { display: grid; gap: 6px; }
+.notes li { position: relative; padding-left: 14px; color: var(--mute); font-size: 15px; }
+.notes li::before { content: ""; position: absolute; left: 0; top: 11px; width: 4px; height: 4px; border-radius: 50%; background: var(--mute); }
+.options { display: grid; gap: 12px; }
+.options li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 16px; }
+.options .note { grid-column: 1 / -1; }
+
+/* 항공편 */
+.flights { display: grid; gap: 22px; max-width: 460px; }
+.flights li { display: grid; grid-template-columns: auto minmax(40px, 1fr) auto; gap: 14px; align-items: center; font-size: 14px; line-height: 1.4; }
+.flights b { display: block; font-size: 23px; font-variant-numeric: tabular-nums; }
+.flights .line { text-align: center; }
+.flights .line span { display: block; margin-top: 4px; padding-top: 4px; border-top: 1px solid currentColor; }
+.board h3 { margin-bottom: 24px; font-size: 21px; }
+.board h3 span { margin-left: 4px; font-size: 15px; font-weight: 400; }
+.board .flights b { font-size: 32px; }
+
+/* 요금 */
+.info { padding: clamp(44px, 6vw, 88px) var(--gutter); display: grid; gap: 26px; }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th, td { padding: 13px 8px 13px 0; border-bottom: 1px solid var(--rule); text-align: right; }
+th:first-child { text-align: left; padding-left: 0; }
+td { font-size: 19px; font-weight: 600; }
+thead th { color: var(--mute); font-size: 14px; font-weight: 400; }
+.prices .note { margin-top: 12px; }
+.lists { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 64px; }
+.lists h3 { margin-bottom: 8px; }
+.lists dl > div { display: grid; grid-template-columns: 9em minmax(0, 1fr); gap: 12px; padding: 7px 0; }
+.lists dt { color: var(--mute); }
+.lists dd { margin: 0; }
+.lists li { padding: 7px 0; }
+
+/* 출발 안내 */
+.ready { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 64px; padding: clamp(44px, 6vw, 88px) var(--gutter); background: var(--ocean); color: var(--ink); }
+.ready h2 { grid-column: 1 / -1; }
+.ready .when { font-size: clamp(26px, 3vw, 36px); margin-bottom: 8px; }
+.ready li { padding: 9px 0; border-bottom: 1px solid rgb(2 48 71 / .4); }
+footer { padding: 34px var(--gutter) 48px; display: grid; gap: 8px; color: var(--mute); font-size: 14px; }
+footer b { color: var(--ink); }
+
+@media screen and (max-width: 900px) {
+  .route { padding-inline: var(--gutter); }
+  .route ol { display: block; }
+  .route li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 0 12px; padding: 0 0 22px 36px; }
+  .route li::before { left: 9px; right: auto; top: 38px; bottom: -38px; width: 6px; height: auto; }
+  .route li::after { left: 0; top: 26px; }
+  .route .country { grid-column: 1 / -1; height: auto; margin: 0; }
+  .route .country:empty { display: none; }
+  .route li:has(.country:empty)::before { top: 16px; }
+  .route li:has(.country:empty)::after { top: 4px; }
+  .route a { font-size: 25px; }
+  .route .move { grid-column: 1 / -1; margin: 0; font-size: 14px; }
+  .route .home { padding-bottom: 0; }
+  .departures ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hero, .day, .ready, .lists, .hotels { grid-template-columns: minmax(0, 1fr); }
+  .map { order: -1; }
+  .map iframe, .citymap { height: 62vh; }
+  .top { flex-wrap: wrap; gap: 0 8px; padding-top: 8px; }
+  .top .pages { order: 1; width: 100%; }
+  .hero figure { order: -1; min-height: 0; aspect-ratio: 4 / 3; }
+  .hero-text { padding: 30px var(--gutter) 40px; }
+  .hang { position: static; }
+  .wall { padding: 28px var(--gutter); }
+  .plan { padding: 30px var(--gutter) 40px; }
+}
+@media screen and (max-width: 560px) {
+  .departures ul { grid-template-columns: minmax(0, 1fr); }
+  .plans ul { gap: 14px; }
+  .cities { flex-wrap: wrap; gap: 0 22px; }
+  .top nav a { padding: 10px 7px; font-size: 15px; }
+  .kakao { right: 16px; bottom: max(16px, env(safe-area-inset-bottom)); justify-content: center; width: 56px; height: 56px; padding: 0; border-radius: 50%; }
+  .kakao svg { width: 28px; height: 28px; }
+  .kakao span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  footer { padding-bottom: 92px; }
+  .meals { gap: 14px; }
+  .meals dd { font-size: 16px; }
+  th, td { padding-right: 4px; }
+  td { font-size: 14px; }
+  .lists dl > div { grid-template-columns: 7em minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+@page { size: A4; margin: 12mm; }
+@media print {
+  body { font-size: 12px; line-height: 1.5; }
+  .top, .daynav, .departures, .button, .kakao, figure.wall, .hero figure { display: none; }
+  .hero, .day, .ready { display: block; background: none; color: var(--ink); }
+  .map, .hotels .note { display: none; }
+  .hotels { display: block; padding: 3mm 0; background: none; color: var(--ink); }
+  .hotels li button, .hotels li button[aria-pressed=true] { padding: 2px 0; border: 0; background: none; }
+  .hotels li button b { display: inline; margin: 0 6px; font-size: 12px; }
+  .hero-text, .info, .ready, footer { padding: 3mm 0; }
+  .hero h1 { font-size: 26px; }
+  .hero-text > p { margin-top: 6px; }
+  .hero dl { grid-template-columns: repeat(4, auto); margin: 10px 0 0; }
+  .hero dd { font-size: 14px; }
+  .route { padding: 3mm 0 5mm; }
+  .route li { padding: 0 4px 0 0; }
+  .route li::before { right: 0; top: 19px; height: 0; border-top: 4px solid var(--accent); }
+  .route li::before, .route li::after { left: 0; }
+  .route li::after { top: 15px; width: 12px; height: 12px; border-width: 3px; }
+  .route .country { height: 14px; margin-bottom: 16px; font-size: 10px; }
+  .route a { font-size: 14px; }
+  .route p, .route .move { margin-top: 0; font-size: 9px; }
+
+  /* 하루가 두 장으로 나뉘지 않게 한다 */
+  .day { break-inside: avoid; border-top: 1px solid var(--ink); padding-top: 4mm; }
+  .plan { padding: 0 0 5mm; border: 0; }
+  .plan > *, .flights { max-width: none; }
+  .plan header { margin-bottom: 10px; }
+  .plan h2 { font-size: 20px; }
+  .plan header .summary { margin-top: 2px; font-size: 12px; }
+  .wall.board { padding: 0 0 4mm; border: 0; background: none; color: var(--ink); }
+  .board h3 { margin-bottom: 6px; font-size: 14px; }
+  .board .flights { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+  .flights b, .board .flights b { font-size: 16px; }
+  .flights li { font-size: 11px; }
+  .stops { margin-bottom: 8px; }
+  .stops > li { padding: 0 0 8px 20px; }
+  .stops h3 { font-size: 13px; }
+  .stops h3::before { left: -20px; top: 4px; width: 0; height: 0; border: 7px solid var(--accent); }
+  .stops ul { gap: 5px; margin-top: 2px; }
+  .stops ul .main { margin-block: 0; }
+  .stops h4 { font-size: 12px; }
+  .stops .main h4 { font-size: 16px; }
+  .stops .main p { margin-top: 0; font-size: 12px; }
+  .stops ul li:not(.main) p, .stops ul span, .arrive, .note, .notes li, .meals dt, .meals dd span { font-size: 11px; }
+  .arrive { padding-bottom: 3px; }
+  .row { display: grid; grid-template-columns: 5.5em minmax(0, 1fr); margin-top: 8px; }
+  .row h3 { margin: 0; font-size: 12px; }
+  .meals dd, .hotel b { font-size: 12px; }
+  details::details-content { display: block; content-visibility: visible; block-size: auto; }
+  .hotel span, .hotel + details summary { font-size: 11px; }
+  .hotel + details { margin-top: 0; }
+  .hotel b { display: inline; margin-right: 4px; }
+  .hotel + details summary { float: left; margin-right: 6px; }
+  .hotel + details ul { font-size: 11px; }
+  summary { list-style: none; }
+  details ul { display: block; padding: 0; }
+  details li { display: inline; }
+  details li:not(:last-child)::after { content: " / "; }
+  details li span, .notes li::before { display: none; }
+  .notes { display: block; }
+  .notes li { display: inline; padding: 0; }
+  .notes li:not(:last-child)::after { content: " "; }
+
+  h2 { font-size: 20px; }
+  .info, .ready { gap: 10px; break-inside: avoid; border-top: 1px solid var(--ink); }
+  th, td { padding: 5px 4px 5px 0; }
+  td { font-size: 13px; }
+  .lists { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+  .lists dl > div, .lists li, .ready li { padding: 2px 0; }
+  .ready li { border: 0; }
+  .ready .when { font-size: 18px; margin: 0; }
+  footer { font-size: 10px; gap: 2px; }
+}

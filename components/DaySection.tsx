@@ -1,0 +1,197 @@
+import Image from "next/image";
+import type { ReactNode } from "react";
+import type { Plan } from "@/data/itinerary";
+import type { Artwork } from "@/lib/art";
+import type { Day, Flight } from "@/lib/tour";
+
+const MEALS = ["조식", "중식", "석식"] as const;
+
+/** "현지식[양식]" → "현지식(양식)", 쉼표 뒤 메뉴 이름은 원고에서 따로 보여 준다. */
+const menuName = (menu: string) => menu.replace(/\[(.+?)\].*/, "($1)");
+const duration = (value: string) => value.replace(/^0/, "").replace(/ 00분$/, "");
+
+function Flights({ flights }: { flights: Flight[] }) {
+  return (
+    <ul className="flights">
+      {flights.map((flight) => (
+        <li key={flight.number}>
+          <div>
+            <b>{flight.from.time}</b>
+            {flight.from.city} {flight.from.code}
+          </div>
+          <div className="line">
+            {flight.number}
+            <span>{duration(flight.duration)}</span>
+          </div>
+          <div>
+            <b>{flight.to.time}</b>
+            {flight.to.city} {flight.to.code}
+          </div>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function Row({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <div className="row">
+      <h3>{label}</h3>
+      <div>{children}</div>
+    </div>
+  );
+}
+
+export default function DaySection({ day, plan, art, air }: { day: Day; plan: Plan; art?: Artwork; air?: string }) {
+  const airline = day.flights[0]?.airline;
+
+  return (
+    <section id={`day-${day.day}`} className={`day wall-${art?.wall ?? (day.cities.includes("로마") ? "italy" : "france")}`}>
+      {art ? (
+        <figure className="wall">
+          <div className="hang">
+          <Image
+            className={art.oval ? "oval" : undefined}
+            src={art.image}
+            alt={art.alt}
+            sizes="(max-width: 900px) 100vw, 42vw"
+            placeholder="blur"
+          />
+          <figcaption>
+            <b>{art.title}</b>
+            <span>
+              {art.artist}, {art.year}
+            </span>
+            <p>{art.note}</p>
+          </figcaption>
+          </div>
+        </figure>
+      ) : (
+        <div className="wall board">
+          <h3>
+            {day.day === 1 ? "가는 편" : "오는 편"} <span>{airline ?? air ?? "항공편 미정"}</span>
+          </h3>
+          <Flights flights={day.flights} />
+        </div>
+      )}
+
+      <div className="plan">
+        <header>
+          <p>
+            {day.day}일차 <span>{day.date}</span>
+          </p>
+          <h2>{day.cities.join(" – ")}</h2>
+          <p className="summary">{plan.summary}</p>
+        </header>
+
+        {plan.stops.length > 0 && (
+          <ol className="stops">
+            {plan.stops.map((stop) => (
+              <li key={stop.city}>
+                {stop.arrive && <p className="arrive">{stop.arrive}</p>}
+                <h3>{stop.city}</h3>
+                {stop.places.length > 0 && (
+                  <ul>
+                    {stop.places.map((place) => (
+                      <li key={place.name} className={place.main && "main"}>
+                        <h4>{place.name}</h4>
+                        {place.mode && place.mode !== place.name && <span>{place.mode}</span>}
+                        <p>{place.text}</p>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </li>
+            ))}
+          </ol>
+        )}
+
+        {art && day.flights.length > 0 && (
+          <Row label="항공">
+            <Flights flights={day.flights} />
+          </Row>
+        )}
+
+        {art && air && (
+          <Row label="항공">
+            <p>{air}</p>
+          </Row>
+        )}
+
+        {Object.keys(day.meals).length > 0 && (
+        <Row label="식사">
+          <dl className="meals">
+            {MEALS.map((name) => {
+              const meal = day.meals[name];
+              if (!meal) return null;
+              const dish = plan.dishes?.[name];
+              return (
+                <div key={name} className={meal.menu === "불포함" ? "off" : undefined}>
+                  <dt>{name}</dt>
+                  <dd>
+                    {dish ?? menuName(meal.menu)}
+                    {dish && <span>{menuName(meal.menu)}</span>}
+                  </dd>
+                </div>
+              );
+            })}
+          </dl>
+        </Row>
+        )}
+
+        {day.hotels.length > 0 && (
+          <Row label="숙소">
+            <p className="hotel">
+              <b>{day.hotels[0].name}</b>
+              <span>
+                {day.hotels[0].nameEn !== day.hotels[0].name && `${day.hotels[0].nameEn}, `}
+                {day.hotels[0].stars}성급{day.hotels.length === 1 && " 또는 동급"}
+              </span>
+            </p>
+            {day.hotels.length > 1 && (
+              <details>
+                <summary>외 동급 호텔</summary>
+                <ul>
+                  {day.hotels.slice(1).map((hotel) => (
+                    <li key={hotel.nameEn}>
+                      {hotel.name}
+                      {hotel.nameEn !== hotel.name && <span>{hotel.nameEn}</span>}
+                    </li>
+                  ))}
+                </ul>
+                <p className="note">이 중 한 곳에 묵으며, 출발 3일 전까지 확정됩니다.</p>
+              </details>
+            )}
+          </Row>
+        )}
+
+        {day.options.length > 0 && (
+          <Row label="선택관광">
+            <ul className="options">
+              {day.options.map((option) => (
+                <li key={option.title}>
+                  <b>{option.title}</b>
+                  <span>{option.price?.split(" / ")[0]}</span>
+                  <p className="note">
+                    {[option.duration, option.minimum && `최소 ${option.minimum}`].filter(Boolean).join(", ")}. 신청하지 않으면{" "}
+                    {option.title.includes("로마") ? "걸어서 주요 관광지를 둘러봅니다." : option.title.includes("수상택시") ? "일반 배로 돌아갑니다." : "자유 시간을 보냅니다."}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </Row>
+        )}
+
+        {plan.notes && (
+          <Row label="유의사항">
+            <ul className="notes">
+              {plan.notes.map((note) => (
+                <li key={note}>{note}</li>
+              ))}
+            </ul>
+          </Row>
+        )}
+      </div>
+    </section>
+  );
+}
