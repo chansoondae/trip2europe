@@ -62,10 +62,16 @@ export type Tour = {
  * 날짜와 항공편만 출발일별 원본을 쓴다. (원본 4월 상품은 로마 일정이 다르다.)
  */
 const base = may15 as Tour;
+/** 인터라켄 시내가 아닌 호텔은 마을 이름을 붙여 보여 준다. tours/*.json은 다시 읽어 오면 덮어쓰므로 여기서 바꾼다. */
+const HOTEL_NAMES: Record<string, string> = {
+  Eigerblick: "아이거블릭, 그린델발트",
+  "HOTEL FALKEN WENGEN": "호텔 팔켄, 벵겐",
+};
 const withCommonSchedule = (tour: Tour): Tour => ({
   ...tour,
   days: base.days.map((day, i) => ({
     ...day,
+    hotels: day.hotels.map((hotel) => ({ ...hotel, name: HOTEL_NAMES[hotel.nameEn] ?? hotel.name })),
     date: tour.days[i].date,
     flights: tour.days[i].flights,
   })),

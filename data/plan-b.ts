@@ -31,10 +31,10 @@ export type PlanHotel = Spot & {
 const HOME_DAY = { paris: 2, interlaken: 4, milan: 5, florence: 7, rome: 8 };
 type City = keyof typeof HOME_DAY;
 const homeDay = (day: number) => tours[0].days[day - 1];
-/** 홈 화면의 호텔 목록. 인터라켄에는 센트럴 콘티넨탈을 더하고, 피렌체는 몬테카티니의 호텔을 맨 앞에 둔다. */
+/** 홈 화면의 호텔 목록. 인터라켄에는 시내에 있는 센트럴 콘티넨탈을 세 번째에 더하고, 피렌체는 몬테카티니의 호텔을 맨 앞에 둔다. */
 const hotelsIn = (city: City): Hotel[] => {
   const list = homeDay(HOME_DAY[city]).hotels;
-  if (city === "interlaken") return [...list, { name: "호텔 센트럴 콘티넨탈", nameEn: "Hotel Central Continental", stars: 3 }];
+  if (city === "interlaken") return list.toSpliced(2, 0, { name: "호텔 센트럴 콘티넨탈", nameEn: "Hotel Central Continental", stars: 3 });
   if (city === "florence") return list.toSorted((a, b) => Number(b.nameEn.includes("Columbia")) - Number(a.nameEn.includes("Columbia")));
   return list;
 };
