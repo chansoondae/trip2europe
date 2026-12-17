@@ -66,6 +66,7 @@ const base = may15 as Tour;
 const HOTEL_NAMES: Record<string, string> = {
   Eigerblick: "아이거블릭, 그린델발트",
   "HOTEL FALKEN WENGEN": "호텔 팔켄, 벵겐",
+  "HOTEL DELLA ROTONDA": "호텔 델라 로톤다",
 };
 const withCommonSchedule = (tour: Tour): Tour => ({
   ...tour,

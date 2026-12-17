@@ -1,7 +1,9 @@
 import Image from "next/image";
 import DayNav from "@/components/DayNav";
 import DaySection from "@/components/DaySection";
+import Fees from "@/components/Fees";
 import HotelMap from "@/components/HotelMap";
+import Overview from "@/components/Overview";
 import PlanTabs from "@/components/PlanTabs";
 import PrintButton from "@/components/PrintButton";
 import SiteFooter from "@/components/SiteFooter";
@@ -32,13 +34,15 @@ function Content({ plan }: { plan: PlanB }) {
   }));
   return (
     <>
-      <HotelMap title={plan.title} stays={staysOf(plan)} />
+      <Overview plan={plan} />
       <div id="days">
         <DayNav days={nav} />
         {plan.days.map(({ day, plan, art, air }) => (
           <DaySection key={day.day} day={day} plan={plan} art={art ? findArt(art) : undefined} air={air} />
         ))}
       </div>
+      <HotelMap title={plan.title} stays={staysOf(plan)} />
+      <Fees plan={plan} />
     </>
   );
 }
@@ -47,16 +51,16 @@ function Content({ plan }: { plan: PlanB }) {
 export default function Home() {
   return (
     <>
-      <SiteHeader sections={[{ href: "#hotels-title", label: "호텔" }, { href: "#days", label: "일정" }, { href: "#ready", label: "안내" }]} />
+      <SiteHeader sections={[{ href: "#days", label: "일정" }, { href: "#hotels", label: "호텔" }, { href: "#fees", label: "포함" }, { href: "#ready", label: "안내" }]} />
       <main>
         <section className="hero">
           <div className="hero-text">
             <h1>
-              파리와 로마를 잇는
+              <em>파리</em>와 <em>로마</em>를 잇는
               <br />
-              그림 속 도시의 9일
+              그림 속 도시의 <em>9일</em>
             </h1>
-            <p>화가들이 이젤을 세웠던 거리와 호수, 광장을 지나갑니다. 프랑스, 스위스, 이탈리아 7박 9일, 2027년 5월 12일부터 매주 수요일에 출발합니다.</p>
+            <p>화가들이 이젤을 세웠던 거리와 호수, 광장을 지나갑니다. 프랑스, 스위스, 이탈리아 7박 9일, 2027년 5월 12일부터 <em>매주 수요일</em>에 출발합니다.</p>
             <dl>
               {[...new Set(departures.map(({ title }) => title))].map((title) => (
                 <div key={title}>
@@ -104,9 +108,10 @@ export default function Home() {
         <section id="ready" className="ready">
           <h2>함께 알아 두세요</h2>
           <ul>
-            <li>수요일에 출발해 다음 주 목요일에 인천에 도착합니다. 출발일마다 시작하는 도시가 다릅니다.</li>
-            <li>항공 시각은 예정이며 바뀔 수 있습니다. 요금은 아직 정해지지 않았습니다.</li>
-            <li>루브르, 오르세, 우피치 입장료와 바티칸 우선 입장권, 로마 벤츠 밴 투어가 요금에 포함됩니다.</li>
+            <li>수요일에 출발해 다음 주 목요일에 인천에 도착합니다.</li>
+            <li>출발일마다 시작하는 도시가 다릅니다.</li>
+            <li>항공 시각은 예정이며 바뀔 수 있습니다.</li>
+            <li>요금은 아직 정해지지 않았습니다.</li>
           </ul>
           <ul>
             <li>여권 만료일이 6개월 이상 남아 있어야 합니다.</li>

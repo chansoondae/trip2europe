@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
+import Prose from "@/components/Prose";
 import type { Plan } from "@/data/itinerary";
 import type { Artwork } from "@/lib/art";
 import type { Day, Flight } from "@/lib/tour";
@@ -48,7 +49,7 @@ export default function DaySection({ day, plan, art, air }: { day: Day; plan: Pl
   return (
     <section id={`day-${day.day}`} className={`day wall-${art?.wall ?? (day.cities.includes("로마") ? "italy" : "france")}`}>
       {art ? (
-        <figure className="wall">
+        <figure className={art.image.height > art.image.width ? "wall tall" : "wall"}>
           <div className="hang">
           <Image
             className={art.oval ? "oval" : undefined}
@@ -96,7 +97,9 @@ export default function DaySection({ day, plan, art, air }: { day: Day; plan: Pl
                       <li key={place.name} className={place.main && "main"}>
                         <h4>{place.name}</h4>
                         {place.mode && place.mode !== place.name && <span>{place.mode}</span>}
-                        <p>{place.text}</p>
+                        <p>
+                          <Prose>{place.text}</Prose>
+                        </p>
                       </li>
                     ))}
                   </ul>
@@ -184,11 +187,15 @@ export default function DaySection({ day, plan, art, air }: { day: Day; plan: Pl
 
         {plan.notes && (
           <Row label="유의사항">
-            <ul className="notes">
-              {plan.notes.map((note) => (
-                <li key={note}>{note}</li>
-              ))}
-            </ul>
+            {/* 휴대폰에서만 접는다. 넓은 화면과 인쇄에서는 늘 펼쳐 보인다(globals.css). */}
+            <details className="fold">
+              <summary>유의사항 {plan.notes.length}가지</summary>
+              <ul className="notes">
+                {plan.notes.map((note) => (
+                  <li key={note}>{note}</li>
+                ))}
+              </ul>
+            </details>
           </Row>
         )}
       </div>

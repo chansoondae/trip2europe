@@ -35,7 +35,8 @@ export default function CityMap({ label, marks, spots, focus }: CityMapProps) {
     import("leaflet").then(({ default: L }) => {
       if (gone || !box.current) return;
       // 페이지를 넘기다 지도에 걸리지 않게 휠 확대와 한 손가락 끌기를 끈다.
-      const made = L.map(box.current, { scrollWheelZoom: false, dragging: !L.Browser.mobile });
+      const made = L.map(box.current, { scrollWheelZoom: false, dragging: !L.Browser.mobile, zoomControl: false });
+      L.control.zoom({ position: "bottomleft" }).addTo(made);
       map.current = made;
       L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
         maxZoom: 19,

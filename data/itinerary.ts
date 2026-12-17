@@ -155,7 +155,7 @@ export const itinerary: Record<number, Plan> = {
         ],
       },
     ],
-    dishes: { 중식: "피오렌티나 스테이크" },
+    dishes: { 중식: "피오렌티나 티본 스테이크" },
     notes: [
       "주차장에서 관광지까지 걷는 시간이 길어질 수 있습니다.",
       "자유 시간은 현지 사정에 따라 조정될 수 있습니다.",

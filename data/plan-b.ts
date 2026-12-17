@@ -23,6 +23,8 @@ export type Spot = {
 /** 첫 번째 호텔과 동급 호텔. 이름과 성급은 8박 10일과 같다. */
 export type PlanHotel = Spot & {
   city: string;
+  /** 나라 색. 일정표의 벽 색과 같다. */
+  wall: "france" | "swiss" | "italy";
   others: Spot[];
   /** 시내 중심으로 삼은 곳 */
   center: Spot;
@@ -41,7 +43,7 @@ const parisHotels: Hotel[] = [
   { name: "이비스 스타일스 파리 가르 드 리옹 바스티유", nameEn: "ibis Styles Paris Gare de Lyon Bastille", stars: 3 },
 ];
 /**
- * 8박 10일의 호텔 목록. 파리는 따로 정한다. 인터라켄에는 시내에 있는 센트럴 콘티넨탈을 세 번째에 더하고, 피렌체는 몬테카티니의 호텔을 맨 앞에 두고 93km 떨어진 그랜드 호텔 테르메를 뺀다.
+ * 8박 10일의 호텔 목록. 파리는 따로 정한다. 인터라켄에는 시내에 있는 센트럴 콘티넨탈을 세 번째에 더하고, 피렌체는 몬테카티니의 호텔을 맨 앞에 두고 93km 떨어진 그랜드 호텔 테르메와 로마에 있는 아이 트리앙골리를 뺀다.
  * 로마는 바티칸에서 가까운 두 곳만 남긴다.
  */
 const hotelsIn = (city: City): Hotel[] => {
@@ -49,7 +51,7 @@ const hotelsIn = (city: City): Hotel[] => {
   const list = homeDay(HOME_DAY[city]).hotels;
   if (city === "interlaken") return list.toSpliced(2, 0, { name: "호텔 센트럴 콘티넨탈", nameEn: "Hotel Central Continental", stars: 3 });
   if (city === "rome") return list.filter(({ nameEn }) => ["ERGIFE PALACE", "BELSTAY ROMA AURELIA"].includes(nameEn));
-  if (city === "florence") return list.filter(({ nameEn }) => nameEn !== "Grand Hotel Terme").toSorted((a, b) => Number(b.nameEn.includes("Columbia")) - Number(a.nameEn.includes("Columbia")));
+  if (city === "florence") return list.filter(({ name, nameEn }) => nameEn !== "Grand Hotel Terme" && !name.includes("트리앙골리")).toSorted((a, b) => Number(b.nameEn.includes("Columbia")) - Number(a.nameEn.includes("Columbia")));
   return list;
 };
 const nameIn = (city: City) => hotelsIn(city)[0].name;
@@ -70,16 +72,16 @@ const SPOTS: Record<string, Omit<Spot, "name">> = {
   "ERGIFE PALACE": { query: "Ergife Palace Hotel, Largo Lorenzo Mossa 8, 00165 Roma", at: [41.8920561, 12.4193217] },
   "BELSTAY ROMA AURELIA": { query: "BELSTAY ROMA AURELIA, Via Bogliasco 27, 00165 Roma", at: [41.8876424, 12.4002347] },
 };
-/** 원본의 피렌체 목록에 있는 아이 트리앙골리는 로마에 있어 피렌체 지도에서 뺀다. */
 const othersIn = (city: City): Spot[] =>
   hotelsIn(city)
     .slice(1)
     .filter(({ nameEn }) => nameEn in SPOTS)
-    .map(({ name, nameEn }) => ({ name: name === nameEn ? "호텔 델라 로톤다" : name, ...SPOTS[nameEn] }));
+    .map(({ name, nameEn }) => ({ name, ...SPOTS[nameEn] }));
 
 export const hotels: Record<City, PlanHotel> = {
   paris: {
     city: "파리",
+    wall: "france",
     name: nameIn("paris"),
     others: othersIn("paris"),
     query: "ibis Paris Gare de Lyon Diderot 12ème, 31 bis Boulevard Diderot, 75012 Paris",
@@ -89,6 +91,7 @@ export const hotels: Record<City, PlanHotel> = {
   },
   interlaken: {
     city: "인터라켄",
+    wall: "swiss",
     name: nameIn("interlaken"),
     others: othersIn("interlaken"),
     query: "The Guesthouse by The Hey Hotel, Höheweg 7, 3800 Interlaken",
@@ -97,6 +100,7 @@ export const hotels: Record<City, PlanHotel> = {
   },
   milan: {
     city: "밀라노",
+    wall: "italy",
     name: nameIn("milan"),
     others: othersIn("milan"),
     query: "Hotel ibis Milano Fiera, Via Pirelli 4, 20045 Lainate",
@@ -105,6 +109,7 @@ export const hotels: Record<City, PlanHotel> = {
   },
   florence: {
     city: "피렌체",
+    wall: "italy",
     name: nameIn("florence"),
     others: othersIn("florence"),
     query: "Hotel Columbia Wellness Spa, Corso Roma 19, 51016 Montecatini Terme",
@@ -113,6 +118,7 @@ export const hotels: Record<City, PlanHotel> = {
   },
   rome: {
     city: "로마",
+    wall: "italy",
     name: nameIn("rome"),
     others: othersIn("rome"),
     ...SPOTS["ERGIFE PALACE"],
@@ -122,6 +128,7 @@ export const hotels: Record<City, PlanHotel> = {
 };
 
 type PlanDay = {
+  brief: string;
   /** lib/art.ts의 match 값 */
   art?: string;
   hotel?: City;
@@ -137,6 +144,8 @@ const placesOf = (day: number, city: string): Place[] => home[day].stops.find((s
 
 type Draft = {
   cities: string[];
+  /** 한눈에 보기에 쓰는 핵심 일정 */
+  brief: string;
   art?: string;
   hotel?: City;
   air?: string;
@@ -146,7 +155,8 @@ type Draft = {
   meals: [string, string, string];
 };
 const build = (drafts: Draft[]): PlanDay[] =>
-  drafts.map(({ cities, art, hotel, air, flights, plan, meals }, i) => ({
+  drafts.map(({ cities, brief, art, hotel, air, flights, plan, meals }, i) => ({
+    brief,
     art,
     hotel,
     air,
@@ -172,6 +182,7 @@ const FREE_MEAL = "자유식";
 const flightNote = "항공 시각은 예정이며, 항공사 일정이 확정되면 바뀔 수 있습니다.";
 const arrival: Draft = {
   cities: ["인천"],
+  brief: "오후에 인천 도착",
   plan: { summary: "인천국제공항에 도착합니다. 여행이 끝나는 날입니다.", stops: [] },
   meals: ["기내식", "", ""],
 };
@@ -215,6 +226,8 @@ const hikingDay: Plan = {
     ...(home[4].notes ?? []).filter((note) => !note.includes("좌석을 예약")),
   ],
 };
+/** 로마→파리에서 스위스에 도착한 오후 */
+const grindelwald: Place = { name: "그린델발트 탐방", main: true, text: `아이거 북벽 바로 아래에 있는 산악 마을입니다. ${swissGuide}와 함께 둘러봅니다.` };
 /** 인터라켄에 도착한 오후 */
 const interlakenFree: Place[] = [
   { name: swissGuide, text: "오늘부터 모레까지 사흘 동안 함께합니다. 내일은 융프라우 하이킹을 합니다." },
@@ -223,7 +236,7 @@ const interlakenFree: Place[] = [
 
 /** 벤츠 밴 투어는 8박 10일에서는 선택관광이지만 여기서는 요금에 포함한다. */
 const romeCity: Place[] = [
-  { name: "벤츠 밴 로마 투어", main: true, mode: "요금 포함", text: "벤츠 밴을 타고 약 3시간 동안 콜로세움에서 트레비 분수까지 로마 시내를 편하게 둘러봅니다." },
+  { name: "로마 벤츠 투어", main: true, mode: "요금 포함", text: "벤츠 밴을 타고 약 3시간 동안 콜로세움에서 트레비 분수까지 로마 시내를 편하게 둘러봅니다." },
   ...placesOf(9, "로마").map((place): Place => ({ ...place, main: undefined })),
 ];
 const vatican = placesOf(8, "로마").map((place): Place =>
@@ -261,6 +274,7 @@ const uffizi: Place = {
 const romeToParis: Draft[] = [
   {
     cities: ["인천", "로마"],
+    brief: "저녁에 로마 도착",
     art: "포로 로마노",
     hotel: "rome",
     flights: [
@@ -277,6 +291,7 @@ const romeToParis: Draft[] = [
   },
   {
     cities: ["로마"],
+    brief: "바티칸, 성 베드로 대성당, 로마 벤츠 투어",
     art: "바티칸 박물관",
     hotel: "rome",
     plan: {
@@ -288,6 +303,7 @@ const romeToParis: Draft[] = [
   },
   {
     cities: ["로마", "피렌체"],
+    brief: "우피치 미술관, 피렌체 두오모",
     art: "피렌체",
     hotel: "florence",
     plan: {
@@ -301,6 +317,7 @@ const romeToParis: Draft[] = [
   },
   {
     cities: ["피렌체", "밀라노"],
+    brief: "피렌체 자유 시간, 저녁에 밀라노 숙소로",
     art: "밀라노",
     hotel: "milan",
     plan: {
@@ -322,29 +339,41 @@ const romeToParis: Draft[] = [
   },
   {
     cities: ["밀라노", "인터라켄"],
+    brief: "알프스를 넘어 스위스로, 그린델발트 탐방",
     art: "툰 호수",
     hotel: "interlaken",
     plan: {
-      summary: "알프스를 넘어 스위스로 들어갑니다. 오후는 두 호수 사이의 마을 인터라켄에서 쉽니다.",
-      stops: [{ city: "인터라켄", arrive: "밀라노에서 전용 차량으로 약 4시간", places: interlakenFree }],
+      summary: "알프스를 넘어 스위스로 들어갑니다. 오후에는 아이거 아래 마을 그린델발트를 둘러봅니다.",
+      stops: [{ city: "인터라켄", arrive: "밀라노에서 전용 차량으로 약 4시간", places: [grindelwald, interlakenFree[0]] }],
       dishes: { 석식: home[3].dishes?.석식 },
       notes: ["호텔은 스위스의 다른 지역으로 바뀔 수 있습니다."],
     },
     meals: ["호텔식", FREE_MEAL, WESTERN],
   },
-  { cities: ["인터라켄"], art: "인터라켄", hotel: "interlaken", plan: hikingDay, meals: ["호텔식", FREE_MEAL, "현지식[한식]"] },
+  {
+    cities: ["인터라켄"],
+    brief: "차가운순대와 융프라우 하이킹",
+    art: "인터라켄",
+    hotel: "interlaken",
+    plan: hikingDay,
+    meals: ["호텔식", FREE_MEAL, "현지식[한식]"],
+  },
   {
     cities: ["인터라켄", "바젤", "파리"],
+    brief: "오전까지 그린델발트, TGV Lyria로 파리까지",
     art: "파리",
     hotel: "paris",
     plan: {
-      summary: `${swissGuide}와 함께하는 마지막 날입니다. 바젤로 가서 저녁 열차를 타고 파리로 갑니다.`,
+      summary: `${swissGuide}와 함께하는 마지막 날입니다. 오전까지 그린델발트를 즐기고, 바젤에서 저녁 열차를 타고 파리로 갑니다.`,
       stops: [
+        {
+          city: "인터라켄",
+          places: [{ name: "오전까지 그린델발트", main: true, text: `${swissGuide}와 함께 아이거 아래 마을에서 스위스의 마지막 오전을 보냅니다.` }],
+        },
         {
           city: "바젤",
           arrive: "인터라켄에서 전용 차량으로 이동",
           places: [
-            { name: "자유 시간", mode: "자유 시간", text: "열차를 타기 전까지 구시가지와 라인강 변을 각자 둘러봅니다." },
             { name: "TGV Lyria 9230", mode: "요금 포함", text: "바젤 18:34 출발, 파리 21:37 도착 예정입니다." },
           ],
         },
@@ -356,6 +385,7 @@ const romeToParis: Draft[] = [
   },
   {
     cities: ["파리"],
+    brief: "루브르, 오르세, 에펠탑, 저녁 비행기",
     art: "루브르 박물관",
     flights: [
       {
@@ -383,6 +413,7 @@ const romeToParis: Draft[] = [
 const parisToRome: Draft[] = [
   {
     cities: ["인천", "파리"],
+    brief: "저녁에 파리 도착",
     art: "파리",
     hotel: "paris",
     flights: [
@@ -403,6 +434,7 @@ const parisToRome: Draft[] = [
   },
   {
     cities: ["파리"],
+    brief: "루브르, 오르세, 에펠탑",
     art: "루브르 박물관",
     hotel: "paris",
     plan: {
@@ -415,6 +447,7 @@ const parisToRome: Draft[] = [
   },
   {
     cities: ["파리", "로잔", "인터라켄"],
+    brief: "TGV Lyria로 로잔까지, 인터라켄 자유 시간",
     art: "툰 호수",
     hotel: "interlaken",
     plan: {
@@ -434,6 +467,7 @@ const parisToRome: Draft[] = [
   },
   {
     cities: ["인터라켄"],
+    brief: "차가운순대와 융프라우 하이킹",
     art: "인터라켄",
     hotel: "interlaken",
     plan: hikingDay,
@@ -441,16 +475,17 @@ const parisToRome: Draft[] = [
   },
   {
     cities: ["인터라켄", "밀라노"],
+    brief: "오전까지 스위스, 저녁에 밀라노 숙소로",
     art: "밀라노",
     hotel: "milan",
     plan: {
-      summary: "오후까지 스위스를 마음껏 즐기고, 알프스를 넘어 저녁에 밀라노 숙소로 바로 들어갑니다.",
+      summary: "오전까지 스위스를 마음껏 즐기고, 알프스를 넘어 저녁에 밀라노 숙소로 바로 들어갑니다.",
       stops: [
         {
           city: "인터라켄",
           places: [
             {
-              name: "오후까지 스위스 즐기기",
+              name: "오전까지 스위스 즐기기",
               main: true,
               text: `${swissGuide}와 함께하는 마지막 날입니다. 그날 상황에 맞는 코스를 골라 다닌 뒤 밀라노로 출발합니다.`,
             },
@@ -468,6 +503,7 @@ const parisToRome: Draft[] = [
   },
   {
     cities: ["밀라노", "피렌체"],
+    brief: "피렌체 두오모, 미켈란젤로 광장",
     art: "피렌체",
     hotel: "florence",
     // 늘 월요일이라 우피치와 아카데미아가 쉰다. 월요일에 여는 두오모 오페라 박물관과 종탑을 본다.
@@ -494,6 +530,7 @@ const parisToRome: Draft[] = [
   // 7일차는 늘 화요일이라 전날 쉰 우피치를 연다.
   {
     cities: ["피렌체", "로마"],
+    brief: "우피치 미술관, 티본 스테이크, 저녁에 로마로",
     art: "포로 로마노",
     hotel: "rome",
     plan: {
@@ -515,6 +552,7 @@ const parisToRome: Draft[] = [
   // 6월 2일은 공화국 기념일이라 콜로세움 주변이 통제된다.
   {
     cities: ["로마"],
+    brief: "로마 벤츠 투어, 바티칸, 저녁 비행기",
     art: "바티칸 박물관",
     flights: [
       {
@@ -545,8 +583,8 @@ const parisToRome: Draft[] = [
 ];
 
 const plans = {
-  parisToRome: { title: "파리 → 로마", lead: "파리에서 2박, 로마에서 1박", days: build(parisToRome) },
-  romeToParis: { title: "로마 → 파리", lead: "로마에서 2박, 파리에서 1박", days: build(romeToParis) },
+  parisToRome: { title: "파리 → 로마", lead: "파리 2박, 로마 1박", days: build(parisToRome) },
+  romeToParis: { title: "로마 → 파리", lead: "로마 2박, 파리 1박", days: build(romeToParis) },
 } satisfies Record<string, PlanB>;
 
 /** 출발일에서 며칠 뒤의 날짜. 예: 5월 14일(금) */

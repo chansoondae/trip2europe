@@ -12,13 +12,15 @@ export default function SiteHeader({ sections }: Props) {
       <Link href="/" className="brand">
         {site.name}
       </Link>
-      <nav className="sections" aria-label="이 페이지 메뉴">
-        {sections.map(({ href, label }) => (
-          <a key={href} href={href}>
-            {label}
-          </a>
-        ))}
-      </nav>
+      {sections.length > 0 && (
+        <nav className="sections" aria-label="이 페이지 메뉴">
+          {sections.map(({ href, label }) => (
+            <a key={href} href={href}>
+              {label}
+            </a>
+          ))}
+        </nav>
+      )}
     </header>
   );
 }
