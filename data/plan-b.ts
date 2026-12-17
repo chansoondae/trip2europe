@@ -215,7 +215,7 @@ const hikingDay: Plan = {
         { name: "융프라우 하이킹", main: true, text: `${swissGuide}가 융프라우, 피르스트, 멘리헨, 하더 쿨름, 뮈렌 등에서 그날 상황에 맞는 코스를 골라 안내합니다.` },
         ...placesOf(4, "인터라켄")
           .filter(({ name }) => name.includes("VIP 패스"))
-          .map(({ name }): Place => ({ name, text: "융프라우요흐를 한 번 왕복하고, 이 지역의 산악열차와 케이블카를 탈 수 있는 패스입니다." })),
+          .map(({ name }): Place => ({ name, mode: "요금 포함", text: "융프라우요흐를 한 번 왕복하고, 이 지역의 산악열차와 케이블카를 탈 수 있는 패스입니다." })),
       ],
     },
   ],
@@ -547,7 +547,7 @@ const parisToRome: Draft[] = [
     meals: ["호텔식", WESTERN, FREE_MEAL],
   },
   // 8일차는 늘 수요일이다. 오전에는 교황 알현으로 대성당이 닫힐 수 있어 로마 시내를 먼저 본다.
-  // 6월 2일은 공화국 기념일이라 콜로세움 주변이 통제된다.
+  // 6월 2일(5월 26일 출발)은 republicDay에서 순서를 바꾼다.
   {
     cities: ["로마"],
     brief: "로마 벤츠 투어, 바티칸, 저녁 비행기",
@@ -600,6 +600,21 @@ const schedule: [start: string, plan: keyof typeof plans][] = [
   ["2027-06-02", "romeToParis"],
 ];
 
+/**
+ * 5월 26일 출발의 8일차는 6월 2일 공화국 기념일이다. 오전에 콜로세움 주변이 행진으로 통제되어
+ * 이 출발만 오전에 바티칸을, 오후에 로마 시내를 본다.
+ */
+const republicDay = (item: PlanDay): PlanDay => ({
+  ...item,
+  brief: "바티칸, 로마 벤츠 투어, 저녁 비행기",
+  plan: {
+    ...item.plan,
+    summary: "오전에는 바티칸을, 오후에는 로마 시내를 둘러보고 공항으로 갑니다.",
+    stops: [{ city: "로마", places: [...vatican, ...romeCity] }],
+    notes: ["이날은 이탈리아 공화국 기념일이라 도로 통제에 따라 벤츠 투어 코스가 바뀔 수 있습니다.", ...(item.plan.notes ?? [])],
+  },
+});
+
 export const departures = schedule.map(([id, key]) => {
   const plan: PlanB = plans[key];
   return {
@@ -607,6 +622,8 @@ export const departures = schedule.map(([id, key]) => {
     id,
     start: dateAfter(id, 0),
     back: dateAfter(id, plan.days.length - 1),
-    days: plan.days.map((item, i) => ({ ...item, day: { ...item.day, date: dateAfter(id, i) } })),
+    days: plan.days
+      .map((item, i) => (id === "2027-05-26" && i === 7 ? republicDay(item) : item))
+      .map((item, i) => ({ ...item, day: { ...item.day, date: dateAfter(id, i) } })),
   };
 });

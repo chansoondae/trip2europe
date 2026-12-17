@@ -42,6 +42,18 @@ export default function Fees({ plan }: { plan: PlanB }) {
               <dt>투어</dt>
               <dd>로마 벤츠 투어, 스위스 전문가 차가운순대와 함께하는 융프라우 하이킹</dd>
             </div>
+            <div>
+              <dt>패스</dt>
+              <dd>융프라우 VIP 패스</dd>
+            </div>
+            <div>
+              <dt>보험</dt>
+              <dd>여행자보험</dd>
+            </div>
+            <div>
+              <dt>경비</dt>
+              <dd>인솔자와 기사 경비</dd>
+            </div>
           </dl>
         </div>
         <div>
