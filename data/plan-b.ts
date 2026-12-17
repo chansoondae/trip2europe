@@ -199,9 +199,6 @@ const parisStops: Plan["stops"] = [
 ];
 const parisNotes = [
   "루브르와 오르세는 사전 예약으로 진행하며, 예약 시간에 따라 관광 순서가 바뀔 수 있습니다.",
-  "오르세는 밖에서 설명을 들은 뒤 안에서는 수신기를 쓰며 자유롭게 관람합니다.",
-  "단체 예약이 어렵거나 휴관하면 다른 미술관으로 바뀔 수 있습니다.",
-  "전시실 사정에 따라 볼 수 있는 작품이 달라질 수 있습니다.",
 ];
 
 /** 스위스 전문가가 인터라켄에 도착하는 날부터 떠나는 날까지 사흘을 함께한다. 두 방향이 함께 쓴다. */
@@ -438,7 +435,6 @@ const parisToRome: Draft[] = [
     plan: {
       summary: "루브르에서 오르세, 에펠탑까지. 파리의 대표 세 곳을 하루에 봅니다.",
       stops: parisStops,
-      dishes: { 석식: home[1].dishes?.석식 },
       notes: parisNotes,
     },
     meals: ["호텔식", FREE_MEAL, WESTERN],
