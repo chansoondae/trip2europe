@@ -43,9 +43,11 @@ export default function HotelMap({ title, stays }: Props) {
   /** 첫 번째 호텔과 동급 호텔 */
   const spots = useMemo<Spot[]>(() => (hotel ? [hotel, ...hotel.others] : []), [hotel]);
 
+  const marks = useMemo<Spot[]>(() => (hotel ? [hotel.center, ...(hotel.sights ?? [])] : []), [hotel]);
+
   const far = spots.flatMap((spot, i) => (spot.far ? [`${i + 1}번`] : [])).join(", ");
 
-  const cityMap = hotel && { label: `${hotel.city} 시내 중심과 예정 호텔 지도`, center: hotel.center, spots, focus };
+  const cityMap = hotel && { label: `${hotel.city} 시내 중심과 예정 호텔 지도`, marks, spots, focus };
 
   return (
     <section className="hotels" aria-labelledby="hotels-title">

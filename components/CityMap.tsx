@@ -7,7 +7,8 @@ import type { Spot } from "@/data/plan-b";
 
 export type CityMapProps = {
   label: string;
-  center: Spot;
+  /** 시내 중심과 관광지. 주황색 점으로 표시한다. */
+  marks: Spot[];
   spots: Spot[];
   /** 가까이 볼 호텔의 순서. 비우면 시내 중심과 멀지 않은 호텔을 모두 보여 준다. */
   focus: number | null;
@@ -16,18 +17,18 @@ export type CityMapProps = {
 const CLOSE_UP = 16;
 
 /** 시내 중심과 예정 호텔을 번호 핀으로 표시한다. 구글 지도 키가 없을 때 쓰는 오픈스트리트맵 지도다. */
-export default function CityMap({ label, center, spots, focus }: CityMapProps) {
+export default function CityMap({ label, marks, spots, focus }: CityMapProps) {
   const box = useRef<HTMLDivElement>(null);
   const map = useRef<LeafletMap>(null);
   const view = useRef<() => void>(() => {});
 
   useEffect(() => {
     view.current = () => {
-      if (focus === null) map.current?.fitBounds([center, ...spots.filter(({ far }) => !far)].map(({ at }) => at), { padding: [56, 56], maxZoom: CLOSE_UP });
+      if (focus === null) map.current?.fitBounds([...marks, ...spots.filter(({ far }) => !far)].map(({ at }) => at), { padding: [56, 56], maxZoom: CLOSE_UP });
       else map.current?.setView(spots[focus].at, CLOSE_UP);
     };
     view.current();
-  }, [center, spots, focus]);
+  }, [marks, spots, focus]);
 
   useEffect(() => {
     let gone = false;
@@ -40,9 +41,11 @@ export default function CityMap({ label, center, spots, focus }: CityMapProps) {
         maxZoom: 19,
         attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
       }).addTo(made);
-      L.marker(center.at, { icon: L.divIcon({ className: "pin center", iconSize: [16, 16] }), alt: center.name, zIndexOffset: -500 })
-        .bindTooltip(center.name, { permanent: true, direction: "bottom", offset: [0, 8] })
-        .addTo(made);
+      marks.forEach((mark) => {
+        L.marker(mark.at, { icon: L.divIcon({ className: "pin center", iconSize: [16, 16] }), alt: mark.name, zIndexOffset: -500 })
+          .bindTooltip(mark.name, { permanent: true, direction: "bottom", offset: [0, 8] })
+          .addTo(made);
+      });
       spots.forEach((spot, i) => {
         L.marker(spot.at, {
           icon: L.divIcon({ className: "pin", html: String(i + 1), iconSize: [30, 30] }),
@@ -60,7 +63,7 @@ export default function CityMap({ label, center, spots, focus }: CityMapProps) {
       map.current?.remove();
       map.current = null;
     };
-  }, [center, spots]);
+  }, [marks, spots]);
 
   return <div ref={box} className="citymap" role="region" aria-label={label} />;
 }

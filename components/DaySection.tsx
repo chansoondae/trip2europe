@@ -126,7 +126,7 @@ export default function DaySection({ day, plan, art, air }: { day: Day; plan: Pl
               if (!meal) return null;
               const dish = plan.dishes?.[name];
               return (
-                <div key={name} className={meal.menu === "불포함" ? "off" : undefined}>
+                <div key={name} className={meal.menu === "불포함" ? "off" : meal.menu === "자유식" ? "free" : undefined}>
                   <dt>{name}</dt>
                   <dd>
                     {dish ?? menuName(meal.menu)}

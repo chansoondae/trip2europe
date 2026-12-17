@@ -25,7 +25,7 @@ export default function TourPage({ tour }: { tour: Tour }) {
 
   return (
     <>
-      <SiteHeader current="/" sections={[{ href: "#days", label: "일정" }, { href: "#price", label: "요금" }, { href: "#ready", label: "출발 안내" }]} />
+      <SiteHeader sections={[{ href: "#days", label: "일정" }, { href: "#price", label: "요금" }, { href: "#ready", label: "출발 안내" }]} />
 
       <main id="main">
         <section className="hero">

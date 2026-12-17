@@ -7,7 +7,7 @@ import { findTour, idOf, longDate, tours } from "@/lib/tour";
 export const dynamicParams = false;
 export const generateStaticParams = () => tours.map((tour) => ({ date: idOf(tour) }));
 
-export async function generateMetadata({ params }: PageProps<"/[date]">): Promise<Metadata> {
+export async function generateMetadata({ params }: PageProps<"/original/[date]">): Promise<Metadata> {
   const tour = findTour((await params).date);
   if (!tour) return {};
   const departure = longDate(tour.days[0].date);
@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: PageProps<"/[date]">): Promis
   };
 }
 
-export default async function DeparturePage({ params }: PageProps<"/[date]">) {
+export default async function DeparturePage({ params }: PageProps<"/original/[date]">) {
   const tour = findTour((await params).date);
   if (!tour) notFound();
   return <TourPage tour={tour} />;

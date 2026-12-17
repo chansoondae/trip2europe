@@ -10,7 +10,7 @@ export default function Departures({ current }: { current: string }) {
           const id = idOf(tour);
           return (
             <li key={id}>
-              <Link href={`/${id}`} scroll={false} aria-current={id === current ? "page" : undefined}>
+              <Link href={`/original/${id}`} scroll={false} aria-current={id === current ? "page" : undefined}>
                 <b>{longDate(tour.days[0].date)}</b>
                 <span>{longDate(tour.days[tour.days.length - 1].date)} 귀국</span>
               </Link>

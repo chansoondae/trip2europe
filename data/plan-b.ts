@@ -1,9 +1,10 @@
 /**
- * 홈 화면 일정에서 베네치아를 뺀 7박 9일. 로마에서 시작하는 일정과 파리에서 시작하는 일정 두 가지다.
+ * 8박 10일 일정에서 베네치아를 뺀 7박 9일. 로마에서 시작하는 일정과 파리에서 시작하는 일정 두 가지다.
  * 장소 설명은 itinerary.ts, 호텔·식사·선택관광은 tours/*.json을 그대로 쓴다.
  * 두 일정 모두 트리니티항공 직항을 타고 수요일에 출발해 다음 주 목요일에 돌아온다. 방향은 한 주씩 번갈아 바뀐다.
  * 저녁에 도착하므로 첫날은 관광이 없다.
- * 파리→로마의 항공 시각과 요금은 아직 정해지지 않았다.
+ * 파리→로마의 항공 시각(TW401, TW406)은 2025~2026년 여름 시간표에서 옮긴 예정 시각이다. 2027년 시간표가 나오면 고친다.
+ * 요금은 아직 정해지지 않았다.
  */
 import type { Day, Flight, Hotel } from "@/lib/tour";
 import { tours } from "@/lib/tour";
@@ -19,31 +20,44 @@ export type Spot = {
   /** 너무 멀어 도시 지도의 첫 화면에는 넣지 않는다. 이름을 누르면 보인다. */
   far?: true;
 };
-/** 첫 번째 호텔과 동급 호텔. 이름과 성급은 홈 화면과 같다. */
+/** 첫 번째 호텔과 동급 호텔. 이름과 성급은 8박 10일과 같다. */
 export type PlanHotel = Spot & {
   city: string;
   others: Spot[];
   /** 시내 중심으로 삼은 곳 */
   center: Spot;
+  /** 시내 중심과 함께 지도에 표시할 관광지 */
+  sights?: Spot[];
 };
 
-/** 홈 화면에서 그 도시에 묵는 날 */
+/** 8박 10일에서 그 도시에 묵는 날 */
 const HOME_DAY = { paris: 2, interlaken: 4, milan: 5, florence: 7, rome: 8 };
 type City = keyof typeof HOME_DAY;
 const homeDay = (day: number) => tours[0].days[day - 1];
-/** 홈 화면의 호텔 목록. 인터라켄에는 시내에 있는 센트럴 콘티넨탈을 세 번째에 더하고, 피렌체는 몬테카티니의 호텔을 맨 앞에 둔다. */
+/** TGV 리리아가 서는 리옹역에서 걸어가는 호텔 */
+const parisHotels: Hotel[] = [
+  { name: "이비스 파리 가르 드 리옹 디드로", nameEn: "ibis Paris Gare de Lyon Diderot", stars: 3 },
+  { name: "이비스 스타일스 파리 가르 드 리옹 TGV", nameEn: "ibis Styles Paris Gare de Lyon TGV", stars: 3 },
+  { name: "이비스 스타일스 파리 가르 드 리옹 바스티유", nameEn: "ibis Styles Paris Gare de Lyon Bastille", stars: 3 },
+];
+/**
+ * 8박 10일의 호텔 목록. 파리는 따로 정한다. 인터라켄에는 시내에 있는 센트럴 콘티넨탈을 세 번째에 더하고, 피렌체는 몬테카티니의 호텔을 맨 앞에 두고 93km 떨어진 그랜드 호텔 테르메를 뺀다.
+ * 로마는 바티칸에서 가까운 두 곳만 남긴다.
+ */
 const hotelsIn = (city: City): Hotel[] => {
+  if (city === "paris") return parisHotels;
   const list = homeDay(HOME_DAY[city]).hotels;
   if (city === "interlaken") return list.toSpliced(2, 0, { name: "호텔 센트럴 콘티넨탈", nameEn: "Hotel Central Continental", stars: 3 });
-  if (city === "florence") return list.toSorted((a, b) => Number(b.nameEn.includes("Columbia")) - Number(a.nameEn.includes("Columbia")));
+  if (city === "rome") return list.filter(({ nameEn }) => ["ERGIFE PALACE", "BELSTAY ROMA AURELIA"].includes(nameEn));
+  if (city === "florence") return list.filter(({ nameEn }) => nameEn !== "Grand Hotel Terme").toSorted((a, b) => Number(b.nameEn.includes("Columbia")) - Number(a.nameEn.includes("Columbia")));
   return list;
 };
 const nameIn = (city: City) => hotelsIn(city)[0].name;
 
 /** 동급 호텔 위치(구글 지도에서 확인). 여기에 없는 호텔은 지도에 나오지 않는다. */
 const SPOTS: Record<string, Omit<Spot, "name">> = {
-  "ibis Styles Parc des Expositions de Villepinte": { query: "ibis Styles Parc des Expositions de Villepinte, 54 Av. des Nations, 93420 Villepinte", at: [48.9723464, 2.5130049] },
-  "Campanile Paris Est - Porte de Bagnolet": { query: "Campanile Prime Paris Porte De Bagnolet, 28 Av. du Général de Gaulle, 93170 Bagnolet", at: [48.865308, 2.415439] },
+  "ibis Styles Paris Gare de Lyon TGV": { query: "ibis Styles Paris Gare de Lyon TGV, 28 bis Boulevard Diderot, 75012 Paris", at: [48.845916, 2.375592] },
+  "ibis Styles Paris Gare de Lyon Bastille": { query: "ibis Styles Paris Gare de Lyon Bastille, 52 Avenue Ledru-Rollin, 75012 Paris", at: [48.848135, 2.372013] },
   "Essential by Dorint Interlaken": { query: "Essential by Dorint Interlaken, Rugenparkstrasse 8/10, 3800 Interlaken", at: [46.6815929, 7.8514765] },
   Eigerblick: { query: "Eigerblick Hotel Grindelwald, Tuftbach 2, 3818 Grindelwald", at: [46.6288119, 8.0233388], far: true },
   "HOTEL FALKEN WENGEN": { query: "Hotel Falken, Waldbort, 3823 Wengen", at: [46.6050464, 7.9239391], far: true },
@@ -52,18 +66,15 @@ const SPOTS: Record<string, Omit<Spot, "name">> = {
   "UNAHOTELS Varese": { query: "UNA Hotels Varese, Via Francesco Albani 73, 21100 Varese", at: [45.834112, 8.8298894] },
   "HOTEL DELLA ROTONDA": { query: "Della Rotonda, Via Novara 53, 21047 Saronno", at: [45.6223494, 9.0169897] },
   "MERIDIANA COUNTRY": { query: "Hotel Meridiana Country, Via di Barberino 253, 50041 Calenzano", at: [43.9220044, 11.2053984] },
-  "Grand Hotel Terme": { query: "Grand Hotel Terme, Piazza Italia 8, 53042 Chianciano Terme", at: [43.0445153, 11.8128753] },
   Charme: { query: "Charme Hotel, Via delle Badie 228/1, 59100 Prato", at: [43.8581226, 11.0981142] },
   "ERGIFE PALACE": { query: "Ergife Palace Hotel, Largo Lorenzo Mossa 8, 00165 Roma", at: [41.8920561, 12.4193217] },
   "BELSTAY ROMA AURELIA": { query: "BELSTAY ROMA AURELIA, Via Bogliasco 27, 00165 Roma", at: [41.8876424, 12.4002347] },
-  "Mercure Eur Roma West": { query: "Mercure Roma West, Viale degli Eroi di Cefalonia 301, 00128 Roma", at: [41.7856706, 12.4345543] },
-  "Best Western Hotel I Triangoli": { query: "Best Western Hotel I Triangoli, Via Ermanno Wolf Ferrari 285, 00124 Roma", at: [41.7528284, 12.3722396] },
 };
 /** 원본의 피렌체 목록에 있는 아이 트리앙골리는 로마에 있어 피렌체 지도에서 뺀다. */
 const othersIn = (city: City): Spot[] =>
   hotelsIn(city)
     .slice(1)
-    .filter(({ nameEn }) => nameEn in SPOTS && !(city === "florence" && nameEn.includes("Triangoli")))
+    .filter(({ nameEn }) => nameEn in SPOTS)
     .map(({ name, nameEn }) => ({ name: name === nameEn ? "호텔 델라 로톤다" : name, ...SPOTS[nameEn] }));
 
 export const hotels: Record<City, PlanHotel> = {
@@ -71,9 +82,10 @@ export const hotels: Record<City, PlanHotel> = {
     city: "파리",
     name: nameIn("paris"),
     others: othersIn("paris"),
-    query: "ibis Villepinte Parc des Expositions, A104 Sortie No2, 95972 Villepinte",
-    at: [48.9665422, 2.5171992],
+    query: "ibis Paris Gare de Lyon Diderot 12ème, 31 bis Boulevard Diderot, 75012 Paris",
+    at: [48.846341, 2.376621],
     center: { name: "노트르담 대성당", query: "Cathédrale Notre-Dame de Paris, Paris", at: [48.8529682, 2.3499021] },
+    sights: [{ name: "리옹역", query: "Gare de Lyon, Paris", at: [48.8443818, 2.3748001] }],
   },
   interlaken: {
     city: "인터라켄",
@@ -103,9 +115,9 @@ export const hotels: Record<City, PlanHotel> = {
     city: "로마",
     name: nameIn("rome"),
     others: othersIn("rome"),
-    query: "SHG Hotel Antonella, Via Pontina km 28, 00071 Pomezia",
-    at: [41.6836576, 12.4944592],
-    center: { name: "판테온", query: "Pantheon, Piazza della Rotonda, Roma", at: [41.8986, 12.4769] },
+    ...SPOTS["ERGIFE PALACE"],
+    center: { name: "콜로세움", query: "Colosseo, Piazza del Colosseo, Roma", at: [41.8902102, 12.4922309] },
+    sights: [{ name: "바티칸", query: "Basilica di San Pietro, Città del Vaticano", at: [41.9021667, 12.4539367] }],
   },
 };
 
@@ -120,7 +132,7 @@ type PlanDay = {
 };
 export type PlanB = { title: string; lead: string; days: PlanDay[] };
 
-/** 홈 화면 원고에서 그날 그 도시의 장소만 가져온다. */
+/** 8박 10일 원고에서 그날 그 도시의 장소만 가져온다. */
 const placesOf = (day: number, city: string): Place[] => home[day].stops.find((stop) => stop.city === city)?.places ?? [];
 
 type Draft = {
@@ -132,11 +144,9 @@ type Draft = {
   plan: Plan;
   /** 조식, 중식, 석식 순서. 빈 문자열은 표시하지 않는다. */
   meals: [string, string, string];
-  /** 선택관광을 가져올 홈 화면의 일차 */
-  optionsFrom?: number;
 };
 const build = (drafts: Draft[]): PlanDay[] =>
-  drafts.map(({ cities, art, hotel, air, flights, plan, meals, optionsFrom }, i) => ({
+  drafts.map(({ cities, art, hotel, air, flights, plan, meals }, i) => ({
     art,
     hotel,
     air,
@@ -148,7 +158,7 @@ const build = (drafts: Draft[]): PlanDay[] =>
       highlights: [],
       flights: flights ?? [],
       stops: [],
-      options: optionsFrom ? homeDay(optionsFrom).options : [],
+      options: [],
       hotels: hotel ? hotelsIn(hotel) : [],
       meals: Object.fromEntries(
         (["조식", "중식", "석식"] as const).flatMap((name, j) => (meals[j] ? [[name, { menu: meals[j], special: false }]] : [])),
@@ -157,20 +167,96 @@ const build = (drafts: Draft[]): PlanDay[] =>
   }));
 
 const WESTERN = "현지식[양식]";
+/** 각자 사 먹는 식사. 화면에 붉은색으로 나온다. */
+const FREE_MEAL = "자유식";
+const flightNote = "항공 시각은 예정이며, 항공사 일정이 확정되면 바뀔 수 있습니다.";
 const arrival: Draft = {
   cities: ["인천"],
   plan: { summary: "인천국제공항에 도착합니다. 여행이 끝나는 날입니다.", stops: [] },
   meals: ["기내식", "", ""],
 };
-/** 홈 화면 1–2일차의 파리 장소를 적은 순서대로 고른다. */
-const parisPlaces = (...names: string[]) =>
-  names
-    .flatMap((name) => [...placesOf(2, "파리"), ...placesOf(1, "파리")].filter((place) => place.name.includes(name)));
+/** 파리에서 하루에 보는 세 곳. 두 방향이 함께 쓴다. */
+const parisStops: Plan["stops"] = [
+  {
+    city: "파리",
+    places: [
+      { name: "루브르 박물관", main: true, mode: "내부 관람, 입장료 포함", text: "〈모나리자〉와 〈밀로의 비너스〉가 있는 박물관입니다. 가이드와 함께 대표작을 둘러봅니다." },
+      { name: "오르세 미술관", main: true, mode: "내부 관람, 입장료 포함", text: "옛 기차역을 고친 미술관으로, 모네와 르누아르, 반 고흐의 그림이 모여 있습니다." },
+      { name: "에펠탑", main: true, mode: "외관 관람", text: "1889년 만국박람회 때 세운 철탑입니다. 탑이 잘 보이는 곳에서 사진을 찍습니다." },
+    ],
+  },
+];
+const parisNotes = [
+  "루브르와 오르세는 사전 예약으로 진행하며, 예약 시간에 따라 관광 순서가 바뀔 수 있습니다.",
+  "오르세는 밖에서 설명을 들은 뒤 안에서는 수신기를 쓰며 자유롭게 관람합니다.",
+  "단체 예약이 어렵거나 휴관하면 다른 미술관으로 바뀔 수 있습니다.",
+  "전시실 사정에 따라 볼 수 있는 작품이 달라질 수 있습니다.",
+];
 
+/** 스위스 전문가가 인터라켄에 도착하는 날부터 떠나는 날까지 사흘을 함께한다. 두 방향이 함께 쓴다. */
+const swissGuide = "스위스 전문가 차가운순대";
+const hikingDay: Plan = {
+  summary: `${swissGuide}와 함께 걸으며 아이거, 묀히, 융프라우 3봉을 제대로 느껴 봅니다.`,
+  stops: [
+    {
+      city: "인터라켄",
+      places: [
+        { name: "융프라우 하이킹", main: true, text: `${swissGuide}가 융프라우, 피르스트, 멘리헨, 하더 쿨름, 뮈렌 등에서 그날 상황에 맞는 코스를 골라 안내합니다.` },
+        ...placesOf(4, "인터라켄")
+          .filter(({ name }) => name.includes("VIP 패스"))
+          .map(({ name }): Place => ({ name, text: "융프라우요흐를 한 번 왕복하고, 이 지역의 산악열차와 케이블카를 탈 수 있는 패스입니다." })),
+      ],
+    },
+  ],
+  notes: [
+    "하이킹은 날씨, 눈 상태, 일행의 체력에 따라 코스가 바뀌거나 취소될 수 있습니다.",
+    "걷기 편한 신발과 바람막이 같은 겉옷을 준비해 주세요.",
+    // 융프라우요흐 좌석은 여행사가 예약하므로 손님에게 안내하지 않는다.
+    ...(home[4].notes ?? []).filter((note) => !note.includes("좌석을 예약")),
+  ],
+};
 /** 인터라켄에 도착한 오후 */
 const interlakenFree: Place[] = [
+  { name: swissGuide, text: "오늘부터 모레까지 사흘 동안 함께합니다. 내일은 융프라우 하이킹을 합니다." },
   { name: "자유 시간", mode: "자유 시간", text: "인터라켄 시내와 회에마테 공원을 각자 둘러봅니다." },
 ];
+
+/** 벤츠 밴 투어는 8박 10일에서는 선택관광이지만 여기서는 요금에 포함한다. */
+const romeCity: Place[] = [
+  { name: "벤츠 밴 로마 투어", main: true, mode: "요금 포함", text: "벤츠 밴을 타고 약 3시간 동안 콜로세움에서 트레비 분수까지 로마 시내를 편하게 둘러봅니다." },
+  ...placesOf(9, "로마").map((place): Place => ({ ...place, main: undefined })),
+];
+const vatican = placesOf(8, "로마").map((place): Place =>
+  place.name.startsWith("바티칸 박물관") ? { ...place, mode: "내부 관람, 우선 입장권 포함" } : place,
+);
+/** "개별 선택"은 원하는 사람만 가고 입장료를 각자 낸다. */
+const optionalNote = "‘개별 선택’으로 표시한 곳은 원하는 분만 가며, 입장료는 각자 냅니다.";
+/** 자유 시간 바로 앞에 개별 선택 장소를 넣는다. */
+const withOptional = (places: Place[], ...optional: Place[]): Place[] => [
+  ...places.filter(({ mode }) => mode !== "자유 시간"),
+  ...optional,
+  ...places.filter(({ mode }) => mode === "자유 시간"),
+];
+const operaMuseum: Place = {
+  name: "두오모 오페라 박물관",
+  mode: "개별 선택",
+  text: "미켈란젤로가 말년에 깎은 〈반디니의 피에타〉와 기베르티의 〈천국의 문〉 원본이 있습니다.",
+};
+const bellTower: Place = {
+  name: "조토의 종탑",
+  mode: "개별 선택",
+  text: "414개의 계단을 올라 두오모의 붉은 돔을 바로 옆에서 봅니다.",
+};
+const towerNote = "종탑은 시간을 정해 미리 예약해야 하며, 승강기가 없습니다.";
+/** 밀라노는 시내를 보지 않고 잠만 잔다. */
+const milanHotel: Place = { name: "호텔 도착", text: "시내 관광 없이 숙소로 바로 들어가 저녁을 먹고 쉽니다." };
+const milanNotes = ["숙박 도시는 근처의 다른 도시로 바뀔 수 있습니다.", "밀라노 도착 시간은 도로 사정에 따라 늦어질 수 있습니다."];
+const uffizi: Place = {
+  name: "우피치 미술관",
+  main: true,
+  mode: "내부 관람, 입장료 포함",
+  text: "보티첼리의 〈비너스의 탄생〉과 〈프리마베라〉가 있는, 르네상스 미술을 대표하는 미술관입니다.",
+};
 
 const romeToParis: Draft[] = [
   {
@@ -195,12 +281,10 @@ const romeToParis: Draft[] = [
     hotel: "rome",
     plan: {
       summary: "바티칸 박물관과 성 베드로 대성당 안으로 들어간 뒤, 고대 로마의 한가운데를 걷습니다.",
-      stops: [{ city: "로마", places: [...placesOf(8, "로마"), ...placesOf(9, "로마")] }],
-      dishes: { 석식: home[8].dishes?.석식 },
-      notes: home[8].notes,
+      stops: [{ city: "로마", places: [...vatican, ...romeCity] }],
+      notes: home[8].notes?.filter((note) => !note.includes("저녁 메뉴")),
     },
-    meals: ["호텔식", WESTERN, "현지식[한식]"],
-    optionsFrom: 9,
+    meals: ["호텔식", WESTERN, FREE_MEAL],
   },
   {
     cities: ["로마", "피렌체"],
@@ -208,20 +292,33 @@ const romeToParis: Draft[] = [
     hotel: "florence",
     plan: {
       ...home[7],
-      stops: [{ city: "피렌체", arrive: "로마에서 전용 차량으로 약 3시간 30분", places: placesOf(7, "피렌체") }],
+      summary: "르네상스가 시작된 도시입니다. 우피치에서 보티첼리의 그림을 보고, 언덕에서 피렌체를 내려다봅니다.",
+      // 우피치는 월요일에 쉰다. 이 날은 금요일이라 볼 수 있다.
+      stops: [{ city: "피렌체", arrive: "로마에서 전용 차량으로 약 3시간 30분", places: [uffizi, ...placesOf(7, "피렌체")] }],
+      notes: ["우피치 미술관은 사전 예약으로 진행하며, 예약 시간에 따라 관광 순서가 바뀔 수 있습니다.", ...(home[7].notes ?? [])],
     },
-    meals: ["호텔식 또는 도시락", WESTERN, "불포함"],
+    meals: ["호텔식 또는 도시락", WESTERN, "호텔식"],
   },
   {
     cities: ["피렌체", "밀라노"],
     art: "밀라노",
     hotel: "milan",
     plan: {
-      ...home[5],
-      summary: "북쪽으로 올라가, 오후는 밀라노 한복판에서 자유롭게 보냅니다.",
-      stops: [{ city: "밀라노", arrive: "피렌체에서 전용 차량으로 이동", places: placesOf(5, "밀라노") }],
+      summary: "다시 피렌체로 나가 골목과 광장을 천천히 즐기고, 저녁에 밀라노 숙소로 바로 들어갑니다.",
+      stops: [
+        {
+          city: "피렌체",
+          places: [
+            { name: "피렌체에서 보내는 자유 시간", main: true, text: "전날 보지 못한 곳을 찾아가거나, 가죽 시장과 골목의 공방을 둘러봅니다." },
+            operaMuseum,
+            bellTower,
+          ],
+        },
+        { city: "밀라노", arrive: "피렌체에서 전용 차량으로 이동", places: [milanHotel] },
+      ],
+      notes: [optionalNote, towerNote, ...milanNotes],
     },
-    meals: ["호텔식", WESTERN, "불포함"],
+    meals: ["호텔식", FREE_MEAL, "호텔식"],
   },
   {
     cities: ["밀라노", "인터라켄"],
@@ -233,28 +330,29 @@ const romeToParis: Draft[] = [
       dishes: { 석식: home[3].dishes?.석식 },
       notes: ["호텔은 스위스의 다른 지역으로 바뀔 수 있습니다."],
     },
-    meals: ["호텔식", WESTERN, WESTERN],
+    meals: ["호텔식", FREE_MEAL, WESTERN],
   },
-  { cities: ["인터라켄"], art: "인터라켄", hotel: "interlaken", plan: home[4], meals: ["호텔식", "불포함", "불포함"] },
+  { cities: ["인터라켄"], art: "인터라켄", hotel: "interlaken", plan: hikingDay, meals: ["호텔식", FREE_MEAL, "현지식[한식]"] },
   {
-    cities: ["인터라켄", "루체른", "바젤", "파리"],
-    art: "루체른",
+    cities: ["인터라켄", "바젤", "파리"],
+    art: "파리",
     hotel: "paris",
     plan: {
-      summary: "호수의 도시 루체른을 걷고, 바젤에서 저녁 열차를 타고 파리로 갑니다.",
+      summary: `${swissGuide}와 함께하는 마지막 날입니다. 바젤로 가서 저녁 열차를 타고 파리로 갑니다.`,
       stops: [
-        { city: "루체른", arrive: "인터라켄에서 전용 차량으로 약 1시간 30분", places: placesOf(3, "루체른") },
         {
           city: "바젤",
-          arrive: "루체른에서 전용 차량으로 이동",
-          places: [{ name: "TGV Lyria 9230", mode: "요금 포함", text: "바젤 18:34 출발, 파리 21:37 도착 예정입니다. 저녁은 도시락으로 먹습니다." }],
+          arrive: "인터라켄에서 전용 차량으로 이동",
+          places: [
+            { name: "자유 시간", mode: "자유 시간", text: "열차를 타기 전까지 구시가지와 라인강 변을 각자 둘러봅니다." },
+            { name: "TGV Lyria 9230", mode: "요금 포함", text: "바젤 18:34 출발, 파리 21:37 도착 예정입니다." },
+          ],
         },
-        { city: "파리", arrive: "바젤에서 TGV Lyria로 3시간 3분", places: [] },
+        { city: "파리", arrive: "바젤에서 TGV Lyria로 3시간 3분", places: [{ name: "호텔 도착", text: "리옹역에 내려 호텔까지 걸어갑니다." }] },
       ],
       notes: ["열차 시간은 현지 사정에 따라 바뀔 수 있습니다."],
     },
-    meals: ["호텔식", WESTERN, "도시락"],
-    optionsFrom: 3,
+    meals: ["호텔식", WESTERN, FREE_MEAL],
   },
   {
     cities: ["파리"],
@@ -269,24 +367,15 @@ const romeToParis: Draft[] = [
       },
     ],
     plan: {
-      summary: "오전에는 미술관, 오후에는 에펠탑과 센강. 관광을 마치고 공항으로 갑니다.",
-      stops: [
-        {
-          city: "파리",
-          places: [
-            ...parisPlaces("루브르", "안젤리나", "트로카데로", "유람선"),
-            ...parisPlaces("샹젤리제", "개선문").map((place): Place => ({ ...place, mode: "차창 관람" })),
-          ],
-        },
-      ],
-      dishes: { 중식: home[1].dishes?.석식 },
-      notes: [...(home[2].notes ?? []).filter((note) => !note.startsWith("자유 시간")), ...(home[1].notes ?? [])],
+      summary: "루브르에서 오르세, 에펠탑까지. 파리의 대표 세 곳을 하루에 보고 공항으로 갑니다.",
+      stops: parisStops,
+      notes: [...parisNotes, "저녁 비행기 시간에 맞춰 관람 시간이 줄어들 수 있습니다."],
     },
-    meals: ["호텔식", WESTERN, "기내식"],
+    meals: ["호텔식", FREE_MEAL, "기내식"],
   },
   {
     ...arrival,
-    air: "트리니티항공",
+    air: "트리니티항공 TW402",
     plan: { ...arrival.plan, summary: "오후 3시 40분 인천국제공항에 도착합니다. 여행이 끝나는 날입니다." },
   },
 ];
@@ -296,16 +385,33 @@ const parisToRome: Draft[] = [
     cities: ["인천", "파리"],
     art: "파리",
     hotel: "paris",
-    air: "트리니티항공 직항, 인천에서 파리",
-    plan: { summary: "직항으로 파리에 갑니다. 저녁 무렵 도착해 관광 없이 호텔로 이동해 쉽니다.", stops: [] },
+    flights: [
+      {
+        airline: "트리니티항공",
+        number: "TW401",
+        duration: "15시간",
+        from: { time: "10:10", date: "수요일", city: "인천", code: "ICN" },
+        to: { time: "18:10", date: "수요일", city: "파리", code: "CDG" },
+      },
+    ],
+    plan: {
+      summary: "트리니티항공 직항으로 파리에 갑니다. 저녁에 도착해 관광 없이 호텔로 이동해 쉽니다.",
+      stops: [],
+      notes: [flightNote],
+    },
     meals: ["", "기내식", "기내식"],
   },
   {
     cities: ["파리"],
     art: "루브르 박물관",
     hotel: "paris",
-    plan: { ...home[2], dishes: { 석식: home[1].dishes?.석식 } },
-    meals: ["호텔식", WESTERN, WESTERN],
+    plan: {
+      summary: "루브르에서 오르세, 에펠탑까지. 파리의 대표 세 곳을 하루에 봅니다.",
+      stops: parisStops,
+      dishes: { 석식: home[1].dishes?.석식 },
+      notes: parisNotes,
+    },
+    meals: ["호텔식", FREE_MEAL, WESTERN],
   },
   {
     cities: ["파리", "로잔", "인터라켄"],
@@ -317,53 +423,125 @@ const parisToRome: Draft[] = [
         {
           city: "로잔",
           arrive: "파리에서 TGV Lyria로 3시간 43분",
-          places: [{ name: "TGV Lyria 9261", mode: "요금 포함", text: "파리 07:54 출발, 로잔 11:37 도착 예정입니다. 점심은 도시락으로 먹습니다." }],
+          places: [{ name: "TGV Lyria 9261", mode: "요금 포함", text: "호텔에서 걸어서 리옹역으로 갑니다. 파리 07:54 출발, 로잔 11:37 도착 예정입니다." }],
         },
         { city: "인터라켄", arrive: "로잔에서 전용 차량으로 이동", places: interlakenFree },
       ],
       dishes: { 석식: home[3].dishes?.석식 },
       notes: ["열차 시간은 현지 사정에 따라 바뀔 수 있습니다.", "호텔은 스위스의 다른 지역으로 바뀔 수 있습니다."],
     },
-    meals: ["호텔식 또는 도시락", "도시락", WESTERN],
+    meals: ["호텔식 또는 도시락", FREE_MEAL, WESTERN],
   },
-  { cities: ["인터라켄"], art: "인터라켄", hotel: "interlaken", plan: home[4], meals: ["호텔식", "불포함", "불포함"] },
-  { cities: ["인터라켄", "밀라노"], art: "밀라노", hotel: "milan", plan: home[5], meals: ["호텔식", WESTERN, "불포함"] },
+  {
+    cities: ["인터라켄"],
+    art: "인터라켄",
+    hotel: "interlaken",
+    plan: hikingDay,
+    meals: ["호텔식", FREE_MEAL, "현지식[한식]"],
+  },
+  {
+    cities: ["인터라켄", "밀라노"],
+    art: "밀라노",
+    hotel: "milan",
+    plan: {
+      summary: "오후까지 스위스를 마음껏 즐기고, 알프스를 넘어 저녁에 밀라노 숙소로 바로 들어갑니다.",
+      stops: [
+        {
+          city: "인터라켄",
+          places: [
+            {
+              name: "오후까지 스위스 즐기기",
+              main: true,
+              text: `${swissGuide}와 함께하는 마지막 날입니다. 그날 상황에 맞는 코스를 골라 다닌 뒤 밀라노로 출발합니다.`,
+            },
+          ],
+        },
+        {
+          city: "밀라노",
+          arrive: "인터라켄에서 전용 차량으로 약 4시간",
+          places: [milanHotel],
+        },
+      ],
+      notes: milanNotes,
+    },
+    meals: ["호텔식", FREE_MEAL, "호텔식"],
+  },
   {
     cities: ["밀라노", "피렌체"],
     art: "피렌체",
     hotel: "florence",
-    plan: { ...home[7], stops: [{ city: "피렌체", arrive: "밀라노에서 전용 차량으로 이동", places: placesOf(7, "피렌체") }] },
-    meals: ["호텔식", WESTERN, "불포함"],
+    // 늘 월요일이라 우피치와 아카데미아가 쉰다. 월요일에 여는 두오모 오페라 박물관과 종탑을 본다.
+    plan: {
+      ...home[7],
+      summary: "르네상스가 시작된 도시입니다. 두오모 주변을 걷고, 원하는 분은 미켈란젤로의 피에타를 보거나 종탑에 오릅니다.",
+      stops: [
+        {
+          city: "피렌체",
+          arrive: "밀라노에서 전용 차량으로 이동",
+          places: withOptional(placesOf(7, "피렌체"), operaMuseum, bellTower),
+        },
+      ],
+      notes: [
+        optionalNote,
+        towerNote,
+        ...(home[7].notes ?? []),
+      ],
+      // 스테이크는 다음 날 점심에 먹는다.
+      dishes: undefined,
+    },
+    meals: ["호텔식", FREE_MEAL, "호텔식"],
   },
-  // 8일차는 늘 수요일이다. 6월 2일 공화국 기념일에 콜로세움 주변이 통제되므로 콜로세움을 앞날에 본다.
+  // 7일차는 늘 화요일이라 전날 쉰 우피치를 연다.
   {
     cities: ["피렌체", "로마"],
     art: "포로 로마노",
     hotel: "rome",
     plan: {
-      summary: "로마로 내려와 콜로세움에서 트레비 분수까지, 고대 로마의 한가운데를 걷습니다.",
-      stops: [{ city: "로마", arrive: "피렌체에서 전용 차량으로 약 3시간 30분", places: placesOf(9, "로마") }],
-      dishes: home[8].dishes,
-      notes: home[8].notes?.filter((note) => note.includes("저녁 메뉴")),
+      summary: "오전에 우피치에서 보티첼리를 만나고, 티본 스테이크로 점심을 먹은 뒤 로마로 내려갑니다.",
+      stops: [
+        { city: "피렌체", places: [uffizi] },
+        {
+          city: "로마",
+          arrive: "피렌체에서 전용 차량으로 약 3시간 30분",
+          places: [{ name: "호텔 도착", text: "저녁 무렵 도착해 관광 없이 쉽니다." }],
+        },
+      ],
+      dishes: { 중식: "피오렌티나 티본 스테이크" },
+      notes: ["우피치 미술관은 사전 예약으로 진행하며, 예약 시간에 따라 출발 시간이 바뀔 수 있습니다."],
     },
-    meals: ["호텔식 또는 도시락", WESTERN, "현지식[한식]"],
-    optionsFrom: 9,
+    meals: ["호텔식", WESTERN, FREE_MEAL],
   },
+  // 8일차는 늘 수요일이다. 오전에는 교황 알현으로 대성당이 닫힐 수 있어 로마 시내를 먼저 본다.
+  // 6월 2일은 공화국 기념일이라 콜로세움 주변이 통제된다.
   {
     cities: ["로마"],
     art: "바티칸 박물관",
-    air: "트리니티항공 직항, 로마에서 인천",
+    flights: [
+      {
+        airline: "트리니티항공",
+        number: "TW406",
+        duration: "11시간 55분",
+        from: { time: "21:15", date: "수요일", city: "로마", code: "FCO" },
+        to: { time: "16:10", date: "목요일", city: "다음 날 인천", code: "ICN" },
+      },
+    ],
     plan: {
-      summary: "바티칸 박물관과 성 베드로 대성당 안으로 들어간 뒤, 공항으로 갑니다.",
-      stops: [{ city: "로마", places: placesOf(8, "로마") }],
+      summary: "오전에는 로마 시내를, 오후에는 바티칸을 둘러보고 공항으로 갑니다.",
+      stops: [{ city: "로마", places: [...romeCity, ...vatican] }],
       notes: [
         ...(home[8].notes ?? []).filter((note) => !note.includes("저녁 메뉴") && !note.includes("오전과 오후")),
         "수요일 오전에 교황 알현 행사가 있으면 대성당은 행사가 끝난 뒤에 들어갑니다.",
+        flightNote,
+        "비행기 시간이나 국경일 도로 통제에 따라 관광 순서와 장소가 바뀔 수 있습니다.",
       ],
     },
     meals: ["호텔식", WESTERN, "기내식"],
   },
-  { ...arrival, air: "트리니티항공" },
+  {
+    ...arrival,
+    air: "트리니티항공 TW406",
+    plan: { ...arrival.plan, summary: "오후 4시 10분 인천국제공항에 도착할 예정입니다. 여행이 끝나는 날입니다." },
+  },
 ];
 
 const plans = {

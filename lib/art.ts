@@ -107,7 +107,7 @@ const artworks: Artwork[] = [
     artist: "안젤로 인간니",
     year: "1838",
     alt: "19세기 밀라노 두오모 광장과 대성당을 그린 그림",
-    note: "갤러리아가 들어서기 전의 두오모 광장입니다. 지금 광장에 서서 무엇이 달라졌는지 비교해 보세요.",
+    note: "갤러리아가 들어서기 전의 두오모 광장입니다. 장사꾼과 나들이 나온 사람들로 북적입니다.",
     source: commons("Piazza Duomo in Milan (1838), by Angelo Inganni.jpg"),
   },
   {

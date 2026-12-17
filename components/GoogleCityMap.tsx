@@ -24,7 +24,7 @@ function loadGoogle(key: string) {
 }
 
 /** 시내 중심과 예정 호텔을 번호 핀으로 표시한 구글 지도 */
-export default function GoogleCityMap({ apiKey, label, center, spots, focus }: CityMapProps & { apiKey: string }) {
+export default function GoogleCityMap({ apiKey, label, marks, spots, focus }: CityMapProps & { apiKey: string }) {
   const box = useRef<HTMLDivElement>(null);
   const map = useRef<google.maps.Map>(null);
   const view = useRef<() => void>(() => {});
@@ -39,11 +39,11 @@ export default function GoogleCityMap({ apiKey, label, center, spots, focus }: C
         return;
       }
       const bounds = new google.maps.LatLngBounds();
-      [center, ...spots.filter(({ far }) => !far)].forEach(({ at }) => bounds.extend(toLatLng(at)));
+      [...marks, ...spots.filter(({ far }) => !far)].forEach(({ at }) => bounds.extend(toLatLng(at)));
       map.current.fitBounds(bounds, 56);
     };
     view.current();
-  }, [center, spots, focus]);
+  }, [marks, spots, focus]);
 
   useEffect(() => {
     let gone = false;
@@ -68,16 +68,18 @@ export default function GoogleCityMap({ apiKey, label, center, spots, focus }: C
           strokeWeight: 2,
           labelOrigin,
         });
-        markers.push(
-          new google.maps.Marker({
-            map: made,
-            position: { lat: center.at[0], lng: center.at[1] },
-            title: center.name,
-            icon: pin(COLORS.center, 8, new google.maps.Point(0, 2.6)),
-            label: { text: center.name, color: COLORS.ink, fontSize: "14px", fontWeight: "600" },
-            zIndex: 0,
-          }),
-        );
+        marks.forEach((mark) => {
+          markers.push(
+            new google.maps.Marker({
+              map: made,
+              position: { lat: mark.at[0], lng: mark.at[1] },
+              title: mark.name,
+              icon: pin(COLORS.center, 8, new google.maps.Point(0, 3)),
+              label: { className: "mark", text: mark.name, color: COLORS.ink, fontSize: "14px", fontWeight: "600" },
+              zIndex: 0,
+            }),
+          );
+        });
         spots.forEach((spot, i) => {
           markers.push(
             new google.maps.Marker({
@@ -99,7 +101,7 @@ export default function GoogleCityMap({ apiKey, label, center, spots, focus }: C
       markers.forEach((marker) => marker.setMap(null));
       map.current = null;
     };
-  }, [apiKey, center, spots]);
+  }, [apiKey, marks, spots]);
 
   return <div ref={box} className="citymap" role="region" aria-label={label} />;
 }
