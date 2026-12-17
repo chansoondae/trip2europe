@@ -18,7 +18,9 @@ npm run build    # 배포용 빌드
 npm run lint
 ```
 
-Next.js 16(App Router), React 19, TypeScript로 만들었습니다. 모든 페이지는 빌드할 때 미리 만들어지므로, 내용을 고치면 다시 배포해야 합니다. 환경 변수와 API 키는 필요 없습니다.
+Next.js 16(App Router), React 19, TypeScript로 만들었습니다. 모든 페이지는 빌드할 때 미리 만들어지므로, 내용을 고치면 다시 배포해야 합니다.
+
+구글 지도 키는 선택입니다. `.env.local`과 배포 서버의 환경 변수에 `NEXT_PUBLIC_GOOGLE_MAPS_API_KEY`를 넣으면 도시별 지도가 구글 지도로 나오고, 없으면 OpenStreetMap으로 나옵니다. 브라우저에 보이는 키이므로 구글 클라우드에서 사이트 주소와 Maps JavaScript API로만 쓰도록 제한합니다.
 
 ## 내용 고치기
 
@@ -45,5 +47,5 @@ Next.js 16(App Router), React 19, TypeScript로 만들었습니다. 모든 페�
 
 ## 지도와 그림
 
-- 호텔 전체 지도는 구글 지도, 도시별 지도는 Leaflet과 OpenStreetMap을 씁니다. 구글 지도는 키 없이 여는 방식이라 구글이 막으면 나오지 않을 수 있습니다.
+- 도시별 지도는 구글 지도 키가 있으면 구글 지도, 없으면 Leaflet과 OpenStreetMap을 씁니다. 호텔 전체 지도는 키 없이 여는 구글 지도라 구글이 막으면 나오지 않을 수 있습니다.
 - 그림은 모두 퍼블릭 도메인이며, 출처는 `lib/art.ts`에 적어 두었습니다.

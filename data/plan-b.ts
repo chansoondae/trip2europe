@@ -16,6 +16,8 @@ export type Spot = {
   query: string;
   /** 위도, 경도. 직선거리 계산에 쓴다. */
   at: [number, number];
+  /** 너무 멀어 도시 지도의 첫 화면에는 넣지 않는다. 이름을 누르면 보인다. */
+  far?: true;
 };
 /** 첫 번째 호텔과 동급 호텔. 이름과 성급은 홈 화면과 같다. */
 export type PlanHotel = Spot & {
@@ -43,8 +45,8 @@ const SPOTS: Record<string, Omit<Spot, "name">> = {
   "ibis Styles Parc des Expositions de Villepinte": { query: "ibis Styles Parc des Expositions de Villepinte, 54 Av. des Nations, 93420 Villepinte", at: [48.9723464, 2.5130049] },
   "Campanile Paris Est - Porte de Bagnolet": { query: "Campanile Prime Paris Porte De Bagnolet, 28 Av. du Général de Gaulle, 93170 Bagnolet", at: [48.865308, 2.415439] },
   "Essential by Dorint Interlaken": { query: "Essential by Dorint Interlaken, Rugenparkstrasse 8/10, 3800 Interlaken", at: [46.6815929, 7.8514765] },
-  Eigerblick: { query: "Eigerblick Hotel Grindelwald, Tuftbach 2, 3818 Grindelwald", at: [46.6288119, 8.0233388] },
-  "HOTEL FALKEN WENGEN": { query: "Hotel Falken, Waldbort, 3823 Wengen", at: [46.6050464, 7.9239391] },
+  Eigerblick: { query: "Eigerblick Hotel Grindelwald, Tuftbach 2, 3818 Grindelwald", at: [46.6288119, 8.0233388], far: true },
+  "HOTEL FALKEN WENGEN": { query: "Hotel Falken, Waldbort, 3823 Wengen", at: [46.6050464, 7.9239391], far: true },
   "Hotel Central Continental": { query: "Hotel Central Continental, Bahnhofstrasse 43, 3800 Interlaken", at: [46.6843269, 7.8506397] },
   "Just Hotel Lomazzo Fiera": { query: "Just Hotel Lomazzo, Via Ceresio 49, 22074 Lomazzo", at: [45.7098998, 9.0249575] },
   "UNAHOTELS Varese": { query: "UNA Hotels Varese, Via Francesco Albani 73, 21100 Varese", at: [45.834112, 8.8298894] },

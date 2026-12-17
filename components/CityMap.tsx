@@ -5,25 +5,25 @@ import type { Map as LeafletMap } from "leaflet";
 import { useEffect, useRef } from "react";
 import type { Spot } from "@/data/plan-b";
 
-type Props = {
+export type CityMapProps = {
   label: string;
   center: Spot;
   spots: Spot[];
-  /** 가까이 볼 호텔의 순서. 비우면 시내 중심과 모든 호텔을 보여 준다. */
+  /** 가까이 볼 호텔의 순서. 비우면 시내 중심과 멀지 않은 호텔을 모두 보여 준다. */
   focus: number | null;
 };
 
 const CLOSE_UP = 16;
 
-/** 시내 중심과 예정 호텔을 번호 핀으로 표시한다. 지도 그림은 오픈스트리트맵이고 API 키가 필요 없다. */
-export default function CityMap({ label, center, spots, focus }: Props) {
+/** 시내 중심과 예정 호텔을 번호 핀으로 표시한다. 구글 지도 키가 없을 때 쓰는 오픈스트리트맵 지도다. */
+export default function CityMap({ label, center, spots, focus }: CityMapProps) {
   const box = useRef<HTMLDivElement>(null);
   const map = useRef<LeafletMap>(null);
   const view = useRef<() => void>(() => {});
 
   useEffect(() => {
     view.current = () => {
-      if (focus === null) map.current?.fitBounds([center, ...spots].map(({ at }) => at), { padding: [56, 56], maxZoom: CLOSE_UP });
+      if (focus === null) map.current?.fitBounds([center, ...spots.filter(({ far }) => !far)].map(({ at }) => at), { padding: [56, 56], maxZoom: CLOSE_UP });
       else map.current?.setView(spots[focus].at, CLOSE_UP);
     };
     view.current();

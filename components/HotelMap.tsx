@@ -2,7 +2,11 @@
 
 import { useMemo, useState } from "react";
 import CityMap from "@/components/CityMap";
+import GoogleCityMap from "@/components/GoogleCityMap";
 import type { PlanHotel, Spot } from "@/data/plan-b";
+
+/** .env.local이나 배포 서버의 환경 변수에 넣는다. 브라우저에 보이는 값이라 구글에서 사이트 주소로 제한해 둔다. */
+const GOOGLE_KEY = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY;
 
 type Props = { title: string; stays: { hotel: PlanHotel; days: string }[] };
 
@@ -38,6 +42,10 @@ export default function HotelMap({ title, stays }: Props) {
   const hotel = picked === null ? null : stays[picked].hotel;
   /** 첫 번째 호텔과 동급 호텔 */
   const spots = useMemo<Spot[]>(() => (hotel ? [hotel, ...hotel.others] : []), [hotel]);
+
+  const far = spots.flatMap((spot, i) => (spot.far ? [`${i + 1}번`] : [])).join(", ");
+
+  const cityMap = hotel && { label: `${hotel.city} 시내 중심과 예정 호텔 지도`, center: hotel.center, spots, focus };
 
   return (
     <section className="hotels" aria-labelledby="hotels-title">
@@ -96,8 +104,12 @@ export default function HotelMap({ title, stays }: Props) {
             <p>도시를 누르면 시내 중심과 예정 호텔이 모두 보입니다.</p>
           )}
         </div>
-        {hotel ? (
-          <CityMap key={hotel.city} label={`${hotel.city} 시내 중심과 예정 호텔 지도`} center={hotel.center} spots={spots} focus={focus} />
+        {hotel && cityMap ? (
+          GOOGLE_KEY ? (
+            <GoogleCityMap key={hotel.city} apiKey={GOOGLE_KEY} {...cityMap} />
+          ) : (
+            <CityMap key={hotel.city} {...cityMap} />
+          )
         ) : (
           <iframe
             src={embed(stays.map((stay) => place(stay.hotel)))}
@@ -108,7 +120,7 @@ export default function HotelMap({ title, stays }: Props) {
         )}
         <p className="note">
           {hotel
-            ? "호텔 이름을 누르면 가까이 보이고, 한 번 더 누르면 모두 보입니다."
+            ? `호텔 이름을 누르면 가까이 보이고, 한 번 더 누르면 처음으로 돌아갑니다.${far && ` ${far}은 멀리 있어 이름을 눌러야 보입니다.`}`
             : "파란 선은 구글이 호텔 사이를 이은 자동차 길입니다. 실제 이동 경로와 다를 수 있습니다."}
         </p>
       </div>
