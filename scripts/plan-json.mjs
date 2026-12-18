@@ -1,7 +1,7 @@
 /**
- * data/plan-b.ts의 출발일별 일정을 JSON으로 내보낸다. 견적서 엑셀(scripts/make_quote.py)이 읽는다.
+ * data/plan-b.ts(기본) 또는 data/swissart.ts의 일정을 JSON으로 내보낸다. 견적서 엑셀(scripts/make_quote*.py)이 읽는다.
  * Node가 TypeScript를 그대로 읽으므로 따로 빌드할 필요가 없다. "@/" 경로와 JSON import만 여기서 풀어 준다.
- *   node scripts/plan-json.mjs > plan.json
+ *   node scripts/plan-json.mjs [plan-b|swissart] > plan.json
  */
 import { existsSync } from "node:fs";
 import { registerHooks } from "node:module";
@@ -21,10 +21,13 @@ registerHooks({
     return next(specifier, context);
   },
   load(url, context, next) {
+    // 그림은 견적서에 쓰지 않는다.
+    if (url.endsWith(".jpg")) return { format: "module", source: "export default {}", shortCircuit: true };
     if (url.endsWith(".json")) context = { ...context, importAttributes: { type: "json" } };
     return next(url, context);
   },
 });
 
-const { departures } = await import(pathToFileURL(`${root}data/plan-b.ts`).href);
-process.stdout.write(JSON.stringify(departures));
+const source = process.argv[2] ?? "plan-b";
+const data = await import(pathToFileURL(`${root}data/${source}.ts`).href);
+process.stdout.write(JSON.stringify(source === "swissart" ? [data.swissart] : data.departures));

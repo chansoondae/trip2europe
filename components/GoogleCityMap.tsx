@@ -38,7 +38,7 @@ const pin = (color: string, scale: number, labelOrigin?: google.maps.Point): goo
  * 시내 중심과 예정 호텔을 번호 핀으로 표시한 구글 지도.
  * 구글은 지도를 새로 열 때마다 요금을 세므로, 화면에 가까워질 때 한 번만 열고 도시를 바꿔도 같은 지도를 쓴다.
  */
-export default function GoogleCityMap({ apiKey, label, marks, spots, focus }: CityMapProps & { apiKey: string }) {
+export default function GoogleCityMap({ apiKey, label, marks, spots, focus, path }: CityMapProps & { apiKey: string }) {
   const box = useRef<HTMLDivElement>(null);
   const [map, setMap] = useState<google.maps.Map | null>(null);
 
@@ -85,7 +85,7 @@ export default function GoogleCityMap({ apiKey, label, marks, spots, focus }: Ci
             position: toLatLng(mark.at),
             title: mark.name,
             icon: pin(COLORS.mark, 8, new google.maps.Point(0, 3)),
-            label: { className: "mark", text: mark.name, color: COLORS.ink, fontSize: "14px", fontWeight: "600" },
+            label: { className: mark.numbered ? "mark numbered" : "mark", text: mark.name, color: COLORS.ink, fontSize: "14px", fontWeight: "600" },
             zIndex: 0,
           }),
       ),
@@ -95,8 +95,8 @@ export default function GoogleCityMap({ apiKey, label, marks, spots, focus }: Ci
             map,
             position: toLatLng(spot.at),
             title: spot.name,
-            icon: pin(COLORS.hotel, 14),
-            label: { text: String(i + 1), color: "#fff", fontSize: "14px", fontWeight: "600" },
+            icon: pin(COLORS.hotel, spot.label && spot.label.length > 1 ? 17 : 14),
+            label: { text: spot.label ?? String(i + 1), color: "#fff", fontSize: "14px", fontWeight: "600" },
             // 겹치면 앞 번호가 위로 온다.
             zIndex: spots.length - i,
           }),
@@ -104,6 +104,20 @@ export default function GoogleCityMap({ apiKey, label, marks, spots, focus }: Ci
     ];
     return () => markers.forEach((marker) => marker.setMap(null));
   }, [map, marks, spots]);
+
+  useEffect(() => {
+    if (!map || !path) return;
+    const line = new google.maps.Polyline({
+      map,
+      path: path.map(toLatLng),
+      strokeColor: COLORS.hotel,
+      strokeOpacity: 0.75,
+      strokeWeight: 3,
+      // 가는 방향을 화살표로 보여 준다.
+      icons: [{ icon: { path: google.maps.SymbolPath.FORWARD_CLOSED_ARROW, scale: 2.6, strokeOpacity: 1, fillColor: COLORS.hotel, fillOpacity: 1 }, offset: "45px", repeat: "90px" }],
+    });
+    return () => line.setMap(null);
+  }, [map, path]);
 
   useEffect(() => {
     if (!map) return;
@@ -114,8 +128,10 @@ export default function GoogleCityMap({ apiKey, label, marks, spots, focus }: Ci
     }
     const bounds = new google.maps.LatLngBounds();
     [...marks, ...spots.filter(({ far }) => !far)].forEach(({ at }) => bounds.extend(toLatLng(at)));
-    map.fitBounds(bounds, 64);
-  }, [map, marks, spots, focus]);
+    // 전체 경로는 위아래로 길어 여백을 줄이고 확대 단계를 잘게 나눠 화면에 꽉 차게 한다.
+    map.setOptions({ isFractionalZoomEnabled: Boolean(path) });
+    map.fitBounds(bounds, path ? { top: 24, right: 28, bottom: 54, left: 28 } : 64);
+  }, [map, marks, spots, focus, path]);
 
   return <div ref={box} className="citymap" role="region" aria-label={label} />;
 }

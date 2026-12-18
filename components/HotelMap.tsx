@@ -1,14 +1,19 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import CityMap from "@/components/CityMap";
+import CityMap, { type Mark, type Pin } from "@/components/CityMap";
 import GoogleCityMap from "@/components/GoogleCityMap";
 import type { PlanHotel, Spot } from "@/data/plan-b";
 
 /** .env.local이나 배포 서버의 환경 변수에 넣는다. 브라우저에 보이는 값이라 구글에서 사이트 주소로 제한해 둔다. */
 const GOOGLE_KEY = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY;
 
-type Props = { title: string; stays: { hotel: PlanHotel; days: string }[] };
+type Props = {
+  title: string;
+  stays: { hotel: PlanHotel; days: string }[];
+  /** 지나는 순서대로 적은 도시. 넣으면 전체 지도에 경로와 묵는 순서를 함께 그린다. */
+  route?: Spot[];
+};
 
 /** 두 곳의 직선거리(km) */
 function straight({ at: [lat1, lng1] }: Spot, { at: [lat2, lng2] }: Spot) {
@@ -25,7 +30,7 @@ function distance(from: Spot, to: Spot) {
 }
 
 /** 묵는 도시를 누르면 그 자리에서 예정 호텔이 펼쳐지고, 지도가 그 도시로 옮겨 간다. */
-export default function HotelMap({ title, stays }: Props) {
+export default function HotelMap({ title, stays, route }: Props) {
   const [picked, setPicked] = useState<number | null>(null);
   const [focus, setFocus] = useState<number | null>(null);
 
@@ -36,26 +41,49 @@ export default function HotelMap({ title, stays }: Props) {
 
   const hotel = picked === null ? null : stays[picked].hotel;
   /** 첫 번째 호텔과 동급 호텔 */
-  const spots = useMemo<Spot[]>(() => (hotel ? [hotel, ...hotel.others] : []), [hotel]);
+  const spots = useMemo<Pin[]>(() => {
+    if (hotel) return [hotel, ...hotel.others];
+    if (!route) return [];
+    // 전체 지도의 핀에는 묵는 일차를 적는다. 같은 호텔에 다시 묵으면 "3·7"처럼 묶는다.
+    const pins = new Map<string, Pin>();
+    for (const { hotel: stay, days } of stays) {
+      const label = [pins.get(stay.query)?.label, days.replace("일차", "")].filter(Boolean).join("·");
+      pins.set(stay.query, { name: stay.name, query: stay.query, at: stay.at, label });
+    }
+    return [...pins.values()];
+  }, [hotel, route, stays]);
   /** 도시를 고르지 않았으면 묵는 도시를 모두 표시한다. */
-  const marks = useMemo<Spot[]>(
-    () => (hotel ? [hotel.center, ...(hotel.sights ?? [])] : stays.map((stay) => ({ ...stay.hotel.center, name: stay.hotel.city }))),
-    [hotel, stays],
+  const marks = useMemo<Mark[]>(
+    () => {
+      if (hotel) return [hotel.center, ...(hotel.sights ?? [])];
+      // 여러 번 지나는 도시는 한 번만 표시한다.
+      if (route) {
+        return route
+          .filter((spot, i) => route.findIndex(({ name }) => name === spot.name) === i)
+          .map((spot) => ({ ...spot, numbered: stays.some((stay) => stay.hotel.city === spot.name) }));
+      }
+      return stays.map((stay) => ({ ...stay.hotel.center, name: stay.hotel.city }));
+    },
+    [hotel, route, stays],
   );
-  const map = { label: hotel ? `${hotel.city}의 예정 호텔 지도` : "묵는 도시 전체 지도", marks, spots, focus };
+  const path = useMemo(() => (hotel ? undefined : route?.map(({ at }) => at)), [hotel, route]);
+  const map = { label: hotel ? `${hotel.city}의 예정 호텔 지도` : route ? "전체 경로와 숙박 위치 지도" : "묵는 도시 전체 지도", marks, spots, focus, path };
 
   return (
-    <section id="hotels" className="hotels" aria-labelledby="hotels-title">
+    <section id="hotels" className={route ? "hotels tourmap" : "hotels"} aria-labelledby="hotels-title">
       <header>
-        <h2 id="hotels-title">{title} 호텔</h2>
-        <p className="note">도시를 누르면 예정 호텔이 지도에 보입니다. 이 중 한 곳에 묵으며, 같은 등급의 다른 호텔로 바뀔 수 있습니다.</p>
+        <h2 id="hotels-title">{route ? `${title} 전체 지도` : `${title} 호텔`}</h2>
+        <p className="note">
+          {route && "선은 이동 순서, 번호는 그곳에 묵는 일차입니다. "}
+          도시를 누르면 예정 호텔이 지도에 보입니다. 이 중 한 곳에 묵으며, 같은 등급의 다른 호텔로 바뀔 수 있습니다.
+        </p>
       </header>
       <ol className="stays">
         {stays.map(({ hotel: stay, days }, i) => {
           const open = picked === i;
           const far = spots.flatMap((spot, n) => (spot.far ? [`${n + 1}번`] : [])).join(", ");
           return (
-            <li key={stay.city} className={`wall-${stay.wall}`}>
+            <li key={days} className={`wall-${stay.wall}`}>
               <button type="button" className="stay" aria-expanded={open} onClick={() => pick(open ? null : i)}>
                 <span>{days}</span>
                 <b>{stay.city}</b>

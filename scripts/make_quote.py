@@ -25,9 +25,9 @@ HEAD_FILL, PLACE_FILL, TEXT_FILL, HOTEL_FILL, WHITE = map(fill, ["08D1D9", "E3F3
 thin = Side(style="thin")
 
 
-def plan_json():
+def plan_json(source="plan-b"):
     out = subprocess.run(
-        ["node", "--disable-warning=MODULE_TYPELESS_PACKAGE_JSON", str(ROOT / "scripts" / "plan-json.mjs")],
+        ["node", "--disable-warning=MODULE_TYPELESS_PACKAGE_JSON", str(ROOT / "scripts" / "plan-json.mjs"), source],
         check=True, capture_output=True, text=True,
     )
     return json.loads(out.stdout)
@@ -56,7 +56,7 @@ def meals_text(day, plan, first):
 
 
 def transport(arrive):
-    return "전용차량" if "차량" in arrive else ""
+    return next((by for word, by in (("차량", "전용차량"), ("유람선", "유람선"), ("산악열차", "산악열차")) if word in arrive), "")
 
 
 def flight_line(f, depart):
@@ -66,8 +66,8 @@ def flight_line(f, depart):
     )
 
 
-def day_rows(item, index, total, prev_flight):
-    """그날의 행. 각 행은 (지역, 교통, 시간, 일정, 종류)."""
+def day_rows(item, index, total, prev_flight, modes=None, start_city=None):
+    """그날의 행. 각 행은 (지역, 교통, 시간, 일정, 종류). modes는 관광지 이름별로 바꿔 적을 관람 방식, start_city는 아침에 떠나는 도시."""
     day, plan = item["day"], item["plan"]
     rows = []
     add = lambda text, kind="text", city="", by="", time="": rows.append([city, by, time, text, kind])
@@ -86,7 +86,7 @@ def day_rows(item, index, total, prev_flight):
     else:
         first = plan["stops"][0] if plan["stops"] else None
         starts_by_train = first and "TGV" in (first.get("arrive") or "")
-        add("호텔 조식 후 출발", "plain", city=day["cities"][0], by="" if starts_by_train else "전용차량", time="전일")
+        add("호텔 조식 후 출발", "plain", city=start_city or day["cities"][0], by="" if starts_by_train else "전용차량", time="전일")
         for stop in plan["stops"]:
             if stop.get("arrive"):
                 # 열차는 아래 열차 행에 시각과 함께 적는다.
@@ -98,6 +98,7 @@ def day_rows(item, index, total, prev_flight):
                 # 융프라우 VIP 패스는 당사가 직접 사므로 견적에서 뺀다.
                 if "VIP 패스" in place["name"]:
                     mode = "개별 구매"
+                mode = (modes or {}).get(place["name"], mode)
                 title = f"【{place['name']}】" + (f" {mode}" if mode and mode != place["name"] else "")
                 train = re.search(r"(\d\d:\d\d) 출발", place["text"]) if place["name"].startswith("TGV") else None
                 add(title, "place", by="TGV" if train else "", time=train[1] if train else "")
@@ -193,7 +194,7 @@ def fees(deps, optional):
     ]
 
 
-def build_sheet(ws, title, deps):
+def build_sheet(ws, heading, deps, lines, fee_rows, rows_of=day_rows):
     ws.sheet_view.showGridLines = False
     for col, width in zip("ABCDEFGH", [10, 11, 10, 8, 14, 14, 44, 28]):
         ws.column_dimensions[col].width = width
@@ -201,9 +202,8 @@ def build_sheet(ws, title, deps):
     center = Alignment(horizontal="center", vertical="center", wrap_text=True)
     left = Alignment(horizontal="left", vertical="center", wrap_text=True)
 
-    ws["A1"] = f"[ 아트프렌즈 프스이 7박9일 {title} 일정 견적 ]"
+    ws["A1"] = heading
     ws["A1"].font = Font(name=FONT, size=14, bold=True)
-    lines, _ = conditions(deps)
     r = 3
     for line in lines:
         ws.cell(r, 1, line).font = Font(name=FONT, size=11 if not line.startswith("※") else 10, color=None if not line.startswith("※") else "C00000")
@@ -224,7 +224,7 @@ def build_sheet(ws, title, deps):
     days = deps[0]["days"]
     prev_flight = None
     for i, item in enumerate(days):
-        rows = day_rows(item, i, len(days), prev_flight)
+        rows = rows_of(item, i, len(days), prev_flight)
         if item["day"]["flights"]:
             prev_flight = item["day"]["flights"][0]
         date, week = mmdd(item["day"]["date"])
@@ -263,8 +263,7 @@ def build_sheet(ws, title, deps):
         r = end + 1
 
     r += 1
-    _, optional = conditions(deps)
-    for label, items in fees(deps, optional):
+    for label, items in fee_rows:
         ws.cell(r, 1, label).font = Font(name=FONT, size=10, bold=True, color=PURPLE)
         ws.cell(r, 1).fill = HEAD_FILL
         ws.cell(r, 1).alignment = center
@@ -294,7 +293,8 @@ def main():
     wb.remove(wb.active)
     for title, name in SHEETS.items():
         deps = [d for d in departures if d["title"] == title]
-        build_sheet(wb.create_sheet(name), title, deps)
+        lines, optional = conditions(deps)
+        build_sheet(wb.create_sheet(name), f"[ 아트프렌즈 프스이 7박9일 {title} 일정 견적 ]", deps, lines, fees(deps, optional))
     wb.save(OUT)
     print(OUT)
 

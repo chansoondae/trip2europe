@@ -116,7 +116,7 @@ const hours = (minutes: number) => {
   return [rounded >= 60 && `${Math.floor(rounded / 60)}h`, rounded % 60 && `${rounded % 60}m`].filter(Boolean).join(" ");
 };
 
-export type Wall = "france" | "swiss" | "italy";
+export type Wall = "france" | "swiss" | "italy" | "germany";
 const countries: { name: string; wall: Wall; cities: string[] }[] = [
   { name: "프랑스", wall: "france", cities: ["파리"] },
   { name: "스위스", wall: "swiss", cities: ["제네바", "루체른", "인터라켄"] },

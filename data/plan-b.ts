@@ -24,7 +24,7 @@ export type Spot = {
 export type PlanHotel = Spot & {
   city: string;
   /** 나라 색. 일정표의 벽 색과 같다. */
-  wall: "france" | "swiss" | "italy";
+  wall: "france" | "swiss" | "italy" | "germany";
   others: Spot[];
   /** 시내 중심으로 삼은 곳 */
   center: Spot;

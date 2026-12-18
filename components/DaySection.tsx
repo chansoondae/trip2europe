@@ -65,6 +65,26 @@ export default function DaySection({ day, plan, art, air }: { day: Day; plan: Pl
             </span>
             <p>{art.note}</p>
           </figcaption>
+          {art.more && (
+            <ul className="more">
+              {art.more.map((work) => (
+                <li key={work.title} style={{ flexGrow: work.image.width / work.image.height }}>
+                  {work.blurred ? (
+                    <a className="original" href={work.source} target="_blank" rel="noopener" aria-label={`${work.title} 원본 보기`}>
+                      <Image src={work.image} alt="" sizes="(max-width: 900px) 34vw, 15vw" />
+                      <span>원본 보기</span>
+                    </a>
+                  ) : (
+                    <Image src={work.image} alt={work.alt} sizes="(max-width: 900px) 34vw, 15vw" placeholder="blur" />
+                  )}
+                  <b>{work.title}</b>
+                  <span>
+                    {work.artist}, {work.year}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          )}
           </div>
         </figure>
       ) : (
@@ -97,6 +117,21 @@ export default function DaySection({ day, plan, art, air }: { day: Day; plan: Pl
                       <li key={place.name} className={place.main && "main"}>
                         <h4>{place.name}</h4>
                         {place.mode && place.mode !== place.name && <span>{place.mode}</span>}
+                        {place.map && (
+                          <a
+                            href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(place.map)}`}
+                            target="_blank"
+                            rel="noopener"
+                            aria-label={`${place.name} 구글 지도에서 열기`}
+                          >
+                            구글 지도
+                          </a>
+                        )}
+                        {place.link && (
+                          <a href={place.link.href} target="_blank" rel="noopener">
+                            {place.link.label}
+                          </a>
+                        )}
                         <p>
                           <Prose>{place.text}</Prose>
                         </p>

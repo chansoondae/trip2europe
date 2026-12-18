@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# 저작권이 있는 원본 사진. 공개하지 않는다.
+/private/

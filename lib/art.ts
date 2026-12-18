@@ -14,7 +14,7 @@ import type { Tour } from "./tour";
 export type Artwork = {
   /** 일정의 도시명 또는 관광지명에 이 단어가 있으면 그날의 작품으로 걸린다. */
   match: string;
-  wall: "france" | "swiss" | "italy";
+  wall: "france" | "swiss" | "italy" | "germany";
   image: StaticImageData;
   oval?: boolean;
   title: string;
@@ -24,6 +24,8 @@ export type Artwork = {
   note: string;
   /** 이미지 출처 기록용. 화면에는 나오지 않는다. */
   source: string;
+  /** 같은 미술관의 다른 작품. 큰 그림 아래에 나란히 작게 건다. */
+  more?: (Pick<Artwork, "image" | "title" | "artist" | "year" | "alt" | "source"> & { /** 저작권이 있어 흐리게 만든 파일. 누르면 source에서 원본을 본다. */ blurred?: true })[];
 };
 
 const commons = (file: string) =>

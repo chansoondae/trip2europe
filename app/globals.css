@@ -29,6 +29,8 @@ img { display: block; max-width: 100%; height: auto; }
 .button { display: inline-flex; align-items: center; min-height: 46px; padding: 0 20px; border: 1px solid currentColor; background: none; color: inherit; font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; }
 .button.solid { background: var(--amber); border-color: var(--amber); color: var(--ink); }
 .button:hover { text-decoration: underline; text-underline-offset: 4px; }
+/* 스위스 페이지: 노랑 대신 남색 바탕에 어울리는 스위스 국기 빛 분홍빨강 */
+.alps { --amber: #ff4d6d; }
 
 /* 헤더와 첫 화면 */
 .top { display: flex; align-items: center; gap: 28px; min-height: 68px; padding-inline: var(--gutter); }
@@ -43,6 +45,7 @@ img { display: block; max-width: 100%; height: auto; }
 .hero h1 { font-size: clamp(30px, 3.2vw, 46px); }
 .hero em { color: var(--amber); font-style: normal; }
 .hero p em { font-weight: 600; }
+.hero p .festival { color: #ffd60a; }
 .hero-text > p { margin-top: 18px; max-width: 32em; }
 .hero dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 24px; margin: 30px 0; }
 .hero dt { font-size: 14px; opacity: .85; }
@@ -155,6 +158,8 @@ img { display: block; max-width: 100%; height: auto; }
 .wall-france { --wall: var(--navy); --on-wall: #fff; --accent: var(--navy); }
 .wall-swiss { --wall: var(--sky); --on-wall: var(--ink); --accent: #126f90; }
 .wall-italy { --wall: var(--amber); --on-wall: var(--ink); --accent: #a34f00; }
+/* 독일: 스위스 일주가 드나드는 프랑크푸르트, 하이델베르크, 카를스루에 */
+.wall-germany { --wall: #3d4a3f; --on-wall: #fff; --accent: #3d5a40; }
 .wall { border-bottom: 1px solid rgb(255 255 255 / .4); background: var(--wall); color: var(--on-wall); padding: clamp(28px, 4.5vw, 72px); }
 .wall img { width: 100%; box-shadow: 0 12px 26px rgb(2 30 45 / .35); }
 .hang { position: sticky; top: 100px; }
@@ -163,6 +168,19 @@ img { display: block; max-width: 100%; height: auto; }
 .wall figcaption b { display: block; font-size: 17px; }
 .wall figcaption span { font-size: 14px; }
 .wall figcaption p { margin-top: 8px; font-size: 15px; }
+/* 너비를 그림 비율대로 나눠 높이를 맞춘다 */
+.wall .more { display: flex; gap: 16px; margin-top: 26px; }
+.wall .more li { flex: 1 1 0; min-width: 0; font-size: 13px; line-height: 1.45; }
+.wall .more li img { width: 100%; height: auto; max-height: none; margin-bottom: 10px; }
+.wall .more b { display: block; font-size: 14px; }
+/* 저작권이 있는 작품은 흐린 사진 위에 원본 링크를 얹는다 */
+.wall .original { position: relative; display: block; margin-bottom: 10px; }
+.wall .more li .original img { display: block; margin: 0; }
+.wall .original span { position: absolute; inset: 0; display: grid; place-items: center; background: rgb(2 30 45 / .25); color: #fff; font-size: 14px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.wall .original:hover span { background: rgb(2 30 45 / .45); }
+/* 네 점이면 두 줄로 나눠 같은 크기로 건다 */
+.wall .more:has(li:nth-child(4)) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 16px; }
+.wall .more:has(li:nth-child(4)) li img { aspect-ratio: 3 / 2; object-fit: cover; }
 .plan { padding: clamp(32px, 4.5vw, 72px) var(--gutter) clamp(32px, 4.5vw, 72px) clamp(24px, 4.5vw, 72px); border-bottom: 1px solid var(--rule); }
 .plan > * { max-width: 680px; }
 .plan header { margin-bottom: 30px; }
@@ -186,6 +204,8 @@ img { display: block; max-width: 100%; height: auto; }
 .stops ul p { flex-basis: 100%; color: var(--mute); font-size: 15px; line-height: 1.6; }
 .stops .main h4 { font-family: var(--display), "AppleMyungjo", serif; font-size: clamp(25px, 2.3vw, 32px); font-weight: 600; line-height: 1.3; }
 .stops .main span { font-weight: 600; }
+.stops ul a { color: var(--mute); font-size: 14px; white-space: nowrap; text-decoration: underline; text-underline-offset: 3px; }
+.stops ul a:hover { color: var(--accent); }
 .stops .main p { margin-top: 6px; color: var(--ink); font-size: 17px; line-height: 1.7; }
 .stops .main:not(:last-child) { margin-bottom: 14px; }
 .stops li:not(.main) + .main { margin-top: 14px; }
@@ -268,6 +288,10 @@ footer b { color: var(--ink); }
   .hotels header { padding: 36px var(--gutter) 20px; }
   .stays { padding: 0 var(--gutter) 40px; }
   .map { z-index: 4; height: 42vh; }
+  /* 전체 경로는 도시가 많아 조금 더 크게 보여 준다 */
+  .tourmap .map { height: 54vh; }
+  .tourmap .numbered { display: none; }
+  .tourmap .mark { padding: 1px 5px; font-size: 12px !important; }
   .top { flex-wrap: wrap; gap: 0 8px; padding-top: 8px; }
   .hero figure { order: -1; min-height: 0; aspect-ratio: 4 / 3; }
   .hero-text { padding: 30px var(--gutter) 40px; }
@@ -314,7 +338,7 @@ footer b { color: var(--ink); }
   .stay > :last-child, .stay[aria-expanded=true] > :last-child { display: block; grid-column: 3; }
   .hero-text, .info, .ready, footer { padding: 3mm 0; }
   .hero h1 { font-size: 26px; }
-  .hero em { color: inherit; }
+  .hero em, .hero p .festival { color: inherit; }
   .hero-text > p { margin-top: 6px; }
   .hero dl { grid-template-columns: repeat(4, auto); margin: 10px 0 0; }
   .hero dd { font-size: 14px; }
@@ -344,6 +368,7 @@ footer b { color: var(--ink); }
   .stops h3 { font-size: 13px; }
   .stops h3::before { left: -20px; top: 4px; width: 0; height: 0; border: 7px solid var(--accent); }
   .stops ul { gap: 5px; margin-top: 2px; }
+  .stops ul a { display: none; }
   .stops ul .main { margin-block: 0; }
   .stops h4 { font-size: 12px; }
   .stops .main h4 { font-size: 16px; }
