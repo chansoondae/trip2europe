@@ -87,7 +87,7 @@ export default function Home() {
               </a>
               <PrintButton />
               {/* 파일은 scripts/make_quote.py로 만든다. 일정을 고치면 다시 만든다. */}
-              <a className="button" href="/quote-7n9d.xlsx" download="아트프렌즈_7박9일_견적서.xlsx">
+              <a className="button" href="/quote-artfrnd-7n9d.xlsx" download="quote-artfrnd-7n9d.xlsx">
                 견적서
               </a>
             </div>

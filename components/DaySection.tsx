@@ -187,15 +187,11 @@ export default function DaySection({ day, plan, art, air }: { day: Day; plan: Pl
 
         {plan.notes && (
           <Row label="유의사항">
-            {/* 휴대폰에서만 접는다. 넓은 화면과 인쇄에서는 늘 펼쳐 보인다(globals.css). */}
-            <details className="fold">
-              <summary>유의사항 {plan.notes.length}가지</summary>
-              <ul className="notes">
-                {plan.notes.map((note) => (
-                  <li key={note}>{note}</li>
-                ))}
-              </ul>
-            </details>
+            <ul className="notes">
+              {plan.notes.map((note) => (
+                <li key={note}>{note}</li>
+              ))}
+            </ul>
           </Row>
         )}
       </div>

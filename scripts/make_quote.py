@@ -1,7 +1,7 @@
 """
 7박 9일 견적서 엑셀을 만든다. 일정은 data/plan-b.ts에서 읽으므로, 일정을 고친 뒤 다시 실행하면 된다.
   python3 scripts/make_quote.py
-결과: public/quote-7n9d.xlsx (첫 화면의 '견적서' 버튼이 내려받는 파일)
+결과: public/quote-artfrnd-7n9d.xlsx (첫 화면의 '견적서' 버튼이 내려받는 파일)
 서식은 랜드사 비교안(프스이 A안 7박9일)과 같게 맞췄다.
 """
 import json
@@ -13,7 +13,7 @@ from openpyxl import Workbook
 from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "public" / "quote-7n9d.xlsx"
+OUT = ROOT / "public" / "quote-artfrnd-7n9d.xlsx"
 SHEETS = {"파리 → 로마": "7박9일 파리>로마", "로마 → 파리": "7박9일 로마>파리"}
 # 견적 기준 인원. 인원이 정해지면 여기만 고친다.
 GROUP = "성인 31명 기준"
@@ -201,7 +201,7 @@ def build_sheet(ws, title, deps):
     center = Alignment(horizontal="center", vertical="center", wrap_text=True)
     left = Alignment(horizontal="left", vertical="center", wrap_text=True)
 
-    ws["A1"] = f"[ 프스이 7박9일 {title} 일정 견적 ]"
+    ws["A1"] = f"[ 아트프렌즈 프스이 7박9일 {title} 일정 견적 ]"
     ws["A1"].font = Font(name=FONT, size=14, bold=True)
     lines, _ = conditions(deps)
     r = 3
