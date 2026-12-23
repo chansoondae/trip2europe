@@ -11,7 +11,11 @@ export const site = {
   address: "서울시 서초구 사임당로28 나이스빌딩 5층 578호",
   phone: "070-7918-3582",
   email: "info@mongtravel.net",
+  /** 구글 태그 관리자 컨테이너 ID */
+  gtm: "GTM-TVBR7WCQ",
   kakao: "https://pf.kakao.com/_gIxlNb/chat",
+  /** 아트프렌즈 네이버 카페 */
+  cafe: "https://cafe.naver.com/amateurmagician",
 };
 
 /** 문의 버튼이 여는 주소 */

@@ -129,7 +129,7 @@ export default function Home() {
           </ul>
         </section>
       </main>
-      <SiteFooter />
+      <SiteFooter cafePost={`${site.cafe}/122819`} />
     </>
   );
 }

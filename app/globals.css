@@ -49,6 +49,8 @@ img { display: block; max-width: 100%; height: auto; }
 .hero-text > p { margin-top: 18px; max-width: 32em; }
 .hero dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 24px; margin: 30px 0; }
 .hero dl .dates { grid-row: span 2; }
+.hero dl:has(.dates) { grid-template-columns: max-content minmax(0, 1fr); }
+.hero .dates dd { white-space: nowrap; }
 .hero dt { font-size: 14px; opacity: .85; }
 .hero dd { font-size: 18px; font-weight: 600; }
 .actions { display: flex; flex-wrap: wrap; gap: 10px; }
@@ -57,9 +59,19 @@ img { display: block; max-width: 100%; height: auto; }
 .hero figcaption { position: absolute; right: 0; bottom: 0; padding: 6px 12px; background: var(--navy); font-size: 13px; }
 
 /* 화면 오른쪽 아래에 고정된 문의 버튼 */
-.kakao { position: fixed; z-index: 10; right: max(24px, env(safe-area-inset-right)); bottom: max(24px, env(safe-area-inset-bottom)); display: flex; align-items: center; gap: 8px; min-height: 52px; padding: 0 20px 0 16px; border-radius: 26px; background: #fee500; color: #191600; box-shadow: 0 4px 14px rgb(0 0 0 / .28); font-weight: 600; text-decoration: none; white-space: nowrap; }
+.kakao { border: 0; font-family: inherit; font-size: inherit; cursor: pointer; position: fixed; z-index: 10; right: max(24px, env(safe-area-inset-right)); bottom: max(24px, env(safe-area-inset-bottom)); display: flex; align-items: center; gap: 8px; min-height: 52px; padding: 0 20px 0 16px; border-radius: 26px; background: #fee500; color: #191600; box-shadow: 0 4px 14px rgb(0 0 0 / .28); font-weight: 600; text-decoration: none; white-space: nowrap; }
 .kakao:hover { background: #f5dc00; }
 .kakao:focus-visible { outline-color: var(--ink); }
+/* 문의 버튼 위에 열리는 창. 바깥을 누르면 닫힌다 */
+.contact { position: fixed; inset: auto max(24px, env(safe-area-inset-right)) calc(max(24px, env(safe-area-inset-bottom)) + 64px) auto; width: min(300px, calc(100vw - 32px)); margin: 0; padding: 10px; border: 0; border-radius: 16px; background: #fff; color: var(--ink); box-shadow: 0 6px 28px rgb(0 0 0 / .3); }
+.contact a { display: block; padding: 13px 16px; border-radius: 10px; text-decoration: none; line-height: 1.45; }
+.contact a + a { margin-top: 8px; }
+.contact b, .contact span { display: block; }
+.contact span { font-size: 14px; }
+.contact .talk { background: #fee500; color: #191600; }
+.contact .talk:hover { background: #f5dc00; }
+.contact .cafe { background: #03683a; color: #fff; }
+.contact .cafe:hover { background: #02552f; }
 
 /* 출발일 */
 .departures { padding: 44px var(--gutter) 8px; }
@@ -365,6 +377,7 @@ footer b { color: var(--ink); }
   .departures.plans b { font-size: 17px; white-space: nowrap; }
   .top nav a { padding: 10px 7px; font-size: 15px; }
   .kakao { right: 16px; bottom: max(16px, env(safe-area-inset-bottom)); justify-content: center; width: 56px; height: 56px; padding: 0; border-radius: 50%; }
+  .contact { right: 16px; bottom: calc(max(16px, env(safe-area-inset-bottom)) + 66px); }
   .kakao svg { width: 28px; height: 28px; }
   .kakao span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   footer { padding-bottom: 92px; }
@@ -379,7 +392,7 @@ footer b { color: var(--ink); }
 @page { size: A4; margin: 12mm; }
 @media print {
   body { font-size: 12px; line-height: 1.5; }
-  .top, .daynav, .overview, .departures, .button, .kakao, figure.wall, .hero figure { display: none; }
+  .top, .daynav, .overview, .departures, .button, .kakao, .contact, figure.wall, .hero figure { display: none; }
   .hero, .day, .ready { display: block; background: none; color: var(--ink); }
   .map, .hotels .note, .choices, .stay::after, .stays > li::before { display: none; }
   .hotels { display: block; padding: 3mm 0; break-inside: avoid; border-top: 1px solid var(--ink); }

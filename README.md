@@ -38,6 +38,7 @@ Next.js 16(App Router), React 19, TypeScript로 만들었습니다. 모든 페�
 | 자주 묻는 질문(밍글링 투어, 나이) | `components/Faq.tsx` |
 | 가이드 소개 | `components/Guide.tsx`, 사진은 `public/photos/guide` |
 | 유튜브 영상 | `components/Videos.tsx`, 표지는 `public/photos/video` |
+| 방문 통계(구글 태그 관리자) | `components/Analytics.tsx`, ID는 `lib/site.ts` |
 | 색 | `app/globals.css` 맨 위의 변수 |
 | 파비콘, 공유 미리보기 이미지 | `app/icon.svg`, `app/favicon.ico`, `app/apple-icon.png`, `app/**/opengraph-image.jpg` |
 
