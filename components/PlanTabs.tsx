@@ -2,7 +2,7 @@
 
 import { type ReactNode, useSyncExternalStore } from "react";
 
-type Props = { plans: { id: string; start: string; title: string; lead: string; back: string; content: ReactNode }[] };
+type Props = { plans: { id: string; round: string; start: string; title: string; content: ReactNode }[] };
 
 const CHANGED = "planchange";
 const subscribe = (notify: () => void) => {
@@ -32,10 +32,9 @@ export default function PlanTabs({ plans }: Props) {
           {plans.map((plan) => (
             <li key={plan.id}>
               <button type="button" aria-pressed={plan === current} onClick={() => pick(plan.id)}>
+                <span>{plan.round}</span>
                 <b>{plan.start}</b>
                 <strong>{plan.title}</strong>
-                <span>{plan.lead}</span>
-                <span>{plan.back} 귀국</span>
               </button>
             </li>
           ))}

@@ -1,17 +1,16 @@
-import type { PlanB } from "@/data/plan-b";
+import { type PlanB, price } from "@/data/plan-b";
+import { won } from "@/lib/tour";
 
 const MEALS = ["조식", "중식", "석식"] as const;
 
-/** 포함, 불포함, 개별 선택. 식사 횟수와 개별 선택 장소는 일정표에서 센다. */
+/** 포함, 불포함, 선택관광. 식사 횟수와 선택관광은 일정표에서 센다. */
 export default function Fees({ plan }: { plan: PlanB }) {
   const menus = (name: (typeof MEALS)[number]) => plan.days.flatMap(({ day }) => day.meals[name]?.menu ?? []);
   const served = MEALS.map((name) => ({ name, count: menus(name).filter((menu) => menu !== "자유식" && menu !== "기내식").length }));
   const free = MEALS.map((name) => ({ name, count: menus(name).filter((menu) => menu === "자유식").length })).filter(({ count }) => count > 0);
   const total = (list: { count: number }[]) => list.reduce((sum, { count }) => sum + count, 0);
   const list = (meals: { name: string; count: number }[]) => meals.map(({ name, count }) => `${name} ${count}회`).join(", ");
-  const optional = plan.days.flatMap(({ plan: { stops } }) =>
-    stops.flatMap(({ city, places }) => places.filter(({ mode }) => mode === "개별 선택").map(({ name }) => ({ city, name }))),
-  );
+  const options = plan.days.flatMap(({ day }) => day.options);
 
   return (
     <section id="fees" className="info fees" aria-labelledby="fees-title">
@@ -22,7 +21,7 @@ export default function Fees({ plan }: { plan: PlanB }) {
           <dl>
             <div>
               <dt>교통</dt>
-              <dd>트리니티항공 왕복 직항, TGV Lyria 열차, 전용 차량</dd>
+              <dd>카타르항공 왕복(도하 경유), TGV Lyria 열차, 전용 차량</dd>
             </div>
             <div>
               <dt>숙박</dt>
@@ -36,11 +35,15 @@ export default function Fees({ plan }: { plan: PlanB }) {
             </div>
             <div>
               <dt>입장료</dt>
-              <dd>루브르, 오르세, 우피치, 바티칸 우선 입장권</dd>
+              <dd>루브르, 오르세, 바티칸 박물관</dd>
             </div>
             <div>
               <dt>투어</dt>
-              <dd>로마 벤츠 투어, 스위스 전문가 차가운순대와 함께하는 융프라우 하이킹</dd>
+              <dd>스위스 전문가 차가운순대와 함께하는 융프라우 투어</dd>
+            </div>
+            <div>
+              <dt>체험</dt>
+              <dd>센강 유람선, 안젤리나 디저트, 뮈렌 케이블카와 산악열차, 피르스트 곤돌라</dd>
             </div>
             <div>
               <dt>패스</dt>
@@ -48,11 +51,11 @@ export default function Fees({ plan }: { plan: PlanB }) {
             </div>
             <div>
               <dt>보험</dt>
-              <dd>여행자보험</dd>
+              <dd>1억원 여행자보험</dd>
             </div>
             <div>
               <dt>경비</dt>
-              <dd>인솔자와 기사 경비</dd>
+              <dd>인솔자, 현지 가이드와 기사 경비</dd>
             </div>
           </dl>
         </div>
@@ -62,20 +65,22 @@ export default function Fees({ plan }: { plan: PlanB }) {
             <li>
               자유식 {total(free)}회 ({list(free)})
             </li>
+            <li>싱글차지(1인 객실 사용료) {won(price.single)}</li>
+            <li>선택관광</li>
             <li>물값과 자유 시간에 쓰는 개인 비용</li>
             <li>테이블팁, 객실팁 같은 매너팁. 내지 않아도 불이익은 없습니다.</li>
           </ul>
         </div>
         <div>
-          <h3>개별 선택</h3>
+          <h3>선택관광</h3>
           <ul>
-            {optional.map(({ city, name }) => (
-              <li key={name}>
-                {city} {name}
+            {options.map(({ title, price }) => (
+              <li key={title}>
+                {title} {price?.split(" / ")[0].replace("성인 ", "")}
               </li>
             ))}
           </ul>
-          <p className="note">원하는 분만 가며, 입장료는 각자 냅니다.</p>
+          <p className="note">원하는 분만 신청하며, 요금은 성인 1인 기준입니다. 최소 10명이 모여야 진행합니다.</p>
         </div>
       </div>
     </section>

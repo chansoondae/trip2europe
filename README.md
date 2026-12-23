@@ -4,10 +4,8 @@
 
 | 주소 | 내용 |
 |---|---|
-| `/` | 첫 화면. 파리·로마 7박 9일. 파리에서 시작하는 일정과 로마에서 시작하는 일정이 한 주씩 번갈아 출발합니다 |
-| `/?date=2027-05-19` | 파리·로마 7박 9일, 출발일을 고른 상태 |
-| `/original` | 서유럽 8박 10일. 메뉴에 없고 주소로만 열며, 검색에 나오지 않습니다 |
-| `/original/2027-05-15` | 서유럽 8박 10일, 출발일별 페이지 |
+| `/` | 첫 화면. 파리·로마 8박 10일. 2027년 5월 15일, 5월 29일(토) 두 번 출발합니다 |
+| `/?date=2027-05-29` | 파리·로마 8박 10일, 출발일을 고른 상태 |
 
 예전 주소 `/plan-b`와 `/2027-05-15`는 새 주소로 이어집니다(`next.config.ts`).
 
@@ -31,20 +29,25 @@ Next.js 16(App Router), React 19, TypeScript로 만들었습니다. 모든 페�
 | 사이트 주소, 사업자 정보, 전화번호, 카카오 채널 | `lib/site.ts` |
 | 8박 10일의 일자별 장소, 설명, 유의사항 | `data/itinerary.ts` |
 | 8박 10일의 출발일별 항공편, 호텔, 식사, 요금 | `data/tours/<출발일>.json` |
-| 7박 9일의 출발일, 일정 순서, 열차, 호텔 위치 | `data/plan-b.ts` |
-| 7박 9일의 첫 화면 문구와 안내 | `app/page.tsx` |
+| 첫 화면의 출발일, 한눈에 보기 문구, 요금 | `data/plan-b.ts` |
+| 첫 화면 문구와 안내 | `app/page.tsx` |
 | 일자마다 걸리는 그림과 설명 | `lib/art.ts`, `public/art/` |
+| 일자별 장소에 넣는 작은 사진 | `data/photos.ts`, `public/photos/tour/` |
+| 검색 제목과 설명, 검색용 여행 정보, 사이트맵 | `app/page.tsx`, `lib/structured-data.ts`, `app/sitemap.ts`, `app/robots.ts` |
+| 나라별 투어 소개(검색용 글) | `components/Countries.tsx` |
+| 자주 묻는 질문(밍글링 투어, 나이) | `components/Faq.tsx` |
+| 가이드 소개 | `components/Guide.tsx`, 사진은 `public/photos/guide` |
+| 유튜브 영상 | `components/Videos.tsx`, 표지는 `public/photos/video` |
 | 색 | `app/globals.css` 맨 위의 변수 |
 | 파비콘, 공유 미리보기 이미지 | `app/icon.svg`, `app/favicon.ico`, `app/apple-icon.png`, `app/**/opengraph-image.jpg` |
 
-- 7박 9일은 장소 설명, 식사 메뉴, 호텔 목록을 8박 10일 자료에서 가져옵니다. `data/itinerary.ts`나 `data/tours/`를 고치면 두 상품에 모두 반영됩니다.
-- 7박 9일의 출발일은 `data/plan-b.ts`의 `schedule`에 한 줄씩 더합니다. 날짜와 요일은 자동으로 계산됩니다.
-- 8박 10일의 출발일을 더할 때는 JSON 파일을 넣고 `lib/tour.ts`의 `tours`에도 추가합니다.
+- 첫 화면은 `data/itinerary.ts`와 `data/tours/`의 하나투어 자료를 씁니다. 다만 2일차(루브르와 오르세 모두 관람), 3일차(라우터브루넨과 뮈렌), 4일차(융프라우 투어), 5일차(피르스트)는 `data/plan-b.ts`에서 고칩니다. 일정을 고치면 `scripts/make_quote.py`로 견적서도 다시 만듭니다.
+- 출발일을 더할 때는 JSON 파일을 넣고 `lib/tour.ts`의 `tours`에 추가합니다. 첫 화면에도 보이려면 `data/plan-b.ts`의 `schedule`에 날짜를 넣습니다.
 
 ## 공개하기 전에
 
 - `lib/site.ts`의 `url`에 사이트 주소를 넣습니다. 카카오톡 등의 미리보기 이미지가 이 주소로 연결됩니다.
-- 첫 화면은 검색에 나옵니다. 요금은 아직 "미정"이라고 적혀 있으니 정해지면 `app/page.tsx`에서 고칩니다.
+- 첫 화면은 검색에 나옵니다. 요금은 `data/plan-b.ts`의 `price`에서 고칩니다.
 
 ## 지도와 그림
 

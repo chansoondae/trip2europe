@@ -7,13 +7,13 @@ export default function Overview({ plan }: { plan: PlanB }) {
     <section className="overview" aria-labelledby="overview-title">
       <h2 id="overview-title">한눈에 보는 {plan.days.length}일</h2>
       <ol>
-        {plan.days.map(({ day, brief, art }) => (
+        {plan.days.map(({ day, brief, route, art }) => (
           <li key={day.day} className={`wall-${(art && findArt(art)?.wall) ?? "france"}`}>
             <a href={`#day-${day.day}`}>
               <span>
                 <b>{day.day}일차</b> {day.date}
               </span>
-              <strong>{day.cities.join(" – ")}</strong>
+              <strong>{(route ?? day.cities).join(" – ")}</strong>
               <span>{brief}</span>
             </a>
           </li>

@@ -12,6 +12,7 @@ import { site } from "@/lib/site";
 export const metadata: Metadata = {
   title: `${site.name} 스위스 일주 ${swiss.nights}`,
   description: "융프라우요흐, 리기산, 체르마트, 루체른, 베른을 도는 스위스 일주 7박 9일. 2027년 6월 13일 출발 일정을 안내합니다.",
+  alternates: { canonical: "/swiss" },
 };
 
 const MEALS = ["조식", "중식", "석식"] as const;

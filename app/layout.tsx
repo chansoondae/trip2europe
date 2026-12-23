@@ -8,8 +8,8 @@ const body = IBM_Plex_Sans_KR({ variable: "--body", weight: ["400", "600"], prel
 
 export const metadata: Metadata = {
   metadataBase: site.url ? new URL(site.url) : undefined,
-  title: `${site.name} 유럽 여행, 파리·로마 7박 9일`,
-  description: "🇫🇷 프랑스 🇨🇭 스위스 🇮🇹 이탈리아 3개국 7박 9일. 루브르, 융프라우 하이킹, 우피치, 바티칸까지 아트프렌즈와 함께합니다.",
+  title: `극가성비 유럽여행 8박 10일 | ${site.name}`,
+  description: "🇫🇷 프랑스 🇨🇭 스위스 🇮🇹 이탈리아 3개국 8박 10일. 파리, 융프라우, 베네치아, 피렌체, 바티칸까지 아트프렌즈와 함께합니다.",
   // 공유 제목과 설명은 각 페이지의 title, description을 그대로 쓰고, 이미지는 opengraph-image.jpg를 쓴다.
   openGraph: { type: "website", siteName: site.name, locale: "ko_KR" },
   twitter: { card: "summary_large_image" },

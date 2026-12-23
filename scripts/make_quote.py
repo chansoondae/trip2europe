@@ -1,20 +1,21 @@
 """
-7박 9일 견적서 엑셀을 만든다. 일정은 data/plan-b.ts에서 읽으므로, 일정을 고친 뒤 다시 실행하면 된다.
+8박 10일 견적서 엑셀을 만든다. 일정은 data/plan-b.ts에서 읽으므로, 일정을 고친 뒤 다시 실행하면 된다.
   python3 scripts/make_quote.py
-결과: public/quote-artfrnd-7n9d.xlsx (첫 화면의 '견적서' 버튼이 내려받는 파일)
+결과: quotes/quote-artfrnd-8n10d.xlsx (업체에 보내는 파일이라 사이트에는 올리지 않는다)
 서식은 랜드사 비교안(프스이 A안 7박9일)과 같게 맞췄다.
 """
 import json
 import re
 import subprocess
+from functools import partial
 from pathlib import Path
 
 from openpyxl import Workbook
 from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "public" / "quote-artfrnd-7n9d.xlsx"
-SHEETS = {"파리 → 로마": "7박9일 파리>로마", "로마 → 파리": "7박9일 로마>파리"}
+OUT = ROOT / "quotes" / "quote-artfrnd-8n10d.xlsx"
+SHEET = "8박10일 파리>로마"
 # 견적 기준 인원. 인원이 정해지면 여기만 고친다.
 GROUP = "성인 31명 기준"
 
@@ -66,43 +67,61 @@ def flight_line(f, depart):
     )
 
 
-def day_rows(item, index, total, prev_flight, modes=None, start_city=None):
-    """그날의 행. 각 행은 (지역, 교통, 시간, 일정, 종류). modes는 관광지 이름별로 바꿔 적을 관람 방식, start_city는 아침에 떠나는 도시."""
+def day_rows(item, index, total, prev_flight, modes=None, start_city=None, first_day_tour=False):
+    """그날의 행. 각 행은 (지역, 교통, 시간, 일정, 종류). modes는 관광지 이름별로 바꿔 적을 관람 방식, start_city는 아침에 떠나는 도시, first_day_tour는 도착한 날에도 관광을 하는지."""
     day, plan = item["day"], item["plan"]
     rows = []
     add = lambda text, kind="text", city="", by="", time="": rows.append([city, by, time, text, kind])
 
+    def add_places(stop):
+        for place in stop["places"]:
+            mode = place.get("mode")
+            # 융프라우 VIP 패스는 당사가 직접 사므로 견적에서 뺀다.
+            if "VIP 패스" in place["name"]:
+                mode = "개별 구매"
+            mode = (modes or {}).get(place["name"], mode)
+            title = f"【{place['name']}】" + (f" {mode}" if mode and mode != place["name"] else "")
+            train = re.search(r"(\d\d:\d\d) 출발", place["text"]) if place["name"].startswith("TGV") else None
+            add(title, "place", by="TGV" if train else "", time=train[1] if train else "")
+            add(place["text"], "desc")
+
     if index == 0:
-        f = day["flights"][0]
-        add("인천국제공항 출국 수속", city=f["from"]["city"], by="항공")
-        add(flight_line(f, True), "plain", by=f["number"], time=f["from"]["time"])
-        add(f"{f['to']['city']}({f['to']['code']}) {f['to']['time']} 도착 및 입국 수속", "plain", city=f["to"]["city"], time=f["to"]["time"])
-        add("현지 미팅 후 호텔 이동", "plain", by="전용차량")
+        # 날짜는 회차마다 다르므로 견적서에는 "전날"로 적는다.
+        meets = any(stop["city"] == "인천" for stop in plan["stops"])
+        add("출발 전날 밤 11시까지 인천국제공항 집합 · 출국 수속" if meets else "인천국제공항 출국 수속", city="인천", by="항공")
+        for k, f in enumerate(day["flights"]):
+            last = k == len(day["flights"]) - 1
+            add(flight_line(f, True), "plain", by=f["number"], time=f["from"]["time"])
+            add(f"{f['to']['city']}({f['to']['code']}) {f['to']['time']} 도착 및 {'입국 수속' if last else '환승'}", "plain", city=f["to"]["city"], time=f["to"]["time"])
+        if first_day_tour:
+            add("현지 미팅 후 관광", "plain", by="전용차량")
+            for stop in plan["stops"]:
+                if stop["city"] != "인천":
+                    add_places(stop)
+            for note in plan.get("notes") or []:
+                add(f"※ {note}", "note")
+        else:
+            add("현지 미팅 후 호텔 이동", "plain", by="전용차량")
         add("호텔 투숙 및 휴식", "plain")
     elif index == total - 1:
-        f = prev_flight
+        f = day["flights"][-1] if day["flights"] else prev_flight
+        if day["flights"]:
+            add(flight_line(f, True), "plain", city=f["from"]["city"], by=f["number"], time=f["from"]["time"])
         add(f"인천국제공항(ICN) {f['to']['time'] if f else ''} 도착 · 해산", "plain", city="인천", by="항공", time=f["to"]["time"] if f else "")
         add("안녕히 가십시오.", "plain")
     else:
         first = plan["stops"][0] if plan["stops"] else None
         starts_by_train = first and "TGV" in (first.get("arrive") or "")
-        add("호텔 조식 후 출발", "plain", city=start_city or day["cities"][0], by="" if starts_by_train else "전용차량", time="전일")
+        # 융프라우 VIP 패스로 다니는 날은 산악열차를 타므로 차량이 필요 없다.
+        pass_day = any("VIP 패스" in p["name"] for s in plan["stops"] for p in s["places"])
+        add("호텔 조식 후 출발", "plain", city=start_city or day["cities"][0], by="" if starts_by_train or pass_day else "전용차량", time="전일")
         for stop in plan["stops"]:
             if stop.get("arrive"):
                 # 열차는 아래 열차 행에 시각과 함께 적는다.
                 add(f"{stop['city']} 이동 ({stop['arrive']})", "plain", city=stop["city"], by="" if "TGV" in stop["arrive"] else transport(stop["arrive"]))
             elif rows[-1][0] != stop["city"] and stop["city"] not in [r[0] for r in rows]:
                 rows[-1][0] = rows[-1][0] or stop["city"]
-            for place in stop["places"]:
-                mode = place.get("mode")
-                # 융프라우 VIP 패스는 당사가 직접 사므로 견적에서 뺀다.
-                if "VIP 패스" in place["name"]:
-                    mode = "개별 구매"
-                mode = (modes or {}).get(place["name"], mode)
-                title = f"【{place['name']}】" + (f" {mode}" if mode and mode != place["name"] else "")
-                train = re.search(r"(\d\d:\d\d) 출발", place["text"]) if place["name"].startswith("TGV") else None
-                add(title, "place", by="TGV" if train else "", time=train[1] if train else "")
-                add(place["text"], "desc")
+            add_places(stop)
         for note in plan.get("notes") or []:
             add(f"※ {note}", "note")
         if day["flights"]:
@@ -125,72 +144,52 @@ def day_rows(item, index, total, prev_flight, modes=None, start_city=None):
 
 
 def conditions(deps):
-    first = deps[0]
-    days = first["days"]
+    days = deps[0]["days"]
     places = [p for d in days for s in d["plan"]["stops"] for p in s["places"]]
-    out_f, back_f = days[0]["day"]["flights"][0], next(d["day"]["flights"][0] for d in days[1:] if d["day"]["flights"])
-    # "파리 07:54 출발, 로잔 11:37 도착" → "TGV Lyria 9261 (파리 → 로잔)"
+    flights = [f for d in days for f in d["day"]["flights"]]
+    # "파리 08:18 출발, 제네바 11:36 도착" → "TGV Lyria (파리 → 제네바)"
     route = lambda text: re.search(r"(\S+) \d\d:\d\d 출발, (\S+) \d\d:\d\d 도착", text)
     trains = [f"{p['name']} ({m[1]} → {m[2]})" for p in places if p["name"].startswith("TGV") and (m := route(p["text"]))]
-    dishes = []
-    for d in days:
-        for name, dish in (d["plan"].get("dishes") or {}).items():
-            if dish and dish not in dishes:
-                dishes.append(dish)
-    lines = [
+    dishes = list(dict.fromkeys(x for d in days for x in (d["plan"].get("dishes") or {}).values() if x))
+    legs = " / ".join(f"{f['number']} ({f['from']['city']} → {f['to']['city']})" for f in flights)
+    return [
         f"1. {GROUP}",
         "2. 출발일 : " + ", ".join(f"{d['start']} 출발 ~ {d['back']} 귀국" for d in deps),
-        f"3. 항공 : {out_f['airline']} 왕복 직항 {out_f['number']} ({out_f['from']['city']} → {out_f['to']['city']}) / {back_f['number']} ({back_f['from']['city']} → 인천) · 시각은 예정",
+        f"3. 항공 : {flights[0]['airline']} 왕복, 도하 경유 · {legs}",
         "4. 교통 : 전용차량, " + ", ".join(trains) + " 1회",
-        "5. 포함 : 루브르, 오르세, 우피치, 바티칸(우선 입장권), 로마 벤츠 투어",
+        "5. 포함 : 루브르, 오르세, 바티칸 박물관, 센강 유람선, 안젤리나 디저트, 뮈렌 케이블카와 산악열차, 피르스트 곤돌라",
         "6. 융프라우 VIP 패스 : 개별 구매 (견적 제외)",
-        "7. 스위스 3일간 : 그린델발트 탐방, 융프라우 하이킹 (현지 가이드 불필요)",
-        "8. 인솔자 : 당사 인솔 / 현지 가이드 : 파리, 이탈리아 구간만 / NO쇼핑, NO옵션 / 가이드·기사 경비 포함",
+        "7. 4일차 인터라켄 : 차가운순대와 융프라우 투어 (차량, 현지 가이드 불필요)",
+        "8. 인솔자 : 당사 인솔 / 현지 가이드 : 파리, 이탈리아 구간만 / NO쇼핑 / 가이드·기사 경비 포함",
         "9. 특식 : " + ", ".join(dishes),
     ]
-    # 같은 방향인데 날마다 내용이 다른 출발일(예: 6월 2일 공화국 기념일)을 적는다.
-    for other in deps[1:]:
-        for a, b in zip(first["days"], other["days"]):
-            if a["brief"] != b["brief"]:
-                n = b["day"]["day"]
-                date, _ = mmdd(b["day"]["date"])
-                lines.append(f"※ {mmdd(other['days'][0]['day']['date'])[0]} 출발은 {n}일차({date}) 순서 변경 : {b['brief']} — {(b['plan'].get('notes') or [''])[0]}")
-    return lines, [p for p in places if p.get("mode") == "개별 선택"]
 
 
-def fees(deps, optional):
+def fees(deps):
     days = deps[0]["days"]
     menus = lambda name: [d["day"]["meals"][name]["menu"] for d in days if name in d["day"]["meals"]]
-    count = lambda pred: [(n, sum(pred(m) for m in menus(n))) for n in ("조식", "중식", "석식")]
-    served = count(lambda m: m not in ("자유식", "기내식"))
-    free = [(n, c) for n, c in count(lambda m: m == "자유식") if c]
+    count = lambda pred: [(n, c) for n in ("조식", "중식", "석식") if (c := sum(pred(m) for m in menus(n)))]
     fmt = lambda xs: f"{sum(c for _, c in xs)}회 (" + ", ".join(f"{n} {c}회" for n, c in xs) + ")"
     nights = sum(1 for d in days if d["day"]["hotels"])
-    seen, opt = set(), []
-    for d in days:
-        for s in d["plan"]["stops"]:
-            for p in s["places"]:
-                if p.get("mode") == "개별 선택" and p["name"] not in seen:
-                    seen.add(p["name"])
-                    opt.append(f"{s['city']} {p['name']}")
     return [
         ("포함", [
-            "교통 : 트리니티항공 왕복 직항, TGV Lyria 열차, 전용 차량",
+            "교통 : 카타르항공 왕복(도하 경유), TGV Lyria 열차, 전용 차량",
             f"숙박 : 호텔 {nights}박 (2인 1실)",
-            f"식사 : {fmt(served)}",
-            "입장료 : 루브르, 오르세, 우피치, 바티칸 우선 입장권",
-            "투어 : 로마 벤츠 투어",
+            f"식사 : {fmt(count(lambda m: m not in ('자유식', '기내식')))}",
+            "입장료 : 루브르, 오르세, 바티칸 박물관",
+            "체험 : 센강 유람선, 안젤리나 디저트, 뮈렌 케이블카와 산악열차, 피르스트 곤돌라",
             "보험 : 여행자보험",
             "경비 : 현지 가이드(파리, 이탈리아)와 기사 경비",
         ]),
         ("불포함", [
-            f"자유식 {fmt(free)}",
+            f"자유식 {fmt(count(lambda m: m == '자유식'))}",
             "융프라우 VIP 패스 (개별 구매)",
+            "선택관광",
             "인솔자 경비 (당사 인솔)",
             "물값과 자유 시간에 쓰는 개인 비용",
             "테이블팁, 객실팁 같은 매너팁 (지불 여부에 따른 불이익 없음)",
         ]),
-        ("개별 선택", (opt or ["없음"]) + ["원하는 분만 가며, 입장료는 각자 냅니다."]),
+        ("선택관광", [f"{o['title']} : {o['price'].split(' / ')[0]}" for d in days for o in d["day"]["options"]]),
     ]
 
 
@@ -290,11 +289,8 @@ def build_sheet(ws, heading, deps, lines, fee_rows, rows_of=day_rows):
 def main():
     departures = plan_json()
     wb = Workbook()
-    wb.remove(wb.active)
-    for title, name in SHEETS.items():
-        deps = [d for d in departures if d["title"] == title]
-        lines, optional = conditions(deps)
-        build_sheet(wb.create_sheet(name), f"[ 아트프렌즈 프스이 7박9일 {title} 일정 견적 ]", deps, lines, fees(deps, optional))
+    wb.active.title = SHEET
+    build_sheet(wb.active, "[ 아트프렌즈 프스이 8박10일 파리 → 로마 일정 견적 ]", departures, conditions(departures), fees(departures), partial(day_rows, first_day_tour=True))
     wb.save(OUT)
     print(OUT)
 

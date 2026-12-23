@@ -11,6 +11,7 @@ import { site } from "@/lib/site";
 export const metadata: Metadata = {
   title: `${site.name} ${swissart.title} ${swissart.nights}`,
   description: "뮌스터 조각 프로젝트, 카셀 도큐멘타 16, 아트바젤을 한 번에 보고 스트라스부르, 비트라 캠퍼스, 루체른과 리기산, 콜마르까지 도는 7박 9일. 2027년 6월 12일 출발 일정을 안내합니다.",
+  alternates: { canonical: "/swissart" },
 };
 
 const SECTIONS = [

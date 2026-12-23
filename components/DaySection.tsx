@@ -135,6 +135,16 @@ export default function DaySection({ day, plan, art, air }: { day: Day; plan: Pl
                         <p>
                           <Prose>{place.text}</Prose>
                         </p>
+                        {place.photos && (
+                          <div className="photos">
+                            {place.photos.map(({ image, alt, label }) => (
+                              <figure key={image.src}>
+                                <Image src={image} alt={alt} sizes="(max-width: 900px) 31vw, 210px" placeholder="blur" />
+                                {label && <figcaption>{label}</figcaption>}
+                              </figure>
+                            ))}
+                          </div>
+                        )}
                       </li>
                     ))}
                   </ul>

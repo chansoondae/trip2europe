@@ -2,7 +2,7 @@
 export const site = {
   name: "아트프렌즈",
   /** 공개할 주소(예: https://example.com). 카카오톡 미리보기 이미지가 이 주소로 연결되므로 공개 전에 꼭 채운다. */
-  url: "https://trip2europe.vercel.app",
+  url: "https://europearttour.com",
   company: "(주) 몽트래블",
   ceo: "서찬수",
   businessNumber: "584-88-00262",

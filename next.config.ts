@@ -6,7 +6,8 @@ const nextConfig: NextConfig = {
   // 예전 주소로 공유한 링크가 끊기지 않게 새 주소로 보낸다.
   redirects: async () => [
     { source: "/plan-b", destination: "/", permanent: false },
-    { source: "/:date(\\d{4}-\\d{2}-\\d{2})", destination: "/original/:date", permanent: false },
+    { source: "/:date(\\d{4}-\\d{2}-\\d{2})", destination: "/", permanent: false },
+    { source: "/original/:path*", destination: "/", permanent: false },
   ],
 };
 
