@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image, { type StaticImageData } from "next/image";
 import type { ReactNode } from "react";
 import Prose from "@/components/Prose";
 import type { Plan } from "@/data/itinerary";
@@ -10,6 +10,10 @@ const MEALS = ["조식", "중식", "석식"] as const;
 /** "현지식[양식]" → "현지식(양식)", 쉼표 뒤 메뉴 이름은 원고에서 따로 보여 준다. */
 const menuName = (menu: string) => menu.replace(/\[(.+?)\].*/, "($1)");
 const duration = (value: string) => value.replace(/^0/, "").replace(/ 00분$/, "");
+
+/** 한 줄의 사진이 모두 가로이거나 모두 세로이면 같은 비율로 잘라 높이를 맞춘다. 섞여 있으면 자르지 않는다. */
+const rowShape = (photos: { image: StaticImageData }[]) =>
+  photos.every(({ image }) => image.width > image.height) ? "wide" : photos.every(({ image }) => image.width < image.height) ? "high" : "";
 
 function Flights({ flights }: { flights: Flight[] }) {
   return (
@@ -73,11 +77,11 @@ export default function DaySection({ day, plan, art, air, wall }: { day: Day; pl
                 <li key={work.title} style={{ flexGrow: work.image.width / work.image.height }}>
                   {work.blurred ? (
                     <a className="original" href={work.source} target="_blank" rel="noopener" aria-label={`${work.title} 원본 보기`}>
-                      <Image src={work.image} alt="" sizes="(max-width: 900px) 34vw, 15vw" />
+                      <Image src={work.image} alt="" sizes={art.more?.length === 1 ? "(max-width: 900px) 92vw, 34vw" : "(max-width: 900px) 46vw, 17vw"} />
                       <span>원본 보기</span>
                     </a>
                   ) : (
-                    <Image src={work.image} alt={work.alt} sizes="(max-width: 900px) 34vw, 15vw" placeholder="blur" />
+                    <Image src={work.image} alt={work.alt} sizes={art.more?.length === 1 ? "(max-width: 900px) 92vw, 34vw" : "(max-width: 900px) 46vw, 17vw"} placeholder="blur" />
                   )}
                   <b>{work.title}</b>
                   <span>
@@ -138,7 +142,7 @@ export default function DaySection({ day, plan, art, air, wall }: { day: Day; pl
                           <Prose>{place.text}</Prose>
                         </p>
                         {place.photos && (
-                          <div className="photos">
+                          <div className={`photos ${rowShape(place.photos)}`}>
                             {place.photos.map(({ image, alt, label }) => (
                               <figure key={image.src}>
                                 <Image src={image} alt={alt} sizes="(max-width: 900px) 31vw, 210px" placeholder="blur" />

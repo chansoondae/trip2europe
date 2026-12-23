@@ -2,17 +2,23 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import DayNav from "@/components/DayNav";
 import DaySection from "@/components/DaySection";
+import Guide from "@/components/Guide";
 import HotelMap from "@/components/HotelMap";
 import PrintButton from "@/components/PrintButton";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
-import { hero, options, stays, swiss } from "@/data/swiss";
-import { site } from "@/lib/site";
+import SwissAlbum from "@/components/SwissAlbum";
+import { hero, peaks, stays, swiss } from "@/data/swiss";
+import { site, trips } from "@/lib/site";
+
+const title = `스위스 그랜드 투어 ${swiss.nights} | 융프라우·마테호른·리기산 스위스 일주`;
+const description = "리기산, 융프라우요흐, 마테호른, 글래시어3000, 피르스트까지 다섯 개의 산을 만나는 스위스 일주 6박 8일. 스위스항공 취리히 직항으로 2027년 7월 3일 토요일에 떠납니다.";
 
 export const metadata: Metadata = {
-  title: `${site.name} 스위스 일주 ${swiss.nights}`,
-  description: "융프라우요흐, 리기산, 체르마트, 루체른, 베른을 도는 스위스 일주 7박 9일. 2027년 6월 13일 출발 일정을 안내합니다.",
+  title,
+  description,
   alternates: { canonical: "/swiss" },
+  openGraph: { type: "website", siteName: site.name, locale: "ko_KR", url: "/swiss", title, description },
 };
 
 const MEALS = ["조식", "중식", "석식"] as const;
@@ -35,7 +41,7 @@ function Fees() {
           <dl>
             <div>
               <dt>교통</dt>
-              <dd>대한항공 왕복 직항, 전용 차량</dd>
+              <dd>스위스항공 왕복 직항, 전용 차량</dd>
             </div>
             <div>
               <dt>숙박</dt>
@@ -48,12 +54,16 @@ function Fees() {
               </dd>
             </div>
             <div>
-              <dt>등정</dt>
-              <dd>융프라우요흐, 리기산</dd>
+              <dt>산</dt>
+              <dd>리기산, 융프라우요흐, 수네가와 블라우헤르트, 글래시어3000, 피르스트</dd>
             </div>
             <div>
               <dt>관광</dt>
-              <dd>그뤼에르 치즈 공장</dd>
+              <dd>루체른 호수 유람선</dd>
+            </div>
+            <div>
+              <dt>경비</dt>
+              <dd>투어매니저와 기사 경비</dd>
             </div>
           </dl>
         </div>
@@ -63,41 +73,31 @@ function Fees() {
             <li>
               자유식 {total(free)}회 ({list(free)})
             </li>
-            <li>선택관광</li>
+            <li>1인 객실 사용료</li>
             <li>물값과 자유 시간에 쓰는 개인 비용</li>
           </ul>
-        </div>
-        <div>
-          <h3>선택관광</h3>
-          <ul>
-            {options.map(({ day, title, price }) => (
-              <li key={title}>
-                {day}일차 {title} <span className="note">{price?.split(" / ")[0]}</span>
-              </li>
-            ))}
-          </ul>
-          <p className="note">원하는 분만 하며, 현지에서 현금으로 냅니다.</p>
+          <p className="note">쇼핑센터에 들르지 않고, 선택관광도 없습니다.</p>
         </div>
       </div>
     </section>
   );
 }
 
-/** 스위스 일주 7박 9일. 명화 대신 그날 가는 곳의 사진을 건다. */
+/** 스위스 그랜드 투어 6박 8일. 명화 대신 그날 가는 곳의 사진을 건다. */
 export default function SwissPage() {
   const nav = swiss.days.map(({ day, photo }) => ({ day: day.day, date: day.date, city: day.cities.at(-1) ?? "", wall: photo?.wall }));
   return (
     <>
-      <SiteHeader sections={[{ href: "#days", label: "일정" }, { href: "#hotels", label: "호텔" }, { href: "#fees", label: "포함" }, { href: "#ready", label: "안내" }]} />
+      <SiteHeader sections={[{ href: "#days", label: "일정" }, { href: "#hotels", label: "호텔" }, { href: "#fees", label: "포함" }, { href: "#guide", label: "가이드" }, { href: "#ready", label: "안내" }]} />
       <main className="alps">
-        <section className="hero">
+        <section className="hero starry">
           <div className="hero-text">
             <h1>
-              <em>알프스</em>를 한 바퀴,
+              <em>스위스</em>
               <br />
-              스위스 일주 <em>9일</em>
+              그랜드 투어
             </h1>
-            <p>융프라우요흐와 리기산에 오르고, 체르마트에서 마테호른을 마주합니다. 베른에서 사흘, 루체른에서 이틀을 묵으며 천천히 돕니다.</p>
+            <p>여섯 밤 동안 다섯 개의 산을 만납니다. 융프라우요흐의 만년설부터 라보의 포도밭까지, 취리히 직항으로 스위스만 한 바퀴 돕니다.</p>
             <dl>
               <div>
                 <dt>출발</dt>
@@ -124,11 +124,29 @@ export default function SwissPage() {
             </div>
           </div>
           <figure>
-            <Image src={hero.image} alt={hero.alt} preload sizes="(max-width: 900px) 100vw, 58vw" placeholder="blur" />
+            <Image src={hero.image} alt={hero.alt} preload sizes="100vw" placeholder="blur" />
             <figcaption>
               {hero.title}, {hero.artist}, {hero.year}
             </figcaption>
           </figure>
+        </section>
+
+        <section className="peaks" aria-labelledby="peaks-title">
+          <h2 id="peaks-title">다섯 개의 산을 만납니다</h2>
+          <ol>
+            {peaks.map(({ day, name, height, text, image, alt, focus, credit }) => (
+              <li key={name}>
+                <a href={`#day-${day}`}>
+                  <Image src={image} alt={alt} sizes="(max-width: 900px) 92vw, 34vw" placeholder="blur" style={{ objectPosition: focus }} />
+                  <b>{height}</b>
+                  <h3>{name}</h3>
+                  <p>{text}</p>
+                  {credit && <small>{credit}</small>}
+                  <span>{day}일차 일정 보기</span>
+                </a>
+              </li>
+            ))}
+          </ol>
         </section>
 
         <section className="overview" aria-labelledby="overview-title">
@@ -154,8 +172,10 @@ export default function SwissPage() {
             <DaySection key={day.day} day={day} plan={plan} art={photo} air={air} />
           ))}
         </div>
+        <SwissAlbum />
         <HotelMap title={swiss.title} stays={stays} />
         <Fees />
+        <Guide text="스위스 여행 카페 스위스프렌즈와 미술 여행 모임 아트프렌즈를 운영합니다. 스위스 패키지여행 가이드로 시작했고, EBS와 KBS의 스위스 편에 출연했습니다." />
 
         <section id="ready" className="ready">
           <h2>함께 알아 두세요</h2>
@@ -170,7 +190,7 @@ export default function SwissPage() {
           </ul>
         </section>
       </main>
-      <SiteFooter />
+      <SiteFooter others={[trips.spain, trips.europe]} />
     </>
   );
 }

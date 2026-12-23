@@ -58,6 +58,66 @@ img { display: block; max-width: 100%; height: auto; }
 .hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .hero figcaption { position: absolute; right: 0; bottom: 0; padding: 6px 12px; background: var(--navy); font-size: 13px; }
 
+/* 첫 화면: 달 순서로 고르는 여행 */
+.intro { padding: clamp(44px, 7vw, 96px) var(--gutter) clamp(36px, 5vw, 64px); background: var(--navy); color: #fff; }
+.intro h1 { font-size: clamp(32px, 4.6vw, 62px); }
+.intro em { color: var(--amber); font-style: normal; }
+.intro p { margin-top: 18px; max-width: 34em; font-size: 18px; }
+.trips > li { position: relative; display: grid; grid-template-columns: clamp(88px, 11vw, 170px) minmax(0, 11fr) minmax(0, 10fr); gap: 0 clamp(20px, 3vw, 48px); align-items: center; padding: clamp(24px, 3vw, 44px) var(--gutter); border-bottom: 1px solid var(--rule); }
+.trips .month { align-self: start; font-family: var(--display), "AppleMyungjo", serif; font-size: clamp(64px, 8vw, 124px); font-weight: 600; line-height: .95; white-space: nowrap; }
+.trips .month span { font-size: .34em; }
+.trips figure { position: relative; overflow: hidden; aspect-ratio: 16 / 9; }
+.trips img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
+.trips li:hover img { transform: scale(1.03); }
+.trips figcaption { position: absolute; right: 0; bottom: 0; padding: 4px 10px; background: var(--navy); color: #fff; font-size: 12px; }
+.trips h2 { margin: 6px 0 10px; font-size: clamp(24px, 2.4vw, 33px); word-break: keep-all; }
+.trips h2 a { text-decoration: none; }
+.trips h2 a::after { content: ""; position: absolute; inset: 0; }
+.trips h2 a:focus-visible { outline: none; }
+.trips h2 a:focus-visible::after { outline: 3px solid var(--orange); outline-offset: -3px; }
+.trips .status { color: var(--mute); font-size: 15px; font-weight: 600; }
+.trips .status.open { color: #a34f00; }
+.trips dl { margin-top: 16px; }
+.trips dl > div { display: grid; grid-template-columns: 5em minmax(0, 1fr); padding: 3px 0; }
+.trips dt { color: var(--mute); }
+.trips dd { margin: 0; font-weight: 600; }
+.trips .more { display: inline-block; margin-top: 16px; font-weight: 600; text-decoration: underline; text-underline-offset: 5px; }
+@media (prefers-reduced-motion: reduce) { .trips img { transition: none; } .trips li:hover img { transform: none; } }
+
+/* 스위스 그랜드 투어: 별이 뜬 하늘 위에 제목을 얹는다 */
+.starry { position: relative; display: block; background: #0b2136; }
+.starry .hero-text { position: relative; z-index: 1; display: flex; flex-direction: column; min-height: min(880px, 92vh); padding: clamp(40px, 6vw, 84px) var(--gutter) 36px; }
+.starry h1 { font-size: clamp(52px, 8.2vw, 124px); line-height: 1.08; }
+.starry .hero-text > p { max-width: 29em; text-wrap: balance; word-break: keep-all; font-size: 18px; }
+.starry dl { display: flex; flex-wrap: wrap; gap: 14px 44px; margin: auto 0 22px; padding-top: 40px; }
+.starry figure { position: absolute; inset: 0; min-height: 0; }
+.starry img { object-position: 50% 62%; }
+/* 아래쪽 글자가 눈밭과 겹쳐도 읽히게 한다 */
+.starry figure::after { content: ""; position: absolute; inset: 60% 0 0; background: linear-gradient(transparent, rgb(8 20 26 / .82)); }
+/* 문의 버튼에 가리지 않게 왼쪽으로 비켜 둔다 */
+.starry figcaption { z-index: 1; right: 190px; bottom: 30px; background: none; }
+
+.peaks { padding: clamp(44px, 6vw, 80px) var(--gutter); }
+.peaks h2 { font-size: clamp(26px, 3vw, 38px); }
+.peaks ol { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(12px, 1.4vw, 22px); margin-top: 24px; }
+.peaks a { display: block; text-decoration: none; }
+.peaks img { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; }
+.peaks b { display: block; margin-top: 14px; font-family: var(--display), "AppleMyungjo", serif; font-size: clamp(26px, 3.1vw, 46px); font-weight: 600; line-height: 1.2; }
+.peaks h3 { font-size: 21px; }
+.peaks p { margin-top: 4px; word-break: keep-all; }
+.peaks small { display: block; margin-top: 4px; color: var(--mute); font-size: 12px; }
+.peaks span { display: inline-block; margin-top: 10px; font-weight: 600; text-decoration: underline; text-underline-offset: 5px; }
+
+.album { padding: clamp(44px, 6vw, 80px) var(--gutter); background: #0b2136; color: #fff; }
+.album h2 { font-size: clamp(26px, 3vw, 38px); }
+.album h3 { margin-top: 40px; font-size: 21px; }
+.album > p { margin-top: 10px; word-break: keep-all; }
+.album .note { color: #c3d0d9; }
+.strip { display: flex; gap: 14px; margin-top: 22px; }
+.strip figure { flex: 1 1 0; min-width: 0; margin: 0; }
+.strip img { width: 100%; }
+.strip figcaption { margin-top: 6px; font-size: 14px; line-height: 1.45; word-break: keep-all; }
+
 /* 화면 오른쪽 아래에 고정된 문의 버튼 */
 .kakao { border: 0; font-family: inherit; font-size: inherit; cursor: pointer; position: fixed; z-index: 10; right: max(24px, env(safe-area-inset-right)); bottom: max(24px, env(safe-area-inset-bottom)); display: flex; align-items: center; gap: 8px; min-height: 52px; padding: 0 20px 0 16px; border-radius: 26px; background: #fee500; color: #191600; box-shadow: 0 4px 14px rgb(0 0 0 / .28); font-weight: 600; text-decoration: none; white-space: nowrap; }
 .kakao:hover { background: #f5dc00; }
@@ -171,7 +231,7 @@ img { display: block; max-width: 100%; height: auto; }
 .wall-france { --wall: var(--navy); --on-wall: #fff; --accent: var(--navy); }
 .wall-swiss { --wall: var(--sky); --on-wall: var(--ink); --accent: #126f90; }
 .wall-italy { --wall: var(--amber); --on-wall: var(--ink); --accent: #a34f00; }
-/* 독일: 스위스 일주가 드나드는 프랑크푸르트, 하이델베르크, 카를스루에 */
+/* 독일 */
 .wall-germany { --wall: #3d4a3f; --on-wall: #fff; --accent: #3d5a40; }
 /* 벨기에는 검붉은색, 네덜란드는 주황 */
 .wall-belgium { --wall: #6b1f2e; --on-wall: #fff; --accent: #8a2438; }
@@ -227,6 +287,8 @@ img { display: block; max-width: 100%; height: auto; }
 /* 장소 설명 아래의 작은 사진. 한 장이어도 세 칸 중 한 칸만 쓴다. */
 .photos { flex-basis: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
 .photos img { display: block; width: 100%; height: auto; }
+.photos.wide img { aspect-ratio: 3 / 2; object-fit: cover; }
+.photos.high img { aspect-ratio: 3 / 4; object-fit: cover; }
 .photos figcaption { margin-top: 5px; color: var(--mute); font-size: 13px; line-height: 1.4; word-break: keep-all; }
 .stops .main:not(:last-child) { margin-bottom: 14px; }
 .stops li:not(.main) + .main { margin-top: 14px; }
@@ -348,6 +410,8 @@ footer .other a { display: inline-block; margin-left: 10px; font-weight: 600; te
   .route .move { grid-column: 1 / -1; margin: 0; font-size: 14px; }
   .route .home { padding-bottom: 0; }
   .departures ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .trips > li { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .trips .month { font-size: 60px; }
   .guide .pictures { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .videos ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 12px; }
   .guide .pictures figure:nth-child(2) { grid-column: 1 / -1; }
@@ -363,6 +427,20 @@ footer .other a { display: inline-block; margin-left: 10px; font-weight: 600; te
   .top { flex-wrap: wrap; gap: 0 8px; padding-top: 8px; }
   .hero figure { order: -1; min-height: 0; aspect-ratio: 4 / 3; }
   .hero-text { padding: 30px var(--gutter) 40px; }
+  /* 휴대폰에서는 하늘색 바탕 아래에 산 사진을 이어 붙인다 */
+  .starry { display: flex; flex-direction: column; }
+  .starry .hero-text { min-height: 0; padding-bottom: 0; }
+  .starry dl { display: grid; margin: 26px 0 22px; padding-top: 0; }
+  .starry figure { position: relative; inset: auto; order: 1; margin-top: -60px; aspect-ratio: 1; }
+  .starry img { object-position: 47% 50%; mask-image: linear-gradient(transparent, #000 34%); }
+  .starry figure::after { content: none; }
+  .starry figcaption { right: auto; left: 0; bottom: 8px; padding-left: var(--gutter); }
+  .starry dd { font-size: 16px; white-space: nowrap; }
+  .peaks ol { grid-template-columns: minmax(0, 1fr); gap: 34px; }
+  .peaks img { aspect-ratio: 3 / 2; }
+  .peaks b { font-size: 40px; }
+  .strip { flex-wrap: wrap; }
+  .strip figure { flex-basis: 40%; }
   .hero dl .dates { grid-row: auto; grid-column: 1 / -1; }
   .hang { position: static; }
   .overview { padding: 30px var(--gutter) 40px; }
@@ -399,7 +477,7 @@ footer .other a { display: inline-block; margin-left: 10px; font-weight: 600; te
 @page { size: A4; margin: 12mm; }
 @media print {
   body { font-size: 12px; line-height: 1.5; }
-  .top, .daynav, .overview, .departures, .button, .kakao, .contact, .other, figure.wall, .hero figure { display: none; }
+  .top, .daynav, .overview, .peaks, .album, .departures, .button, .kakao, .contact, .other, figure.wall, .hero figure { display: none; }
   .hero, .day, .ready { display: block; background: none; color: var(--ink); }
   .map, .hotels .note, .choices, .stay::after, .stays > li::before { display: none; }
   .hotels { display: block; padding: 3mm 0; break-inside: avoid; border-top: 1px solid var(--ink); }

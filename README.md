@@ -4,12 +4,13 @@
 
 | 주소 | 내용 |
 |---|---|
-| `/` | 첫 화면. 파리·로마 8박 10일. 2027년 5월 15일, 5월 29일(토) 두 번 출발합니다 |
-| `/?date=2027-05-29` | 파리·로마 8박 10일, 출발일을 고른 상태 |
+| `/` | 첫 화면. 여행을 달 순서로 보여 줍니다. 내용은 `data/trips.ts` |
+| `/europe` | 프랑스·스위스·이탈리아 8박 10일. 2027년 5월 15일, 5월 29일(토) 두 번 출발합니다 |
+| `/europe?date=2027-05-29` | 파리·로마 8박 10일, 출발일을 고른 상태 |
 | `/spain` | 스페인 아트 투어 7박 9일. 2027년 4월 2일, 16일(금) 출발. 내용과 요금은 `data/spain.ts` |
-| `/benelux` | 네덜란드·벨기에·프랑스 겨울 아트 투어 7박 9일. 2027년 1월 2일 출발 확정, 모집 마감. 내용은 `data/benelux.ts`. 사이트맵에 있고, 첫 화면 하단에서 이어집니다 |
+| `/benelux` | 네덜란드·벨기에·프랑스 겨울 아트 투어 7박 9일. 2027년 1월 2일 출발 확정, 모집 마감. 내용은 `data/benelux.ts`. 첫 화면에서 이어집니다 |
 
-예전 주소 `/plan-b`와 `/2027-05-15`는 새 주소로 이어집니다(`next.config.ts`).
+예전 주소 `/plan-b`와 `/2027-05-15`는 `/europe`로 이어집니다(`next.config.ts`).
 
 ## 실행
 
@@ -31,8 +32,9 @@ Next.js 16(App Router), React 19, TypeScript로 만들었습니다. 모든 페�
 | 사이트 주소, 사업자 정보, 전화번호, 카카오 채널 | `lib/site.ts` |
 | 8박 10일의 일자별 장소, 설명, 유의사항 | `data/itinerary.ts` |
 | 8박 10일의 출발일별 항공편, 호텔, 식사, 요금 | `data/tours/<출발일>.json` |
-| 첫 화면의 출발일, 한눈에 보기 문구, 요금 | `data/plan-b.ts` |
-| 첫 화면 문구와 안내 | `app/page.tsx` |
+| 8박 10일의 출발일, 한눈에 보기 문구, 요금 | `data/plan-b.ts` |
+| 첫 화면 문구와 여행 목록 | `app/page.tsx`, `data/trips.ts` |
+| 8박 10일 페이지의 문구와 안내 | `app/europe/page.tsx` |
 | 일자마다 걸리는 그림과 설명 | `lib/art.ts`, `public/art/` |
 | 일자별 장소에 넣는 작은 사진 | `data/photos.ts`, `public/photos/tour/` |
 | 검색 제목과 설명, 검색용 여행 정보, 사이트맵 | `app/page.tsx`, `lib/structured-data.ts`, `app/sitemap.ts`, `app/robots.ts` |
@@ -44,8 +46,8 @@ Next.js 16(App Router), React 19, TypeScript로 만들었습니다. 모든 페�
 | 색 | `app/globals.css` 맨 위의 변수 |
 | 파비콘, 공유 미리보기 이미지 | `app/icon.svg`, `app/favicon.ico`, `app/apple-icon.png`, `app/**/opengraph-image.jpg` |
 
-- 첫 화면은 `data/itinerary.ts`와 `data/tours/`의 하나투어 자료를 씁니다. 다만 2일차(루브르와 오르세 모두 관람), 3일차(라우터브루넨과 뮈렌), 4일차(융프라우 투어), 5일차(피르스트)는 `data/plan-b.ts`에서 고칩니다. 일정을 고치면 `scripts/make_quote.py`로 견적서도 다시 만듭니다.
-- 출발일을 더할 때는 JSON 파일을 넣고 `lib/tour.ts`의 `tours`에 추가합니다. 첫 화면에도 보이려면 `data/plan-b.ts`의 `schedule`에 날짜를 넣습니다.
+- `/europe`은 `data/itinerary.ts`와 `data/tours/`의 하나투어 자료를 씁니다. 다만 2일차(루브르와 오르세 모두 관람), 3일차(라우터브루넨과 뮈렌), 4일차(융프라우 투어), 5일차(피르스트)는 `data/plan-b.ts`에서 고칩니다. 일정을 고치면 `scripts/make_quote.py`로 견적서도 다시 만듭니다.
+- 출발일을 더할 때는 JSON 파일을 넣고 `lib/tour.ts`의 `tours`에 추가합니다. `/europe`에도 보이려면 `data/plan-b.ts`의 `schedule`에 날짜를 넣습니다.
 
 ## 공개하기 전에
 

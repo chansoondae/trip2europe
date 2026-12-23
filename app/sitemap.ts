@@ -1,7 +1,8 @@
 import type { MetadataRoute } from "next";
+import { trips } from "@/data/trips";
 import { site } from "@/lib/site";
 
-/** 검색에 알릴 페이지. 메뉴에 없고 주소로만 여는 /swiss, /swissart는 넣지 않는다. */
+/** 검색에 알릴 페이지. 첫 화면과 거기에 소개한 여행이다. */
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [{ url: site.url }, { url: `${site.url}/spain` }, { url: `${site.url}/benelux` }];
+  return [{ url: site.url }, ...trips.map(({ href }) => ({ url: `${site.url}${href}` }))];
 }

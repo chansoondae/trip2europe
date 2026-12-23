@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Prose from "@/components/Prose";
 import ebs from "@/public/photos/guide/guide-ebs-jungfrau.jpg";
 import flag from "@/public/photos/guide/guide-jungfrau-swiss-flag.jpg";
 import kbs from "@/public/photos/guide/guide-kbs-walk-the-world.jpg";
@@ -15,20 +16,20 @@ const CAFES = [
   { name: "아트프렌즈", members: "4만 명", href: "https://cafe.naver.com/amateurmagician" },
 ];
 
-export default function Guide() {
+export default function Guide({ text, note }: { text: string; note?: string }) {
   return (
     <section id="guide" className="info guide" aria-labelledby="guide-title">
       <div>
         <h2 id="guide-title">가이드 차가운순대</h2>
-        <p>
-          스위스 여행 카페 스위스프렌즈와 미술 여행 모임 아트프렌즈를 운영합니다. 스위스에 머무는 이틀 밤을 알차게 쓰도록 일정을 직접 다시 짰고, 융프라우 투어도 직접 안내합니다.
-        </p>
+        <p>{text}</p>
         <dl>
           {CAREER.map(({ label, items }) => (
             <div key={label}>
               <dt>{label}</dt>
               {items.map((item) => (
-                <dd key={item}>{item}</dd>
+                <dd key={item}>
+                  <Prose>{item}</Prose>
+                </dd>
               ))}
             </div>
           ))}
@@ -44,7 +45,7 @@ export default function Guide() {
             ))}
           </div>
         </dl>
-        <p className="note">1차와 2차 모두 차가운순대가 인솔합니다.</p>
+        {note && <p className="note">{note}</p>}
       </div>
       <div className="pictures">
         <figure>

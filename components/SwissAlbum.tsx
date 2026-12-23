@@ -1,0 +1,60 @@
+import Image, { type StaticImageData } from "next/image";
+import cows from "@/public/photos/swiss/alpine-cows.jpg";
+import aescher from "@/public/photos/swiss/ebenalp-aescher.jpg";
+import cake from "@/public/photos/swiss/food-carrot-cake.jpg";
+import fondue from "@/public/photos/swiss/food-fondue.jpg";
+import korean from "@/public/photos/swiss/food-korean.jpg";
+import ribs from "@/public/photos/swiss/food-ribs.jpg";
+import viewpoint from "@/public/photos/swiss/mannlichen-viewpoint.jpg";
+import train from "@/public/photos/swiss/gornergrat-train.jpg";
+import riffelsee from "@/public/photos/swiss/riffelsee.jpg";
+
+type Shot = { image: StaticImageData; title: string; alt: string };
+
+/** 한 줄에 놓는 사진. 가로세로 비율대로 폭을 나누어 높이를 맞춘다. */
+const LAND: Shot[][] = [
+  [
+    { image: riffelsee, title: "리펠 호수에 비친 마테호른", alt: "잔잔한 리펠 호수에 거꾸로 비친 마테호른과 호숫가의 여행자들" },
+    { image: aescher, title: "에베날프 애셔 산장", alt: "거대한 절벽 아래 붙어 있는 나무집 애셔 산장과 산길을 걷는 사람들" },
+    { image: train, title: "고르너그라트 산악열차", alt: "마테호른을 배경으로 돌다리를 건너는 주황색 고르너그라트 산악열차" },
+  ],
+  [
+    { image: cows, title: "알프스의 소", alt: "눈 덮인 알프스 봉우리 앞 풀밭에서 카메라를 바라보는 얼룩소" },
+    { image: viewpoint, title: "멘리헨 전망대", alt: "왕관 모양의 멘리헨 전망대에 선 아이와 뒤로 펼쳐진 알프스 봉우리" },
+  ],
+];
+const FOOD: Shot[] = [
+  { image: fondue, title: "고기 퐁뒤", alt: "냄비를 가운데 두고 고기와 감자튀김을 곁들여 먹는 고기 퐁뒤" },
+  { image: ribs, title: "폭립과 와인", alt: "채소와 감자튀김을 곁들인 폭립과 레드 와인" },
+  { image: cake, title: "산 위의 당근 케이크", alt: "설산이 보이는 야외 카페 탁자에 놓인 당근 케이크" },
+  { image: korean, title: "한식", alt: "철판 고기볶음과 김치찌개, 흰밥이 놓인 한식 상차림" },
+];
+
+function Row({ shots }: { shots: Shot[] }) {
+  return (
+    <div className="strip">
+      {shots.map(({ image, title, alt }) => (
+        <figure key={title} style={{ flexGrow: image.width / image.height }}>
+          <Image src={image} alt={alt} sizes={`(max-width: 900px) 92vw, ${Math.round(90 / shots.length)}vw`} placeholder="blur" />
+          <figcaption>{title}</figcaption>
+        </figure>
+      ))}
+    </div>
+  );
+}
+
+/** 차가운순대가 스위스에서 찍은 사진. 일정에 없는 곳과 음식은 그렇다고 적는다. */
+export default function SwissAlbum() {
+  return (
+    <section id="album" className="album" aria-labelledby="album-title">
+      <h2 id="album-title">차가운순대가 찍은 스위스</h2>
+      <p>그동안 스위스를 다니며 찍은 사진입니다. 리펠 호수와 고르너그라트, 멘리헨, 에베날프는 이번 일정에 들어 있지 않습니다.</p>
+      {LAND.map((shots) => (
+        <Row key={shots[0].title} shots={shots} />
+      ))}
+      <h3>스위스에서 먹은 것</h3>
+      <Row shots={FOOD} />
+      <p className="note">음식 사진은 예시이며, 실제 식사는 일정표를 따릅니다.</p>
+    </section>
+  );
+}

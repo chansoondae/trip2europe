@@ -5,9 +5,11 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   // 예전 주소로 공유한 링크가 끊기지 않게 새 주소로 보낸다.
   redirects: async () => [
-    { source: "/plan-b", destination: "/", permanent: false },
-    { source: "/:date(\\d{4}-\\d{2}-\\d{2})", destination: "/", permanent: false },
-    { source: "/original/:path*", destination: "/", permanent: false },
+    // 5월 여행이 첫 화면이던 때 공유한 출발일 주소. ?date=는 그대로 따라간다.
+    { source: "/", has: [{ type: "query", key: "date" }], destination: "/europe", permanent: false },
+    { source: "/plan-b", destination: "/europe", permanent: false },
+    { source: "/:date(\\d{4}-\\d{2}-\\d{2})", destination: "/europe", permanent: false },
+    { source: "/original/:path*", destination: "/europe", permanent: false },
   ],
 };
 

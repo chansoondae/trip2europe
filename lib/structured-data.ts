@@ -1,6 +1,7 @@
 import { benelux } from "@/data/benelux";
 import { departures as spainDepartures, price as spainPrice, spain } from "@/data/spain";
 import { departures, price } from "@/data/plan-b";
+import { trips } from "@/data/trips";
 import { site } from "@/lib/site";
 
 const agency = `${site.url}/#agency`;
@@ -62,12 +63,12 @@ function trip({ name, description, path, days, offers }: Text & { path: string; 
 }
 
 /** 검색 엔진이 읽는 여행 정보(schema.org). 화면에 있는 내용만 적는다. */
-export const tripJsonLd = (text: Text) =>
+export const europeJsonLd = (text: Text) =>
   trip({
     ...text,
-    path: "",
+    path: "/europe",
     days: departures[0].days,
-    offers: departures.map(({ id, round, start, back }) => ({ name: `${round} ${start} 출발, ${back} 귀국`, price: price.adult, url: `${site.url}/?date=${id}` })),
+    offers: departures.map(({ id, round, start, back }) => ({ name: `${round} ${start} 출발, ${back} 귀국`, price: price.adult, url: `${site.url}/europe?date=${id}` })),
   });
 
 export const beneluxJsonLd = (text: Text) =>
@@ -79,3 +80,18 @@ export const beneluxJsonLd = (text: Text) =>
   });
 
 export const spainJsonLd = (text: Text) => trip({ ...text, path: "/spain", days: spain.days, offers: spainDepartures.map(({ round, start, back }) => ({ name: `${round} ${start} 출발, ${back} 귀국, 항공 포함`, price: spainPrice.adult, url: `${site.url}/spain` })) });
+
+/** 첫 화면. 여행 목록을 적는다. */
+export const homeJsonLd = () =>
+  JSON.stringify({
+    "@context": "https://schema.org",
+    "@graph": [
+      ...common,
+      {
+        "@type": "ItemList",
+        name: "2027년 유럽여행",
+        numberOfItems: trips.length,
+        itemListElement: trips.map(({ href, title, nights }, i) => ({ "@type": "ListItem", position: i + 1, name: `${title} ${nights}`, url: `${site.url}${href}` })),
+      },
+    ],
+  }).replace(/</g, "\\u003c");

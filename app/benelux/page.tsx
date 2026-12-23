@@ -214,7 +214,7 @@ export default function BeneluxPage() {
           </ul>
         </section>
       </main>
-      <SiteFooter cafePost={`${site.cafe}/122817`} others={[trips.home, trips.spain]} />
+      <SiteFooter cafePost={`${site.cafe}/122817`} others={[trips.europe, trips.spain]} />
     </>
   );
 }

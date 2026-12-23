@@ -1,135 +1,79 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Countries from "@/components/Countries";
-import DayNav from "@/components/DayNav";
-import DaySection from "@/components/DaySection";
-import Faq from "@/components/Faq";
-import Fees from "@/components/Fees";
+import Link from "next/link";
 import Guide from "@/components/Guide";
-import Overview from "@/components/Overview";
-import PlanTabs from "@/components/PlanTabs";
-import PrintButton from "@/components/PrintButton";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
-import Videos from "@/components/Videos";
-import { departures, type PlanB, price } from "@/data/plan-b";
-import { findArt, hero } from "@/lib/art";
-import { site, trips } from "@/lib/site";
-import { tripJsonLd } from "@/lib/structured-data";
-import { won } from "@/lib/tour";
+import { trips } from "@/data/trips";
+import { site } from "@/lib/site";
+import { homeJsonLd } from "@/lib/structured-data";
 
-/** "5월 15일(토)" → "5/15(토)" */
-const short = (date: string) => date.replace(/(\d+)월 (\d+)일/, "$1/$2");
-
-const title = "극가성비 유럽여행 8박 10일 | 프랑스·스위스·이탈리아 서유럽 패키지";
-const description = `파리, 융프라우, 베네치아, 피렌체, 로마 바티칸 가이드 투어를 한 번에. 성인 ${won(price.adult)}, 루브르·오르세·바티칸 입장료와 융프라우 VIP 패스 포함. 2027년 ${departures.map(({ start }) => short(start)).join(", ")} 출발.`;
+const title = "아트프렌즈 유럽여행 2027 | 스페인·프랑스·스위스·이탈리아 아트 투어";
+const description = "미술관과 알프스를 함께 걷는 아트프렌즈 유럽여행. 1월 네덜란드·벨기에·프랑스, 4월 스페인, 5월 프랑스·스위스·이탈리아, 6월 스위스·독일, 7월 스위스 일정과 요금을 한눈에 비교해 보세요.";
 
 export const metadata: Metadata = {
   title,
   description,
-  // ?date=로 고른 주소도 검색에서는 첫 화면 하나로 모은다.
   alternates: { canonical: "/" },
   openGraph: { type: "website", siteName: site.name, locale: "ko_KR", url: "/", title, description },
 };
 
-function Content({ plan }: { plan: PlanB }) {
-  const nav = plan.days.map(({ day, art }) => ({
-    day: day.day,
-    date: day.date,
-    // 도하는 갈아타기만 한다.
-    city: day.cities.filter((city) => city !== "도하").at(-1) ?? "",
-    wall: art ? findArt(art)?.wall : undefined,
-  }));
-  return (
-    <>
-      <Overview plan={plan} />
-      <div id="days">
-        <DayNav days={nav} />
-        {plan.days.map(({ day, plan, art }) => (
-          <DaySection key={day.day} day={day} plan={plan} art={art ? findArt(art) : undefined} />
-        ))}
-      </div>
-      <Fees plan={plan} />
-    </>
-  );
-}
-
-/** 첫 화면. 파리·로마 8박 10일 */
+/** 첫 화면. 여행을 달 순서로 고른다. */
 export default function Home() {
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: tripJsonLd({ name: title, description }) }} />
-      <SiteHeader sections={[{ href: "#days", label: "일정" }, { href: "#fees", label: "포함" }, { href: "#guide", label: "가이드" }, { href: "#videos", label: "영상" }, { href: "#ready", label: "안내" }]} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: homeJsonLd() }} />
+      <SiteHeader sections={[{ href: "#trips", label: "여행" }, { href: "#guide", label: "가이드" }]} />
       <main>
-        <section className="hero">
-          <div className="hero-text">
-            <h1>
-              <em>극가성비</em> 유럽여행{" "}
-              <br />
-              8박 <em>10일</em>
-            </h1>
-            <p>파리와 로마를 잇는 그림 속 도시를 걷습니다. 프랑스, 스위스, 이탈리아 3개국을 돌며, 2027년 5월 <em>토요일</em>에 두 번 출발합니다.</p>
-            <dl>
-              <div className="dates">
-                <dt>출발 일정</dt>
-                {departures.map(({ id, round, start, back }) => (
-                  <dd key={id}>
-                    {round} {short(start)} ~ {short(back)}
-                  </dd>
-                ))}
-              </div>
-              <div>
-                <dt>성인 1인</dt>
-                <dd>{won(price.adult)}</dd>
-              </div>
-              <div>
-                <dt>싱글차지</dt>
-                <dd>{won(price.single)}</dd>
-              </div>
-            </dl>
-            <div className="actions">
-              <a className="button solid" href="#days">
-                일정 보기
-              </a>
-              <PrintButton />
-            </div>
-          </div>
-          <figure>
-            <Image src={hero.image} alt={hero.alt} preload sizes="(max-width: 900px) 100vw, 58vw" placeholder="blur" />
-            <figcaption>
-              {hero.artist}, {hero.title}, {hero.year}
-            </figcaption>
-          </figure>
+        <section className="intro">
+          <h1>
+            그림을 보러 떠나는 <em>2027년 유럽여행</em>
+          </h1>
+          <p>미술 여행 모임 아트프렌즈가 떠나는 유럽 여행입니다. 가고 싶은 달을 골라 일정을 살펴보세요.</p>
         </section>
-        <PlanTabs
-          plans={departures.map((departure) => ({
-            id: departure.id,
-            round: departure.round,
-            start: departure.start,
-            title: departure.title,
-            content: <Content plan={departure} />,
-          }))}
-        />
-        <Countries />
-        <Guide />
-        <Videos />
-        <Faq />
-        <section id="ready" className="ready">
-          <h2>함께 알아 두세요</h2>
-          <ul>
-            <li>
-              비행기가 토요일 새벽에 떠나므로 <b>전날인 금요일 밤 11시까지</b> 인천공항 제1여객터미널로 오셔야 합니다. {departures.map(({ round, meeting }) => `${round} ${meeting}`).join(", ")}입니다.
+
+        <ol id="trips" className="trips">
+          {trips.map(({ href, month, title, nights, text, dates, price, status, image, alt, focus, caption }, i) => (
+            <li key={href}>
+              <p className="month">
+                {month}
+                <span>월</span>
+              </p>
+              <figure>
+                <Image src={image} alt={alt} preload={i === 0} sizes="(max-width: 900px) 100vw, 44vw" placeholder="blur" style={{ objectPosition: focus }} />
+                <figcaption>{caption}</figcaption>
+              </figure>
+              <div>
+                <p className={status === "모집 중" ? "status open" : "status"}>{status}</p>
+                <h2>
+                  <Link href={href}>{title}</Link>
+                </h2>
+                <p>{text}</p>
+                <dl>
+                  <div>
+                    <dt>출발</dt>
+                    <dd>{dates.join(", ")}</dd>
+                  </div>
+                  <div>
+                    <dt>기간</dt>
+                    <dd>{nights}</dd>
+                  </div>
+                  <div>
+                    <dt>성인 1인</dt>
+                    <dd>{price}</dd>
+                  </div>
+                </dl>
+                <span className="more" aria-hidden="true">
+                  일정 보기
+                </span>
+              </div>
             </li>
-            <li>카타르항공을 타고 도하에서 갈아타며, 월요일 오후에 인천에 도착합니다.</li>
-            <li>항공 시각은 예정이며 바뀔 수 있습니다.</li>
-          </ul>
-          <ul>
-            <li>여권 만료일이 6개월 이상 남아 있어야 합니다.</li>
-            <li>항공, 호텔, 관광 순서는 현지 사정에 따라 바뀔 수 있습니다.</li>
-          </ul>
-        </section>
+          ))}
+        </ol>
+
+        <Guide text="스위스 여행 카페 스위스프렌즈와 미술 여행 모임 아트프렌즈를 운영합니다. 여행 가이드로 시작해 지금은 아트 투어를 직접 기획하고 인솔합니다." />
       </main>
-      <SiteFooter cafePost={`${site.cafe}/122819`} others={[trips.spain, trips.benelux]} />
+      <SiteFooter />
     </>
   );
 }
