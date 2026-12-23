@@ -43,11 +43,11 @@ function Row({ label, children }: { label: string; children: ReactNode }) {
   );
 }
 
-export default function DaySection({ day, plan, art, air }: { day: Day; plan: Plan; art?: Artwork; air?: string }) {
+export default function DaySection({ day, plan, art, air, wall }: { day: Day; plan: Plan; art?: Artwork; air?: string; /** 그림이 없는 날의 벽 색 */ wall?: Artwork["wall"] }) {
   const airline = day.flights[0]?.airline;
 
   return (
-    <section id={`day-${day.day}`} className={`day wall-${art?.wall ?? (day.cities.includes("로마") ? "italy" : "france")}`}>
+    <section id={`day-${day.day}`} className={`day wall-${art?.wall ?? wall ?? (day.cities.includes("로마") ? "italy" : "france")}`}>
       {art ? (
         <figure className={art.image.height > art.image.width ? "wall tall" : "wall"}>
           <div className="hang">
@@ -63,7 +63,9 @@ export default function DaySection({ day, plan, art, air }: { day: Day; plan: Pl
             <span>
               {art.artist}, {art.year}
             </span>
-            <p>{art.note}</p>
+            <p>
+              <Prose>{art.note}</Prose>
+            </p>
           </figcaption>
           {art.more && (
             <ul className="more">
@@ -140,7 +142,11 @@ export default function DaySection({ day, plan, art, air }: { day: Day; plan: Pl
                             {place.photos.map(({ image, alt, label }) => (
                               <figure key={image.src}>
                                 <Image src={image} alt={alt} sizes="(max-width: 900px) 31vw, 210px" placeholder="blur" />
-                                {label && <figcaption>{label}</figcaption>}
+                                {label && (
+                                  <figcaption>
+                                    <Prose>{label}</Prose>
+                                  </figcaption>
+                                )}
                               </figure>
                             ))}
                           </div>
@@ -193,7 +199,7 @@ export default function DaySection({ day, plan, art, air }: { day: Day; plan: Pl
               <b>{day.hotels[0].name}</b>
               <span>
                 {day.hotels[0].nameEn !== day.hotels[0].name && `${day.hotels[0].nameEn}, `}
-                {day.hotels[0].stars}성급{day.hotels.length === 1 && " 또는 동급"}
+                {day.hotels[0].stars}성급{day.hotels.length === 1 && !day.hotels[0].confirmed && " 또는 동급"}
               </span>
             </p>
             {day.hotels.length > 1 && (

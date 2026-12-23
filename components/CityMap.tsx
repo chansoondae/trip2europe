@@ -56,7 +56,7 @@ export default function CityMap({ label, marks, spots, focus, path }: CityMapPro
       });
       spots.forEach((spot, i) => {
         L.marker(spot.at, {
-          icon: L.divIcon({ className: "pin", html: spot.label ?? String(i + 1), iconSize: [30, 30] }),
+          icon: L.divIcon({ className: "pin", html: spot.label ?? String(i + 1), iconSize: [Math.max(30, 14 + 7 * (spot.label?.length ?? 0)), 30] }),
           alt: spot.name,
           // 겹치면 앞 번호가 위로 온다.
           zIndexOffset: (spots.length - i) * 1000,

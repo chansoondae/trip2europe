@@ -136,7 +136,7 @@ img { display: block; max-width: 100%; height: auto; }
 .whole:hover { text-decoration: underline; text-underline-offset: 4px; }
 .citymap .leaflet-tooltip { color: var(--ink); font-family: inherit; font-size: 14px; }
 .leaflet-marker-icon.pin { display: grid; }
-.pin { border: 2px solid #fff; box-shadow: 0 1px 5px rgb(0 0 0 / .45); }
+.pin { border: 2px solid #fff; border-radius: 15px; white-space: nowrap; box-shadow: 0 1px 5px rgb(0 0 0 / .45); }
 .citymap .mark { padding: 3px 8px; border-radius: 3px; background: #fff; box-shadow: 0 1px 4px rgb(0 0 0 / .3); }
 .pin.center { background: var(--orange); }
 
@@ -173,6 +173,10 @@ img { display: block; max-width: 100%; height: auto; }
 .wall-italy { --wall: var(--amber); --on-wall: var(--ink); --accent: #a34f00; }
 /* 독일: 스위스 일주가 드나드는 프랑크푸르트, 하이델베르크, 카를스루에 */
 .wall-germany { --wall: #3d4a3f; --on-wall: #fff; --accent: #3d5a40; }
+/* 벨기에는 검붉은색, 네덜란드는 주황 */
+.wall-belgium { --wall: #6b1f2e; --on-wall: #fff; --accent: #8a2438; }
+.wall-netherlands { --wall: #b0440c; --on-wall: #fff; --accent: #b0440c; }
+.wall-spain { --wall: #a3231f; --on-wall: #fff; --accent: #a3231f; }
 .wall { border-bottom: 1px solid rgb(255 255 255 / .4); background: var(--wall); color: var(--on-wall); padding: clamp(28px, 4.5vw, 72px); }
 .wall img { width: 100%; box-shadow: 0 12px 26px rgb(2 30 45 / .35); }
 .hang { position: sticky; top: 100px; }
@@ -327,6 +331,8 @@ thead th { color: var(--mute); font-size: 14px; font-weight: 400; }
 .ready li { padding: 9px 0; border-bottom: 1px solid rgb(2 48 71 / .4); }
 footer { padding: 34px var(--gutter) 48px; display: grid; gap: 8px; color: var(--mute); font-size: 14px; }
 footer b { color: var(--ink); }
+footer .other { margin-bottom: 14px; color: var(--ink); font-size: 16px; }
+footer .other a { display: inline-block; margin-left: 10px; font-weight: 600; text-underline-offset: 4px; }
 
 @media screen and (max-width: 900px) {
   .route { padding-inline: var(--gutter); }
@@ -368,6 +374,7 @@ footer b { color: var(--ink); }
   /* 세로 그림은 설명을 옆에 둔다 */
   .tall .hang { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: center; gap: 18px; }
   .tall figcaption { margin: 0; }
+  .tall .more { grid-column: 1 / -1; margin-top: 4px; }
   .row { margin-top: 26px; }
   .plan { padding: 30px var(--gutter) 40px; }
 }
@@ -392,7 +399,7 @@ footer b { color: var(--ink); }
 @page { size: A4; margin: 12mm; }
 @media print {
   body { font-size: 12px; line-height: 1.5; }
-  .top, .daynav, .overview, .departures, .button, .kakao, .contact, figure.wall, .hero figure { display: none; }
+  .top, .daynav, .overview, .departures, .button, .kakao, .contact, .other, figure.wall, .hero figure { display: none; }
   .hero, .day, .ready { display: block; background: none; color: var(--ink); }
   .map, .hotels .note, .choices, .stay::after, .stays > li::before { display: none; }
   .hotels { display: block; padding: 3mm 0; break-inside: avoid; border-top: 1px solid var(--ink); }

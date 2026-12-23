@@ -13,6 +13,8 @@ type Props = {
   stays: { hotel: PlanHotel; days: string }[];
   /** 지나는 순서대로 적은 도시. 넣으면 전체 지도에 경로와 묵는 순서를 함께 그린다. */
   route?: Spot[];
+  /** 예약이 끝난 호텔이면 넣는다. 동급 호텔 안내가 빠진다. */
+  confirmed?: true;
 };
 
 /** 두 곳의 직선거리(km) */
@@ -30,7 +32,7 @@ function distance(from: Spot, to: Spot) {
 }
 
 /** 묵는 도시를 누르면 그 자리에서 예정 호텔이 펼쳐지고, 지도가 그 도시로 옮겨 간다. */
-export default function HotelMap({ title, stays, route }: Props) {
+export default function HotelMap({ title, stays, route, confirmed }: Props) {
   const [picked, setPicked] = useState<number | null>(null);
   const [focus, setFocus] = useState<number | null>(null);
 
@@ -67,7 +69,7 @@ export default function HotelMap({ title, stays, route }: Props) {
     [hotel, route, stays],
   );
   const path = useMemo(() => (hotel ? undefined : route?.map(({ at }) => at)), [hotel, route]);
-  const map = { label: hotel ? `${hotel.city}의 예정 호텔 지도` : route ? "전체 경로와 숙박 위치 지도" : "묵는 도시 전체 지도", marks, spots, focus, path };
+  const map = { label: hotel ? `${hotel.city}의 ${confirmed ? "" : "예정 "}호텔 지도` : route ? "전체 경로와 숙박 위치 지도" : "묵는 도시 전체 지도", marks, spots, focus, path };
 
   return (
     <section id="hotels" className={route ? "hotels tourmap" : "hotels"} aria-labelledby="hotels-title">
@@ -75,7 +77,9 @@ export default function HotelMap({ title, stays, route }: Props) {
         <h2 id="hotels-title">{route ? `${title} 전체 지도` : `${title} 호텔`}</h2>
         <p className="note">
           {route && "선은 이동 순서, 번호는 그곳에 묵는 일차입니다. "}
-          도시를 누르면 예정 호텔이 지도에 보입니다. 이 중 한 곳에 묵으며, 같은 등급의 다른 호텔로 바뀔 수 있습니다.
+          {confirmed
+            ? "도시를 누르면 예약을 마친 호텔과 가까운 미술관이 지도에 보입니다."
+            : "도시를 누르면 예정 호텔이 지도에 보입니다. 이 중 한 곳에 묵으며, 같은 등급의 다른 호텔로 바뀔 수 있습니다."}
         </p>
       </header>
       <ol className="stays">

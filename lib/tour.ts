@@ -25,7 +25,7 @@ export type Option = {
   alternative: string | null;
   minimum: string | null;
 };
-export type Hotel = { name: string; nameEn: string; stars: number };
+export type Hotel = { name: string; nameEn: string; stars: number; /** 예약이 끝난 호텔. "또는 동급"을 붙이지 않는다. */ confirmed?: true };
 export type Day = {
   day: number;
   date: string;

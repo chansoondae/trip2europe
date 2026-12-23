@@ -1,33 +1,42 @@
+import { benelux } from "@/data/benelux";
+import { departures as spainDepartures, price as spainPrice, spain } from "@/data/spain";
 import { departures, price } from "@/data/plan-b";
 import { site } from "@/lib/site";
 
-/** 검색 엔진이 읽는 여행 정보(schema.org). 화면에 있는 내용만 적는다. */
-export function tripJsonLd({ name, description }: { name: string; description: string }) {
-  const agency = `${site.url}/#agency`;
-  const { days } = departures[0];
+const agency = `${site.url}/#agency`;
+/** 모든 페이지가 함께 쓰는 사이트와 여행사 정보 */
+const common = [
+  { "@type": "WebSite", "@id": `${site.url}/#website`, name: site.name, url: site.url, inLanguage: "ko" },
+  {
+    "@type": "TravelAgency",
+    "@id": agency,
+    name: site.name,
+    legalName: site.company,
+    url: site.url,
+    image: `${site.url}/opengraph-image.jpg`,
+    telephone: `+82-${site.phone.replace(/^0/, "")}`,
+    email: site.email,
+    sameAs: ["https://cafe.naver.com/amateurmagician", "https://www.youtube.com/@artfrnds"],
+    address: { "@type": "PostalAddress", streetAddress: site.address, addressCountry: "KR" },
+  },
+];
+
+type Text = { name: string; description: string };
+type Offer = { name: string; price: number; url: string; soldOut?: true };
+
+function trip({ name, description, path, days, offers }: Text & { path: string; days: { day: { day: number; cities: string[] }; brief: string }[]; offers: Offer[] }) {
+  const url = `${site.url}${path}`;
   const data = {
     "@context": "https://schema.org",
     "@graph": [
-      { "@type": "WebSite", "@id": `${site.url}/#website`, name: site.name, url: site.url, inLanguage: "ko" },
-      {
-        "@type": "TravelAgency",
-        "@id": agency,
-        name: site.name,
-        legalName: site.company,
-        url: site.url,
-        image: `${site.url}/opengraph-image.jpg`,
-        telephone: `+82-${site.phone.replace(/^0/, "")}`,
-        email: site.email,
-        sameAs: ["https://cafe.naver.com/amateurmagician", "https://www.youtube.com/@artfrnds"],
-        address: { "@type": "PostalAddress", streetAddress: site.address, addressCountry: "KR" },
-      },
+      ...common,
       {
         "@type": "TouristTrip",
-        "@id": `${site.url}/#trip`,
+        "@id": `${url}/#trip`,
         name,
         description,
-        url: site.url,
-        image: `${site.url}/opengraph-image.jpg`,
+        url,
+        image: `${url}/opengraph-image.jpg`,
         provider: { "@id": agency },
         itinerary: {
           "@type": "ItemList",
@@ -39,12 +48,11 @@ export function tripJsonLd({ name, description }: { name: string; description: s
             description: brief,
           })),
         },
-        offers: departures.map(({ id, round, start, back }) => ({
+        offers: offers.map(({ soldOut, ...offer }) => ({
           "@type": "Offer",
-          name: `${round} ${start} 출발, ${back} 귀국`,
-          price: price.adult,
+          ...offer,
           priceCurrency: "KRW",
-          url: `${site.url}/?date=${id}`,
+          ...(soldOut && { availability: "https://schema.org/SoldOut" }),
           seller: { "@id": agency },
         })),
       },
@@ -52,3 +60,22 @@ export function tripJsonLd({ name, description }: { name: string; description: s
   };
   return JSON.stringify(data).replace(/</g, "\\u003c");
 }
+
+/** 검색 엔진이 읽는 여행 정보(schema.org). 화면에 있는 내용만 적는다. */
+export const tripJsonLd = (text: Text) =>
+  trip({
+    ...text,
+    path: "",
+    days: departures[0].days,
+    offers: departures.map(({ id, round, start, back }) => ({ name: `${round} ${start} 출발, ${back} 귀국`, price: price.adult, url: `${site.url}/?date=${id}` })),
+  });
+
+export const beneluxJsonLd = (text: Text) =>
+  trip({
+    ...text,
+    path: "/benelux",
+    days: benelux.days,
+    offers: [{ name: `${benelux.start} 출발, ${benelux.back} 귀국, 항공권 별도`, price: benelux.price.adult, url: `${site.url}/benelux`, soldOut: true }],
+  });
+
+export const spainJsonLd = (text: Text) => trip({ ...text, path: "/spain", days: spain.days, offers: spainDepartures.map(({ round, start, back }) => ({ name: `${round} ${start} 출발, ${back} 귀국, 항공 포함`, price: spainPrice.adult, url: `${site.url}/spain` })) });

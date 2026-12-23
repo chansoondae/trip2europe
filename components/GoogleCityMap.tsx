@@ -95,8 +95,8 @@ export default function GoogleCityMap({ apiKey, label, marks, spots, focus, path
             map,
             position: toLatLng(spot.at),
             title: spot.name,
-            icon: pin(COLORS.hotel, spot.label && spot.label.length > 1 ? 17 : 14),
-            label: { text: spot.label ?? String(i + 1), color: "#fff", fontSize: "14px", fontWeight: "600" },
+            icon: pin(COLORS.hotel, !spot.label || spot.label.length < 2 ? 14 : spot.label.length > 3 ? 20 : 17),
+            label: { text: spot.label ?? String(i + 1), color: "#fff", fontSize: (spot.label?.length ?? 0) > 3 ? "12px" : "14px", fontWeight: "600" },
             // 겹치면 앞 번호가 위로 온다.
             zIndex: spots.length - i,
           }),
