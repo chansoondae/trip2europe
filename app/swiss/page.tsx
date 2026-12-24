@@ -123,10 +123,6 @@ export default function SwissPage() {
                 일정 보기
               </a>
               <PrintButton />
-              {/* scripts/page-jpg.mjs로 만든 그림. 페이지를 고치면 다시 만든다. */}
-              <a className="button" href="/download/swiss.jpg" download="스위스 그랜드 투어 일정표.jpg">
-                JPG 저장
-              </a>
             </div>
           </div>
           <figure>
