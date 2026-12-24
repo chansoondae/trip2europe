@@ -8,11 +8,12 @@ import PrintButton from "@/components/PrintButton";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
 import SwissAlbum from "@/components/SwissAlbum";
+import SwissMap from "@/components/SwissMap";
 import { hero, peaks, stays, swiss } from "@/data/swiss";
 import { site, trips } from "@/lib/site";
 
 const title = `스위스 그랜드 투어 ${swiss.nights} | 융프라우·마테호른·리기산 스위스 일주`;
-const description = "리기산, 융프라우요흐, 마테호른, 글래시어3000, 피르스트까지 다섯 개의 산을 만나는 스위스 일주 6박 8일. 스위스항공 취리히 직항으로 2027년 7월 3일 토요일에 떠납니다.";
+const description = "리기산과 융프라우요흐, 고르너그라트에 오르고 시옹성, 그뤼에르, 라인 폭포를 보는 스위스 일주 6박 8일. 스위스항공 취리히 직항으로 2027년 7월 3일 토요일에 떠납니다.";
 
 export const metadata: Metadata = {
   title,
@@ -55,11 +56,11 @@ function Fees() {
             </div>
             <div>
               <dt>산</dt>
-              <dd>리기산, 융프라우요흐, 수네가와 블라우헤르트, 글래시어3000, 피르스트</dd>
+              <dd>리기산, 융프라우요흐, 고르너그라트</dd>
             </div>
             <div>
               <dt>관광</dt>
-              <dd>루체른 호수 유람선</dd>
+              <dd>시옹성 내부, 라우펜성 내부</dd>
             </div>
             <div>
               <dt>경비</dt>
@@ -97,7 +98,7 @@ export default function SwissPage() {
               <br />
               그랜드 투어
             </h1>
-            <p>여섯 밤 동안 다섯 개의 산을 만납니다. 융프라우요흐의 만년설부터 라보의 포도밭까지, 취리히 직항으로 스위스만 한 바퀴 돕니다.</p>
+            <p>여섯 밤 동안 세 개의 산에 오릅니다. 융프라우요흐의 만년설부터 쏟아지는 라인 폭포까지, 취리히 직항으로 스위스만 한 바퀴 돕니다.</p>
             <dl>
               <div>
                 <dt>출발</dt>
@@ -132,16 +133,15 @@ export default function SwissPage() {
         </section>
 
         <section className="peaks" aria-labelledby="peaks-title">
-          <h2 id="peaks-title">다섯 개의 산을 만납니다</h2>
+          <h2 id="peaks-title">세 개의 산에 오릅니다</h2>
           <ol>
-            {peaks.map(({ day, name, height, text, image, alt, focus, credit }) => (
+            {peaks.map(({ day, name, height, text, image, alt, focus }) => (
               <li key={name}>
                 <a href={`#day-${day}`}>
                   <Image src={image} alt={alt} sizes="(max-width: 900px) 92vw, 34vw" placeholder="blur" style={{ objectPosition: focus }} />
                   <b>{height}</b>
                   <h3>{name}</h3>
                   <p>{text}</p>
-                  {credit && <small>{credit}</small>}
                   <span>{day}일차 일정 보기</span>
                 </a>
               </li>
@@ -173,7 +173,7 @@ export default function SwissPage() {
           ))}
         </div>
         <SwissAlbum />
-        <HotelMap title={swiss.title} stays={stays} />
+        <HotelMap title={swiss.title} stays={stays} drawn={<SwissMap />} />
         <Fees />
         <Guide text="스위스 여행 카페 스위스프렌즈와 미술 여행 모임 아트프렌즈를 운영합니다. 스위스 패키지여행 가이드로 시작했고, EBS와 KBS의 스위스 편에 출연했습니다." />
 

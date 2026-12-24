@@ -13,7 +13,8 @@ const duration = (value: string) => value.replace(/^0/, "").replace(/ 00분$/, "
 
 /** 한 줄의 사진이 모두 가로이거나 모두 세로이면 같은 비율로 잘라 높이를 맞춘다. 섞여 있으면 자르지 않는다. */
 const rowShape = (photos: { image: StaticImageData }[]) =>
-  photos.every(({ image }) => image.width > image.height) ? "wide" : photos.every(({ image }) => image.width < image.height) ? "high" : "";
+  // 방송 화면은 자막과 로고가 잘리지 않게 16:9로 둔다.
+  photos.every(({ image }) => image.width / image.height > 1.7) ? "film" : photos.every(({ image }) => image.width > image.height) ? "wide" : photos.every(({ image }) => image.width < image.height) ? "high" : "";
 
 function Flights({ flights }: { flights: Flight[] }) {
   return (
@@ -145,7 +146,7 @@ export default function DaySection({ day, plan, art, air, wall }: { day: Day; pl
                           <div className={`photos ${rowShape(place.photos)}`}>
                             {place.photos.map(({ image, alt, label }) => (
                               <figure key={image.src}>
-                                <Image src={image} alt={alt} sizes="(max-width: 900px) 31vw, 210px" placeholder="blur" />
+                                <Image src={image} alt={alt} sizes={rowShape(place.photos ?? []) === "film" ? "(max-width: 900px) 46vw, 330px" : "(max-width: 900px) 31vw, 210px"} placeholder="blur" />
                                 {label && (
                                   <figcaption>
                                     <Prose>{label}</Prose>

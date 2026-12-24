@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { type ReactNode, useMemo, useState } from "react";
 import CityMap, { type Mark, type Pin } from "@/components/CityMap";
 import GoogleCityMap from "@/components/GoogleCityMap";
 import type { PlanHotel, Spot } from "@/data/plan-b";
@@ -13,6 +13,8 @@ type Props = {
   stays: { hotel: PlanHotel; days: string }[];
   /** 지나는 순서대로 적은 도시. 넣으면 전체 지도에 경로와 묵는 순서를 함께 그린다. */
   route?: Spot[];
+  /** 도시를 고르기 전에 보여 줄, 직접 그린 전체 지도 */
+  drawn?: ReactNode;
   /** 예약이 끝난 호텔이면 넣는다. 동급 호텔 안내가 빠진다. */
   confirmed?: true;
 };
@@ -32,7 +34,7 @@ function distance(from: Spot, to: Spot) {
 }
 
 /** 묵는 도시를 누르면 그 자리에서 예정 호텔이 펼쳐지고, 지도가 그 도시로 옮겨 간다. */
-export default function HotelMap({ title, stays, route, confirmed }: Props) {
+export default function HotelMap({ title, stays, route, drawn, confirmed }: Props) {
   const [picked, setPicked] = useState<number | null>(null);
   const [focus, setFocus] = useState<number | null>(null);
 
@@ -74,12 +76,15 @@ export default function HotelMap({ title, stays, route, confirmed }: Props) {
   return (
     <section id="hotels" className={route ? "hotels tourmap" : "hotels"} aria-labelledby="hotels-title">
       <header>
-        <h2 id="hotels-title">{route ? `${title} 전체 지도` : `${title} 호텔`}</h2>
+        <h2 id="hotels-title">{route || drawn ? `${title} 전체 지도` : `${title} 호텔`}</h2>
         <p className="note">
+          {drawn && "선은 이동 순서, 번호는 그곳에 묵는 일차입니다. 지도의 사진이나 도시를 누르면 그날 일정으로 갑니다. "}
           {route && "선은 이동 순서, 번호는 그곳에 묵는 일차입니다. "}
           {confirmed
             ? "도시를 누르면 예약을 마친 호텔과 가까운 미술관이 지도에 보입니다."
-            : "도시를 누르면 예정 호텔이 지도에 보입니다. 이 중 한 곳에 묵으며, 같은 등급의 다른 호텔로 바뀔 수 있습니다."}
+            : drawn
+              ? "아래 목록에서 도시를 누르면 예정 호텔 위치가 보이며, 같은 등급의 다른 호텔로 바뀔 수 있습니다."
+              : "도시를 누르면 예정 호텔이 지도에 보입니다. 이 중 한 곳에 묵으며, 같은 등급의 다른 호텔로 바뀔 수 있습니다."}
         </p>
       </header>
       <ol className="stays">
@@ -124,7 +129,7 @@ export default function HotelMap({ title, stays, route, confirmed }: Props) {
         })}
       </ol>
       <div className="map">
-        {GOOGLE_KEY ? <GoogleCityMap apiKey={GOOGLE_KEY} {...map} /> : <CityMap {...map} />}
+        {drawn && !hotel ? drawn : GOOGLE_KEY ? <GoogleCityMap apiKey={GOOGLE_KEY} {...map} /> : <CityMap {...map} />}
         {hotel && (
           <button type="button" className="whole" onClick={() => pick(null)}>
             전체 지도

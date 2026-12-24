@@ -92,7 +92,7 @@ export const trips: Trip[] = [
     month: 7,
     title: "스위스 그랜드 투어",
     nights: swiss.nights,
-    text: "리기산, 융프라우요흐, 마테호른, 글래시어3000, 피르스트까지 다섯 개의 산을 만나며 스위스를 한 바퀴 돕니다.",
+    text: "리기산과 융프라우요흐, 고르너그라트에 오르고 시옹성과 라인 폭포를 보며 스위스를 한 바퀴 돕니다.",
     dates: [short(swiss.start)],
     price: "요금 미정",
     status: "준비 중",

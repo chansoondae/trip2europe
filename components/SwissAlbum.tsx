@@ -6,7 +6,11 @@ import fondue from "@/public/photos/swiss/food-fondue.jpg";
 import korean from "@/public/photos/swiss/food-korean.jpg";
 import ribs from "@/public/photos/swiss/food-ribs.jpg";
 import viewpoint from "@/public/photos/swiss/mannlichen-viewpoint.jpg";
-import train from "@/public/photos/swiss/gornergrat-train.jpg";
+import stellisee from "@/public/photos/swiss/stellisee-matterhorn.jpg";
+import bachalpsee from "@/public/photos/swiss/bachalpsee.jpg";
+import cliffWalk from "@/public/photos/swiss/first-cliff-walk.jpg";
+import lavaux from "@/public/photos/swiss/lavaux-vineyard-path.jpg";
+import cruise from "@/public/photos/swiss/lucerne-lake-cruise.jpg";
 import riffelsee from "@/public/photos/swiss/riffelsee.jpg";
 
 type Shot = { image: StaticImageData; title: string; alt: string };
@@ -15,12 +19,18 @@ type Shot = { image: StaticImageData; title: string; alt: string };
 const LAND: Shot[][] = [
   [
     { image: riffelsee, title: "리펠 호수에 비친 마테호른", alt: "잔잔한 리펠 호수에 거꾸로 비친 마테호른과 호숫가의 여행자들" },
+    { image: stellisee, title: "스텔리 호수에 비친 마테호른", alt: "두 바위 사이로 잔잔한 스텔리 호수에 거꾸로 비친 마테호른" },
     { image: aescher, title: "에베날프 애셔 산장", alt: "거대한 절벽 아래 붙어 있는 나무집 애셔 산장과 산길을 걷는 사람들" },
-    { image: train, title: "고르너그라트 산악열차", alt: "마테호른을 배경으로 돌다리를 건너는 주황색 고르너그라트 산악열차" },
   ],
   [
     { image: cows, title: "알프스의 소", alt: "눈 덮인 알프스 봉우리 앞 풀밭에서 카메라를 바라보는 얼룩소" },
     { image: viewpoint, title: "멘리헨 전망대", alt: "왕관 모양의 멘리헨 전망대에 선 아이와 뒤로 펼쳐진 알프스 봉우리" },
+    { image: cruise, title: "루체른 호수 유람선", alt: "유람선 뒤편에서 스위스 국기와 산, 호수를 배경으로 든 샴페인 잔" },
+  ],
+  [
+    { image: bachalpsee, title: "그린델발트 바흐알프 호수", alt: "바흐알프 호숫가 긴 의자에 앉아 설산을 바라보는 네 사람" },
+    { image: cliffWalk, title: "피르스트 클리프 워크", alt: "절벽 바깥으로 뻗은 피르스트 클리프 워크와 맞은편의 아이거" },
+    { image: lavaux, title: "라보 포도밭", alt: "레만 호수를 따라 비탈에 펼쳐진 라보 포도밭과 산책길" },
   ],
 ];
 const FOOD: Shot[] = [
@@ -48,7 +58,7 @@ export default function SwissAlbum() {
   return (
     <section id="album" className="album" aria-labelledby="album-title">
       <h2 id="album-title">차가운순대가 찍은 스위스</h2>
-      <p>그동안 스위스를 다니며 찍은 사진입니다. 리펠 호수와 고르너그라트, 멘리헨, 에베날프는 이번 일정에 들어 있지 않습니다.</p>
+      <p>그동안 스위스를 다니며 찍은 사진입니다. 리펠·스텔리·바흐알프 호수, 에베날프, 멘리헨, 피르스트, 유람선, 라보 포도밭은 이번 일정에 들어 있지 않습니다.</p>
       {LAND.map((shots) => (
         <Row key={shots[0].title} shots={shots} />
       ))}
