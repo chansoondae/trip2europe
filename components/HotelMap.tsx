@@ -1,6 +1,6 @@
 "use client";
 
-import { type ReactNode, useMemo, useState } from "react";
+import { Fragment, type ReactNode, useMemo, useState } from "react";
 import CityMap, { type Mark, type Pin } from "@/components/CityMap";
 import GoogleCityMap from "@/components/GoogleCityMap";
 import type { PlanHotel, Spot } from "@/data/plan-b";
@@ -15,6 +15,8 @@ type Props = {
   route?: Spot[];
   /** 도시를 고르기 전에 보여 줄, 직접 그린 전체 지도 */
   drawn?: ReactNode;
+  /** 도시를 고르면 보여 줄, 직접 그린 확대 지도. stays와 같은 순서다. */
+  drawnCities?: ReactNode[];
   /** 예약이 끝난 호텔이면 넣는다. 동급 호텔 안내가 빠진다. */
   confirmed?: true;
 };
@@ -34,7 +36,7 @@ function distance(from: Spot, to: Spot) {
 }
 
 /** 묵는 도시를 누르면 그 자리에서 예정 호텔이 펼쳐지고, 지도가 그 도시로 옮겨 간다. */
-export default function HotelMap({ title, stays, route, drawn, confirmed }: Props) {
+export default function HotelMap({ title, stays, route, drawn, drawnCities, confirmed }: Props) {
   const [picked, setPicked] = useState<number | null>(null);
   const [focus, setFocus] = useState<number | null>(null);
 
@@ -78,12 +80,12 @@ export default function HotelMap({ title, stays, route, drawn, confirmed }: Prop
       <header>
         <h2 id="hotels-title">{route || drawn ? `${title} 전체 지도` : `${title} 호텔`}</h2>
         <p className="note">
-          {drawn && "선은 이동 순서, 번호는 그곳에 묵는 일차입니다. 지도의 사진이나 도시를 누르면 그날 일정으로 갑니다. "}
+          {drawn && "선은 이동 순서, 번호는 그곳에 묵는 일차입니다. 사진을 누르면 그날 일정으로 갑니다. "}
           {route && "선은 이동 순서, 번호는 그곳에 묵는 일차입니다. "}
           {confirmed
             ? "도시를 누르면 예약을 마친 호텔과 가까운 미술관이 지도에 보입니다."
             : drawn
-              ? "아래 목록에서 도시를 누르면 예정 호텔 위치가 보이며, 같은 등급의 다른 호텔로 바뀔 수 있습니다."
+              ? "지도의 번호나 목록의 도시를 누르면 예정 호텔과 가까운 명소가 크게 보입니다. 호텔은 같은 등급의 다른 곳으로 바뀔 수 있습니다."
               : "도시를 누르면 예정 호텔이 지도에 보입니다. 이 중 한 곳에 묵으며, 같은 등급의 다른 호텔로 바뀔 수 있습니다."}
         </p>
       </header>
@@ -103,10 +105,14 @@ export default function HotelMap({ title, stays, route, drawn, confirmed }: Prop
                   <ol>
                     {spots.map((spot, n) => (
                       <li key={spot.query}>
-                        <button type="button" aria-pressed={focus === n} onClick={() => setFocus(focus === n ? null : n)}>
-                          <i>{n + 1}</i>
+                        {drawnCities ? (
                           <b>{spot.name}</b>
-                        </button>
+                        ) : (
+                          <button type="button" aria-pressed={focus === n} onClick={() => setFocus(focus === n ? null : n)}>
+                            <i>{n + 1}</i>
+                            <b>{spot.name}</b>
+                          </button>
+                        )}
                         <span>{distance(stay.center, spot)}</span>
                         <a
                           href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(spot.query)}`}
@@ -128,8 +134,15 @@ export default function HotelMap({ title, stays, route, drawn, confirmed }: Prop
           );
         })}
       </ol>
-      <div className="map">
-        {drawn && !hotel ? drawn : GOOGLE_KEY ? <GoogleCityMap apiKey={GOOGLE_KEY} {...map} /> : <CityMap {...map} />}
+      <div
+        className="map"
+        onClick={({ target }) => {
+          // 직접 그린 지도의 번호 버튼
+          const button = (target as Element).closest<HTMLElement>("[data-stay]");
+          if (button) pick(Number(button.dataset.stay));
+        }}
+      >
+        {drawn && picked === null ? drawn : drawnCities && picked !== null ? <Fragment key={picked}>{drawnCities[picked]}</Fragment> : GOOGLE_KEY ? <GoogleCityMap apiKey={GOOGLE_KEY} {...map} /> : <CityMap {...map} />}
         {hotel && (
           <button type="button" className="whole" onClick={() => pick(null)}>
             전체 지도

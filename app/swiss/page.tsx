@@ -8,6 +8,7 @@ import PrintButton from "@/components/PrintButton";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
 import SwissAlbum from "@/components/SwissAlbum";
+import SwissCityMap from "@/components/SwissCityMap";
 import SwissMap from "@/components/SwissMap";
 import { hero, peaks, stays, swiss } from "@/data/swiss";
 import { site } from "@/lib/site";
@@ -177,7 +178,7 @@ export default function SwissPage() {
           ))}
         </div>
         <SwissAlbum />
-        <HotelMap title={swiss.title} stays={stays} drawn={<SwissMap />} />
+        <HotelMap title={swiss.title} stays={stays} drawn={<SwissMap />} drawnCities={swiss.days.flatMap(({ day, hotel }) => (hotel ? [<SwissCityMap key={day.day} city={hotel} />] : []))} />
         <Fees />
         <Guide text="스위스 여행 카페 스위스프렌즈와 미술 여행 모임 아트프렌즈를 운영합니다. 스위스 패키지여행 가이드로 시작했고, EBS와 KBS의 스위스 편에 출연했습니다." />
 

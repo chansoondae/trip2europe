@@ -188,6 +188,7 @@ img { display: block; max-width: 100%; height: auto; }
 .choices li button { display: flex; flex: 1; align-items: center; gap: 10px; min-height: 44px; padding: 0; }
 .choices li button:hover b, .choices li button[aria-pressed=true] b { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 .choices li i, .pin { display: grid; flex: none; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: #126f90; color: #fff; font-size: 14px; font-style: normal; font-weight: 600; }
+.choices li > b { flex: 1; }
 .choices li span, .choices li a { flex: none; color: var(--mute); font-size: 14px; }
 .choices .note { margin-top: 6px; }
 .map { grid-area: map; position: sticky; top: 0; align-self: start; height: min(100vh, 820px); }
@@ -229,9 +230,19 @@ img { display: block; max-width: 100%; height: auto; }
 .sight b { display: block; font-size: 16px; }
 .sight:hover img { scale: 1.08; }
 .city:hover span, .sight:hover b { text-decoration: underline; text-underline-offset: 4px; }
+.swissmap button { position: absolute; padding: 0; border: 0; background: none; color: var(--navy); font: inherit; cursor: pointer; }
+.city > b { transition: scale .2s; }
+.swissmap button:hover b { scale: 1.12; }
+/* 도시 확대 지도. 전체 지도에서 다가가듯 나타난다 */
+.cityview { animation: approach .55s cubic-bezier(.2, .7, .2, 1); }
+@keyframes approach { from { opacity: 0; scale: .88; } }
+.cityview .city { position: absolute; color: var(--navy); }
+.cityview em { position: absolute; translate: -50% -50%; color: #17617f; font-size: 14px; font-style: italic; white-space: nowrap; text-shadow: 0 0 4px rgb(255 255 255 / .8); }
+.cityview .inn { z-index: 1; }
+.cityview .inn span { width: max-content; max-width: 230px; padding: 7px 12px 8px; background: #fff; box-shadow: 0 2px 10px rgb(2 48 71 / .3); font-size: 15px; line-height: 1.35; text-shadow: none; white-space: normal; word-break: keep-all; }
+.cityview .below span { top: calc(100% + 6px); }
+.cityview .inn small { display: block; color: var(--route); font-size: 12px; }
 .swissmap > p { position: absolute; left: 0; bottom: 0; padding: 2px 8px; background: rgb(255 255 255 / .75); color: var(--mute); font-size: 11px; }
-/* 도시를 눌렀을 때의 확대 지도도 바탕 색을 가라앉힌다 */
-.alps .leaflet-tile-pane { filter: saturate(.55) brightness(1.05); }
 
 /* 한눈에 보기 */
 .overview { padding: 40px var(--gutter) 52px; }
@@ -466,7 +477,12 @@ footer b { color: var(--ink); }
   /* 전체 경로는 도시가 많아 조금 더 크게 보여 준다 */
   .tourmap .map { height: 54vh; }
   .map:has(.swissmap) { position: relative; height: min(110vw, 86vh); }
+  /* 도시를 고르면 목록을 넘기는 동안에도 지도가 위에 붙어 있다 */
+  .map:has(.cityview) { position: sticky; height: min(100vw, 54vh); }
   .swissmap { align-items: start; }
+  .cityview .inn span { max-width: 150px; padding: 5px 9px 6px; }
+  .cityview em { font-size: 12px; }
+  .map:has(.cityview) .whole { left: 10px; top: 10px; min-height: 40px; padding: 0 13px; font-size: 14px; }
   .city { scale: .82; }
   .sight { width: 60px; translate: -50% -30px; }
   .sight img { width: 60px; height: 60px; border-width: 3px; }
@@ -528,7 +544,7 @@ footer b { color: var(--ink); }
   td { font-size: 14px; }
   .lists dl > div { grid-template-columns: 7em minmax(0, 1fr); }
 }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .cityview { animation: none; } }
 
 @page { size: A4; margin: 12mm; }
 @media print {

@@ -1,22 +1,13 @@
 import Image, { type StaticImageData } from "next/image";
 import { peaks } from "@/data/swiss";
+import { type Point, place, projector } from "@/lib/map-sheet";
 import chillon from "@/public/photos/swiss/chillon-castle.jpg";
 import gruyeres from "@/public/photos/swiss/gruyeres-castle.jpg";
 import relief from "@/public/photos/swiss/map-relief.jpg";
 import rhine from "@/public/photos/swiss/rhine-falls-rock.jpg";
 
-/** 지도 좌표는 가로세로 1000칸이다. 바탕 그림은 사방으로 더 넓다. 중심과 축척은 scripts/swiss-map.mjs와 같아야 한다. */
-const CENTER: Point = [46.86, 7.78];
-const SPAN = 0.0087;
-type Point = [number, number];
-const mercator = ([lat, lng]: Point): Point => [(lng + 180) / 360, (1 - Math.asinh(Math.tan((lat * Math.PI) / 180)) / Math.PI) / 2];
-const [cx, cy] = mercator(CENTER);
-// 서버와 브라우저의 소수점 끝자리가 달라지지 않게 반올림한다.
-const project = (at: Point): Point => {
-  const [x, y] = mercator(at);
-  return [Math.round((500 + ((x - cx) / SPAN) * 1000) * 10) / 10, Math.round((500 + ((y - cy) / SPAN) * 1000) * 10) / 10];
-};
-const place = ([x, y]: Point) => ({ left: `${x / 10}%`, top: `${y / 10}%` });
+/** 중심과 축척은 scripts/swiss-map.mjs와 같아야 한다. */
+const project = projector([46.86, 7.78], 0.0087);
 
 const at = {
   zurich: project([47.3769, 8.5417]),
@@ -62,7 +53,7 @@ const curves = legs.map(([from, to, bend]) => {
 });
 
 type Side = "left" | "right";
-/** 묵는 도시. 번호는 묵는 일차, day는 눌렀을 때 갈 일정이다. */
+/** 묵는 도시. 번호는 묵는 일차이고 누르면 그 도시가 확대된다. 묵지 않는 도시는 day의 일정으로 간다. */
 const cities: { key: Key; name: string; nights?: string; day: number; side: Side }[] = [
   { key: "zurich", name: "취리히", nights: "1·6", day: 6, side: "right" },
   { key: "lucerne", name: "루체른", nights: "2", day: 2, side: "left" },
@@ -84,7 +75,7 @@ const sights: { key: Key; spot: Point; day: number; name: string; note?: string;
   { key: "rhine", spot: [540, 112], day: 6, name: "라인 폭포", image: rhine, focus: "62% 60%" },
 ];
 
-/** 알프스 지형 위에 이동 순서와 묵는 도시, 명소 사진을 얹은 전체 지도. 누르면 그날 일정으로 간다. */
+/** 알프스 지형 위에 이동 순서와 묵는 도시, 명소 사진을 얹은 전체 지도. 사진을 누르면 그날 일정으로, 번호를 누르면 도시 확대 지도로 간다. */
 export default function SwissMap() {
   return (
     <div className="swissmap" role="region" aria-label="전체 경로와 명소 지도">
@@ -108,12 +99,20 @@ export default function SwissMap() {
         {sights.map(({ key }) => (
           <i key={key} className="dot" style={place(at[key])} />
         ))}
-        {cities.map(({ key, name, nights, day, side }) => (
-          <a key={key} className={`city ${side}`} href={`#day-${day}`} style={place(at[key])} aria-label={`${name}, ${nights ? `${nights.replace("·", "일차와 ")}일차 숙박, ` : ""}${day}일차 일정 보기`}>
-            {nights ? <b>{nights}</b> : <i className="dot" />}
-            <span>{name}</span>
-          </a>
-        ))}
+        {cities.map(({ key, name, nights, day, side }) =>
+          nights ? (
+            // 누른 도시는 HotelMap이 data-stay로 알아낸다.
+            <button key={key} type="button" className={`city ${side}`} data-stay={day - 1} style={place(at[key])} aria-label={`${name}, ${nights.replace("·", "일차와 ")}일차 숙박, 확대해서 보기`}>
+              <b>{nights}</b>
+              <span>{name}</span>
+            </button>
+          ) : (
+            <a key={key} className={`city ${side}`} href={`#day-${day}`} style={place(at[key])} aria-label={`${name}, ${day}일차 일정 보기`}>
+              <i className="dot" />
+              <span>{name}</span>
+            </a>
+          ),
+        )}
         {sights.map(({ key, spot, day, name, note, image, focus }) => (
           <a key={key} className="sight" href={`#day-${day}`} style={place(spot)} aria-label={`${name}, ${day}일차 일정 보기`}>
             <Image src={image} alt="" sizes="240px" style={{ objectPosition: focus }} />

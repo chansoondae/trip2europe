@@ -1,0 +1,7 @@
+{
+  "zurich": { "center": [47.407, 8.545], "km": 12.5 },
+  "lucerne": { "center": [47.043, 8.306], "km": 5.2, "detail": true },
+  "interlaken": { "center": [46.617, 7.945], "km": 23 },
+  "sion": { "center": [46.232, 7.363], "km": 3.6, "detail": true },
+  "bern": { "center": [46.9475, 7.418], "km": 9 }
+}
