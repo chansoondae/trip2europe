@@ -108,7 +108,7 @@ function Photos({ sights, small }: { sights: { sight: Sight; spot: Point }[]; sm
 }
 
 /** 해협을 건너는 유로스타와 두 도시의 볼거리를 얹은 전체 지도 */
-function Whole({ pick }: { pick: (key: Key) => void }) {
+export function Whole({ pick }: { pick?: (key: Key) => void }) {
   const sights = KEYS.flatMap((key) => CITIES[key].sights.flatMap((sight) => (sight.far ? [{ sight, spot: sight.far, from: far(CITIES[key].at) }] : [])));
   return (
     <div className="swissmap" role="region" aria-label="런던과 파리 전체 지도">
@@ -135,7 +135,7 @@ function Whole({ pick }: { pick: (key: Key) => void }) {
         {KEYS.map((key) => {
           const { name, days, at, side } = CITIES[key];
           return (
-            <button key={key} type="button" className={`city ${side}`} style={place(far(at))} onClick={() => pick(key)} aria-label={`${name}, ${days}일차, 확대해서 보기`}>
+            <button key={key} type="button" className={`city ${side}`} style={place(far(at))} onClick={() => pick?.(key)} aria-label={`${name}, ${days}일차, 확대해서 보기`}>
               <b>{days}</b>
               <span>{name}</span>
             </button>

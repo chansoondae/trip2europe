@@ -59,4 +59,5 @@ Next.js 16(App Router), React 19, TypeScript로 만들었습니다. 모든 페�
 
 - 도시별 지도는 구글 지도 키가 있으면 구글 지도, 없으면 Leaflet과 OpenStreetMap을 씁니다. 호텔 전체 지도는 키 없이 여는 구글 지도라 구글이 막으면 나오지 않을 수 있습니다.
 - 런던·파리 지도는 직접 그린 그림입니다. 바탕은 `scripts/londonparis-map.mjs`(전체)와 `scripts/londonparis-city-maps.mjs`(도시)로 그리고, 사진과 이름은 `components/LondonParisMap.tsx`에서 고칩니다.
+- 인스타그램 광고 10장은 `/londonparis/instagram`에서 보고 내려받습니다(검색 제외). 문구나 사진을 고치면 `npm run dev`를 켜 두고 `node scripts/instagram-ads.mjs`로 JPG와 zip을 다시 만듭니다.
 - 그림은 모두 퍼블릭 도메인이며, 출처는 `lib/art.ts`에 적어 두었습니다.

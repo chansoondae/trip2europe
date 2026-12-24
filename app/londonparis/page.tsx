@@ -16,7 +16,7 @@ import guidePainting from "@/public/photos/londonparis-tour/guide-london-blue-pa
 import guideTottenham from "@/public/photos/londonparis-tour/guide-london-tottenham-stadium.jpg";
 
 const title = `런던·파리 아트 투어 ${londonparis.nights} | 루브르·오르세 미술관 여행`;
-const description = `내셔널 갤러리와 테이트 모던, 루브르, 오르세, 오랑주리를 가이드와 함께 보는 런던·파리 미술관 여행. 2027년 2월 20일 출발, ${won(lowest)}부터(항공 별도). 매일 전용 버스, 노쇼핑, 노옵션.`;
+const description = `내셔널 갤러리와 테이트 모던, 루브르, 오르세, 오랑주리를 보는 런던·파리 미술관 여행. 파리 3대 미술관 입장권과 루브르 해설 포함, 2027년 2월 20일 출발, ${won(lowest)}부터(항공 별도). 매일 전용 버스, 노쇼핑, 노옵션.`;
 
 export const metadata: Metadata = {
   title,
@@ -65,11 +65,15 @@ function Fees() {
             </div>
             <div>
               <dt>입장권</dt>
-              <dd>루브르, 오르세, 오랑주리미술관 단체 입장권</dd>
+              <dd>
+                <b>루브르, 오르세, 오랑주리미술관</b> 단체 입장권 (빠른 입장)
+              </dd>
             </div>
             <div>
               <dt>가이드</dt>
-              <dd>현지 가이드가 전체 일정 진행</dd>
+              <dd>
+                현지 가이드가 전체 일정 진행, <b>루브르 내부 해설 가이드</b>
+              </dd>
             </div>
             <div>
               <dt>보험</dt>
@@ -112,7 +116,7 @@ function Fees() {
 }
 
 const guidePhotos = [
-  { image: guidePainting, alt: "파란 물감이 두껍게 칠해진 벽 앞에서 붓을 든 아이", label: "런던 거주 3년" },
+  { image: guidePainting, alt: "파란 물감이 두껍게 칠해진 벽 앞에서 붓을 든 아이", label: "런던 거주 2년" },
   { image: guideAbbeyRoad, alt: "런던 애비로드 횡단보도를 건너는 두 사람과 빨간 이층 버스", label: "비틀즈 애비로드 바로 앞 거주" },
   { image: guideTottenham, alt: "토트넘 경기장 관중석에서 아이와 함께 사진을 찍는 차가운순대", label: "손흥민 떠나면서 같이 떠남" },
 ];
@@ -180,7 +184,7 @@ export default function LondonParisPage() {
               <br />
               아트 투어
             </h1>
-            <p>런던에서 세 밤, 파리에서 네 밤. 내셔널 갤러리의 해바라기에서 오르세의 마네, 오랑주리의 수련까지, 두 도시의 미술관을 깊이 봅니다.</p>
+            <p>런던에서 세 밤, 파리에서 네 밤. 내셔널 갤러리의 해바라기에서 오르세의 마네, 오랑주리의 수련까지, 두 도시의 미술관을 깊이 봅니다. 루브르, 오르세, 오랑주리 입장권이 요금에 들어 있습니다.</p>
             <dl>
               <div>
                 <dt>출발</dt>
@@ -247,15 +251,22 @@ export default function LondonParisPage() {
 
         <section className="peaks" aria-labelledby="tickets-title">
           <h2 id="tickets-title">
-            파리 <em>3대 미술관</em> 입장권이 들어 있습니다
+            이 가격에 파리 <em>3대 미술관 입장권</em>까지 포함
           </h2>
+          <p className="promise">
+            <b>입장권 3곳 포함</b>
+            <b>루브르 내부 해설 포함</b>
+            <b>단체로 빠른 입장</b>
+            <span>줄이 긴 루브르, 오르세, 오랑주리를 단체 예약으로 빠르게 들어갑니다. 루브르에서는 해설 가이드가 안내합니다.</span>
+          </p>
           <ol>
-            {tickets.map(({ day, name, work, text, image, alt }) => (
+            {tickets.map(({ day, name, perk, work, text, image, alt }) => (
               <li key={name}>
                 <a href={`#day-${day}`}>
                   <Image src={image} alt={alt} sizes="(max-width: 900px) 92vw, 34vw" placeholder="blur" />
                   <b>{work}</b>
                   <h3>{name}</h3>
+                  <em>{perk}</em>
                   <p>{text}</p>
                   <span>{day}일차 일정 보기</span>
                 </a>
@@ -291,7 +302,7 @@ export default function LondonParisPage() {
         <Fees />
         <Airfares />
         <Guide
-          text="런던에서 3년, 비틀즈의 애비로드 바로 앞에 살았습니다. 토트넘 경기장에서 손흥민을 응원하다가, 손흥민이 떠나면서 같이 떠났습니다. 지금은 미술 여행 모임 아트프렌즈를 운영합니다."
+          text="런던에서 2년, 비틀즈의 애비로드 바로 앞에 살았습니다. 토트넘 경기장에서 손흥민을 응원하다가, 손흥민이 떠나면서 같이 떠났습니다. 지금은 미술 여행 모임 아트프렌즈를 운영합니다."
           photos={guidePhotos}
         />
 
@@ -301,6 +312,7 @@ export default function LondonParisPage() {
             <li>인솔자 없이 현지 가이드가 전체 일정을 진행합니다.</li>
             <li>항공 시각과 항공료는 예정이며 바뀔 수 있습니다.</li>
             <li>관람 순서는 예정이며, 미술관 예약과 현지 사정에 따라 바뀔 수 있습니다.</li>
+            <li>단체로 빠르게 입장하더라도 보안 검색은 받아야 합니다.</li>
             <li>호텔은 공항 근처 3성급이며, 시내 미술관까지 매일 전용 버스로 오갑니다.</li>
           </ul>
           <ul>
