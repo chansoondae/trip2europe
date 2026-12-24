@@ -14,7 +14,7 @@ import type { Tour } from "./tour";
 export type Artwork = {
   /** 일정의 도시명 또는 관광지명에 이 단어가 있으면 그날의 작품으로 걸린다. */
   match: string;
-  wall: "france" | "swiss" | "italy" | "germany" | "belgium" | "netherlands" | "spain";
+  wall: "france" | "swiss" | "italy" | "germany" | "belgium" | "netherlands" | "spain" | "britain";
   image: StaticImageData;
   oval?: boolean;
   title: string;

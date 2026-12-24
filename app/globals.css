@@ -97,12 +97,36 @@ img { display: block; max-width: 100%; height: auto; }
 /* 문의 버튼에 가리지 않게 왼쪽으로 비켜 둔다 */
 .starry figcaption { z-index: 1; right: 190px; bottom: 30px; background: none; }
 
+/* 런던·파리 아트 투어: 두 도시의 사진을 위아래로 나눈다 */
+.twin figure { display: grid; grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.twin figure > div { position: relative; overflow: hidden; }
+.twin figure span { position: absolute; right: 0; bottom: 0; padding: 6px 12px; background: var(--navy); font-size: 13px; }
+
+/* 비용을 줄이는 방법 */
+.promise { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; margin-top: 18px; }
+.promise b { padding: 6px 18px 8px; background: #c8102e; color: #fff; font-family: var(--display), "AppleMyungjo", serif; font-size: clamp(22px, 2.4vw, 32px); font-weight: 600; line-height: 1.3; }
+.promise span { font-weight: 600; }
+.extra { color: #c8102e; font-size: 1.12em; }
+
+.how { padding: clamp(44px, 6vw, 80px) var(--gutter); background: var(--amber); }
+.how h2 { font-size: clamp(26px, 4.2vw, 58px); }
+.how em { color: #c4005c; font-style: normal; }
+.how ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 3vw, 48px); margin-top: 32px; counter-reset: how; }
+.how li { padding-top: 16px; border-top: 3px solid var(--ink); counter-increment: how; }
+.how h3 { font-size: 21px; line-height: 1.4; }
+.how h3::before { content: counter(how) ". "; }
+.how li p { margin-top: 6px; }
+.how .fare { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 4px clamp(20px, 3vw, 48px); margin-top: 40px; padding: 24px clamp(20px, 2.6vw, 36px); background: var(--navy); color: #fff; }
+.how .fare b { grid-row: span 2; color: var(--amber); font-family: var(--display), "AppleMyungjo", serif; font-size: clamp(26px, 3.2vw, 46px); line-height: 1.2; white-space: nowrap; }
+.how .fare small { font-size: 13px; opacity: .8; }
+
 .peaks { padding: clamp(44px, 6vw, 80px) var(--gutter); }
 .peaks h2 { font-size: clamp(26px, 3vw, 38px); }
 .peaks em { color: #d92348; font-style: normal; }
 .peaks ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 1.4vw, 22px); margin-top: 24px; }
 .peaks a { display: block; text-decoration: none; }
 .peaks img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.museums .peaks img { aspect-ratio: 3 / 2; }
 .peaks b { display: block; margin-top: 14px; font-family: var(--display), "AppleMyungjo", serif; font-size: clamp(26px, 3.1vw, 46px); font-weight: 600; line-height: 1.2; }
 .peaks h3 { font-size: 21px; }
 .peaks p { margin-top: 4px; word-break: keep-all; }
@@ -242,7 +266,37 @@ img { display: block; max-width: 100%; height: auto; }
 .cityview .inn span { width: max-content; max-width: 230px; padding: 7px 12px 8px; background: #fff; box-shadow: 0 2px 10px rgb(2 48 71 / .3); font-size: 15px; line-height: 1.35; text-shadow: none; white-space: normal; word-break: keep-all; }
 .cityview .below span { top: calc(100% + 6px); }
 .cityview .inn small { display: block; color: var(--route); font-size: 12px; }
+/* 런던·파리 지도 */
+.swissmap .tunnel { stroke: #fff; stroke-width: 4; stroke-dasharray: 1 8; }
+.sightmap .swissmap { background: #70b8d6; }
+.sightmap em { position: absolute; translate: -50% -50%; color: #fff; font-size: 15px; white-space: nowrap; }
+.sightmap .cityview { background: #f3e9da; }
+.sightmap .cityview em { color: #17617f; }
+.rail { position: absolute; translate: 14px -50%; padding: 5px 11px 6px; background: var(--navy); color: #fff; font-size: 13px; white-space: nowrap; box-shadow: 0 2px 10px rgb(2 48 71 / .3); }
+.rail b { color: var(--amber); }
 .swissmap > p { position: absolute; left: 0; bottom: 0; padding: 2px 8px; background: rgb(255 255 255 / .75); color: var(--mute); font-size: 11px; }
+
+/* 항공권 세 가지 비교 */
+.airfares { padding: clamp(44px, 6vw, 88px) var(--gutter); background: #e8f3f8; }
+.airfares > p { margin-top: 8px; }
+.airfares > ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 1.6vw, 24px); margin: 26px 0 18px; }
+.airfares li { display: grid; grid-template-rows: subgrid; grid-row: span 6; gap: 0; padding: 0 clamp(16px, 1.7vw, 26px) 20px; border-top: 6px solid var(--navy); background: #fff; }
+.airfares li:first-child { border-color: #c8102e; }
+.airfares h3 { padding-top: 16px; font-size: 19px; }
+.airfares li:first-child h3, .airfares li:first-child .cost { color: #c8102e; }
+.airline { color: var(--mute); font-size: 15px; }
+.cost { padding: 6px 0 16px; font-family: var(--display), "AppleMyungjo", serif; font-size: clamp(27px, 2.6vw, 38px); font-weight: 600; line-height: 1.3; }
+.cost span { color: var(--mute); font: 14px var(--body), sans-serif; white-space: nowrap; }
+.leg { display: grid; grid-template-columns: auto minmax(56px, 1fr) auto; align-items: start; gap: 8px 12px; padding: 14px 0; border-top: 1px solid var(--rule); font-size: 14px; line-height: 1.4; }
+.leg h4 { grid-column: 1 / -1; font-size: 14px; }
+.leg h4 span { color: var(--mute); font-weight: 400; }
+.leg b { display: block; font-size: 23px; line-height: 1.25; font-variant-numeric: tabular-nums; }
+.leg small { display: block; color: #c8102e; font-size: 13px; }
+.leg .line { padding-top: 2px; font-size: 13px; text-align: center; }
+.leg .line span { display: block; margin-top: 3px; padding-top: 3px; border-top: 2px solid var(--accent); color: var(--accent); font-weight: 600; }
+.leg .via span { border-top-style: dashed; border-color: #c8102e; color: #c8102e; }
+.sum { padding-top: 14px; border-top: 1px solid var(--rule); font-size: 15px; }
+.sum b { font-size: 19px; white-space: nowrap; }
 
 /* 한눈에 보기 */
 .overview { padding: 40px var(--gutter) 52px; }
@@ -280,6 +334,7 @@ img { display: block; max-width: 100%; height: auto; }
 /* 벨기에는 검붉은색, 네덜란드는 주황 */
 .wall-belgium { --wall: #6b1f2e; --on-wall: #fff; --accent: #8a2438; }
 .wall-netherlands { --wall: #b0440c; --on-wall: #fff; --accent: #b0440c; }
+.wall-britain { --wall: #7d1d3a; --on-wall: #fff; --accent: #8f2143; }
 .wall-spain { --wall: #a3231f; --on-wall: #fff; --accent: #a3231f; }
 .wall { border-bottom: 1px solid rgb(255 255 255 / .4); background: var(--wall); color: var(--on-wall); padding: clamp(28px, 4.5vw, 72px); }
 .wall img { width: 100%; box-shadow: 0 12px 26px rgb(2 30 45 / .35); }
@@ -348,6 +403,7 @@ img { display: block; max-width: 100%; height: auto; }
 .meals dd span { display: block; color: var(--mute); font-size: 14px; font-weight: 400; }
 .meals .free dd { color: #c8102e; }
 .meals .off dd { color: var(--mute); font-weight: 400; }
+.museums .meals .off dd { color: #c8102e; font-weight: 600; }
 .hotel b { display: block; font-size: 17px; line-height: 1.5; }
 .hotel span { color: var(--mute); font-size: 14px; }
 .hotel + details { margin-top: 6px; }
@@ -411,6 +467,7 @@ thead th { color: var(--mute); font-size: 14px; font-weight: 400; }
 .guide dd { grid-column: 2; margin: 0; word-break: keep-all; }
 .guide .pictures { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
 .guide .pictures figure:first-child { grid-column: 1 / -1; }
+.guide .trio figure:first-child { grid-column: auto; }
 .guide figure { margin: 0; }
 .guide img { display: block; width: 100%; height: auto; }
 .guide figcaption { margin-top: 5px; color: var(--mute); font-size: 13px; }
@@ -439,7 +496,7 @@ thead th { color: var(--mute); font-size: 14px; font-weight: 400; }
 .ready li { padding: 9px 0; border-bottom: 1px solid rgb(2 48 71 / .4); }
 /* 하단의 다른 여행 */
 .others { padding: clamp(44px, 6vw, 80px) var(--gutter); border-bottom: 1px solid var(--rule); }
-.others ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px clamp(12px, 1.6vw, 24px); margin-top: 24px; }
+.others ul { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 28px clamp(12px, 1.6vw, 24px); margin-top: 24px; }
 .others a { display: block; text-decoration: none; }
 .others img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
 .others b { display: block; margin-top: 12px; font-family: var(--display), "AppleMyungjo", serif; font-size: 30px; font-weight: 600; line-height: 1.2; }
@@ -469,6 +526,8 @@ footer b { color: var(--ink); }
   .guide .pictures { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .videos ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 12px; }
   .guide .pictures figure:nth-child(2) { grid-column: 1 / -1; }
+  .guide .trio { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .guide .trio figure:nth-child(2) { grid-column: auto; }
   .hero, .day, .ready, .guide, .countries > ul, .faq > div, .lists, .fees .lists { grid-template-columns: minmax(0, 1fr); }
   .hotels { grid-template: "head" "map" "list" / minmax(0, 1fr); }
   .hotels header { padding: 36px var(--gutter) 20px; }
@@ -483,6 +542,11 @@ footer b { color: var(--ink); }
   .cityview .inn span { max-width: 150px; padding: 5px 9px 6px; }
   .cityview em { font-size: 12px; }
   .map:has(.cityview) .whole { left: 10px; top: 10px; min-height: 40px; padding: 0 13px; font-size: 14px; }
+  .sightmap em { font-size: 12px; }
+  .rail { translate: 8px -50%; padding: 4px 8px 5px; font-size: 11px; line-height: 1.35; }
+  .rail b { display: block; }
+  .airfares > ul { grid-template-columns: minmax(0, 1fr); }
+  .airfares li { display: block; }
   .city { scale: .82; }
   .sight { width: 60px; translate: -50% -30px; }
   .sight img { width: 60px; height: 60px; border-width: 3px; }
@@ -503,6 +567,8 @@ footer b { color: var(--ink); }
   .starry figcaption { right: auto; left: 0; bottom: 8px; padding-left: var(--gutter); }
   .starry dd { font-size: 16px; white-space: nowrap; }
   .others ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .how ol, .how .fare { grid-template-columns: minmax(0, 1fr); }
+  .how .fare b { grid-row: auto; }
   .peaks ol { grid-template-columns: minmax(0, 1fr); gap: 34px; }
   .peaks img { aspect-ratio: 3 / 2; }
   .peaks b { font-size: 40px; }
@@ -520,7 +586,7 @@ footer b { color: var(--ink); }
   .wall figcaption { margin-top: 14px; }
   .wall:not(.tall) img { width: auto; max-height: 230px; }
   /* 스위스 페이지는 명화가 아니라 사진이라 가로를 꽉 채운다 */
-  .alps .wall:not(.tall) img { width: 100%; max-height: none; }
+  .alps .wall:not(.tall) img, .museums .wall:not(.tall) img { width: 100%; max-height: none; }
   /* 세로 그림은 설명을 옆에 둔다 */
   .tall .hang { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: center; gap: 18px; }
   .tall figcaption { margin: 0; }
@@ -548,6 +614,9 @@ footer b { color: var(--ink); }
 
 @page { size: A4; margin: 12mm; }
 @media print {
+  .how, .how .fare { padding: 3mm 0; background: none; color: var(--ink); }
+  .how .fare b { color: inherit; }
+  .how ol, .how .fare { gap: 4mm; margin-top: 3mm; }
   body { font-size: 12px; line-height: 1.5; }
   .top, .daynav, .overview, .peaks, .album, .departures, .button, .kakao, .contact, .others, figure.wall, .hero figure { display: none; }
   .hero, .day, .ready { display: block; background: none; color: var(--ink); }
@@ -577,6 +646,11 @@ footer b { color: var(--ink); }
   .day { break-inside: avoid; border-top: 1px solid var(--ink); padding-top: 4mm; }
   .plan { padding: 0 0 5mm; border: 0; }
   .plan > *, .flights { max-width: none; }
+  .airfares { padding: 3mm 0; background: none; break-inside: avoid; }
+  .airfares > ul { gap: 10px; margin: 8px 0; }
+  .airfares li { padding: 0 8px 6px; }
+  .leg { padding: 6px 0; font-size: 11px; }
+  .leg b, .cost, .sum b { font-size: 15px; }
   .plan header { margin-bottom: 10px; }
   .plan h2 { font-size: 20px; }
   .plan header .summary { margin-top: 2px; font-size: 12px; }

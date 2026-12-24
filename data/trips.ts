@@ -1,6 +1,7 @@
 /** 첫 화면에 달 순서로 보여 주는 여행. 날짜와 요금은 각 여행의 자료에서 가져온다. */
 import type { StaticImageData } from "next/image";
 import { benelux } from "@/data/benelux";
+import { londonparis, lowest } from "@/data/londonparis";
 import { departures as europeDepartures, price as europePrice } from "@/data/plan-b";
 import { departures as spainDepartures, price as spainPrice, spain } from "@/data/spain";
 import { swiss } from "@/data/swiss";
@@ -10,6 +11,7 @@ import basel from "@/public/art/basel.jpg";
 import meninas from "@/public/art/las-meninas.jpg";
 import paris from "@/public/art/paris.jpg";
 import pearl from "@/public/art/pearl.jpg";
+import sunflowers from "@/public/photos/londonparis-tour/national-sunflowers.jpg";
 import matterhorn from "@/public/photos/swiss/matterhorn-stars.jpg";
 
 type Trip = {
@@ -46,6 +48,20 @@ export const trips: Trip[] = [
     alt: "파란 머릿수건을 두르고 진주 귀걸이를 한 소녀가 돌아보는 그림",
     focus: "50% 28%",
     caption: "페르메이르, 진주 귀걸이를 한 소녀",
+  },
+  {
+    href: "/londonparis",
+    month: 2,
+    title: londonparis.title,
+    nights: londonparis.nights,
+    text: "내셔널 갤러리와 테이트, 루브르와 오르세, 오랑주리까지 유로스타로 두 도시의 미술관을 잇습니다.",
+    dates: [short(londonparis.start)],
+    price: `${won(lowest)}부터 (항공권 별도)`,
+    status: "준비 중",
+    image: sunflowers,
+    alt: "노란 바탕에 노란 꽃병의 해바라기를 그린 반 고흐의 그림",
+    focus: "50% 42%",
+    caption: "반 고흐, 해바라기",
   },
   {
     href: "/spain",
@@ -91,7 +107,8 @@ export const trips: Trip[] = [
     href: "/swiss",
     month: 7,
     title: "스위스 그랜드 투어",
-    nights: swiss.nights,
+    // 7박 9일로 바꿀 예정이다. 새 일정이 나오면 data/swiss.ts를 고치고 swiss.nights로 되돌린다.
+    nights: "7박 9일",
     text: "리기산과 융프라우요흐, 고르너그라트에 오르고 시옹성과 라인 폭포를 보며 스위스를 한 바퀴 돕니다.",
     dates: [short(swiss.start)],
     price: "요금 미정",

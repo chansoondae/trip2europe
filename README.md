@@ -9,6 +9,7 @@
 | `/europe?date=2027-05-29` | 파리·로마 8박 10일, 출발일을 고른 상태 |
 | `/spain` | 스페인 아트 투어 7박 9일. 2027년 4월 2일, 16일(금) 출발. 내용과 요금은 `data/spain.ts` |
 | `/benelux` | 네덜란드·벨기에·프랑스 겨울 아트 투어 7박 9일. 2027년 1월 2일 출발 확정, 모집 마감. 내용은 `data/benelux.ts`. 첫 화면에서 이어집니다 |
+| `/londonparis` | 런던·파리 아트 투어 7박 9일. 2027년 2월 20일(토) 출발. 내용과 요금은 `data/londonparis.ts`, 사진은 `public/photos/londonparis-tour` |
 
 예전 주소 `/plan-b`와 `/2027-05-15`는 `/europe`로 이어집니다(`next.config.ts`).
 
@@ -57,4 +58,5 @@ Next.js 16(App Router), React 19, TypeScript로 만들었습니다. 모든 페�
 ## 지도와 그림
 
 - 도시별 지도는 구글 지도 키가 있으면 구글 지도, 없으면 Leaflet과 OpenStreetMap을 씁니다. 호텔 전체 지도는 키 없이 여는 구글 지도라 구글이 막으면 나오지 않을 수 있습니다.
+- 런던·파리 지도는 직접 그린 그림입니다. 바탕은 `scripts/londonparis-map.mjs`(전체)와 `scripts/londonparis-city-maps.mjs`(도시)로 그리고, 사진과 이름은 `components/LondonParisMap.tsx`에서 고칩니다.
 - 그림은 모두 퍼블릭 도메인이며, 출처는 `lib/art.ts`에 적어 두었습니다.

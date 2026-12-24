@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image, { type StaticImageData } from "next/image";
 import Prose from "@/components/Prose";
 import ebs from "@/public/photos/guide/guide-ebs-jungfrau.jpg";
 import flag from "@/public/photos/guide/guide-jungfrau-swiss-flag.jpg";
@@ -16,7 +16,7 @@ const CAFES = [
   { name: "아트프렌즈", members: "4만 명", href: "https://cafe.naver.com/amateurmagician" },
 ];
 
-export default function Guide({ text, note }: { text: string; note?: string }) {
+export default function Guide({ text, note, photos }: { text: string; note?: string; /** 큰 사진 대신 한 줄로 보여 줄 세로 사진 석 장 */ photos?: { image: StaticImageData; alt: string; label: string }[] }) {
   return (
     <section id="guide" className="info guide" aria-labelledby="guide-title">
       <div>
@@ -47,11 +47,20 @@ export default function Guide({ text, note }: { text: string; note?: string }) {
         </dl>
         {note && <p className="note">{note}</p>}
       </div>
-      <div className="pictures">
-        <figure>
-          <Image src={flag} alt="스위스 융프라우요흐 설원에서 커다란 스위스 국기를 펼쳐 든 여행자들" sizes="(max-width: 900px) 92vw, 44vw" placeholder="blur" />
-          <figcaption>스위스 융프라우요흐</figcaption>
-        </figure>
+      <div className={photos ? "pictures trio" : "pictures"}>
+        {photos ? (
+          photos.map(({ image, alt, label }) => (
+            <figure key={label}>
+              <Image src={image} alt={alt} sizes="(max-width: 900px) 31vw, 16vw" placeholder="blur" />
+              <figcaption>{label}</figcaption>
+            </figure>
+          ))
+        ) : (
+          <figure>
+            <Image src={flag} alt="스위스 융프라우요흐 설원에서 커다란 스위스 국기를 펼쳐 든 여행자들" sizes="(max-width: 900px) 92vw, 44vw" placeholder="blur" />
+            <figcaption>스위스 융프라우요흐</figcaption>
+          </figure>
+        )}
         <figure>
           <Image src={kbs} alt="KBS 걸어서 세계속으로 스위스 편에서 손을 들어 산을 가리키며 안내하는 차가운순대" sizes="(max-width: 900px) 92vw, 16vw" placeholder="blur" />
           <figcaption>KBS 걸어서 세계속으로</figcaption>

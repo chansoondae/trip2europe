@@ -13,7 +13,7 @@ export default function OtherTrips({ current }: { current: string }) {
           .map(({ href, month, title, nights, status, image, focus }) => (
             <li key={href}>
               <Link href={href}>
-                <Image src={image} alt="" sizes="(max-width: 900px) 50vw, 23vw" placeholder="blur" style={{ objectPosition: focus }} />
+                <Image src={image} alt="" sizes="(max-width: 900px) 50vw, 18vw" placeholder="blur" style={{ objectPosition: focus }} />
                 <b>{month}월</b>
                 <h3>{title}</h3>
                 <p>

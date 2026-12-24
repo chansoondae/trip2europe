@@ -9,7 +9,7 @@ import { site } from "@/lib/site";
 import { homeJsonLd } from "@/lib/structured-data";
 
 const title = "아트프렌즈 유럽여행 2027 | 스페인·프랑스·스위스·이탈리아 아트 투어";
-const description = "미술관과 알프스를 함께 걷는 아트프렌즈 유럽여행. 1월 네덜란드·벨기에·프랑스, 4월 스페인, 5월 프랑스·스위스·이탈리아, 6월 스위스·독일, 7월 스위스 일정과 요금을 한눈에 비교해 보세요.";
+const description = "미술관과 알프스를 함께 걷는 아트프렌즈 유럽여행. 1월 네덜란드·벨기에·프랑스, 2월 런던·파리, 4월 스페인, 5월 프랑스·스위스·이탈리아, 6월 스위스·독일, 7월 스위스 일정과 요금을 한눈에 비교해 보세요.";
 
 export const metadata: Metadata = {
   title,
