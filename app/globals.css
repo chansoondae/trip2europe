@@ -490,8 +490,11 @@ footer b { color: var(--ink); }
   .peaks ol { grid-template-columns: minmax(0, 1fr); gap: 34px; }
   .peaks img { aspect-ratio: 3 / 2; }
   .peaks b { font-size: 40px; }
-  .strip { flex-wrap: wrap; }
-  .strip figure { flex-basis: 40%; }
+  /* 두 장씩 같은 크기로 자르고, 세 장이면 마지막 한 장은 가로를 채운다 */
+  .strip { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .strip img { aspect-ratio: 4 / 3; object-fit: cover; }
+  .strip > :nth-child(3):last-child { grid-column: 1 / -1; }
+  .strip > :nth-child(3):last-child img { aspect-ratio: auto; }
   .hero dl .dates { grid-row: auto; grid-column: 1 / -1; }
   .hang { position: static; }
   .overview { padding: 30px var(--gutter) 40px; }
@@ -500,6 +503,8 @@ footer b { color: var(--ink); }
   .wall { padding: 22px var(--gutter); }
   .wall figcaption { margin-top: 14px; }
   .wall:not(.tall) img { width: auto; max-height: 230px; }
+  /* 스위스 페이지는 명화가 아니라 사진이라 가로를 꽉 채운다 */
+  .alps .wall:not(.tall) img { width: 100%; max-height: none; }
   /* 세로 그림은 설명을 옆에 둔다 */
   .tall .hang { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: center; gap: 18px; }
   .tall figcaption { margin: 0; }
