@@ -1,7 +1,7 @@
 /**
  * 스위스 그랜드 투어 6박 8일. 2027년 7월 3일(토) 출발, 7월 10일(토) 귀국.
  * 하나투어 상품(EWP142270703LXA, 2026-12-24 확인) 일정을 그대로 따른다.
- * 스위스 사진은 차가운순대가 찍었다(own). 라인 폭포만 위키미디어 공용 사진이다(photo).
+ * 스위스 사진은 차가운순대가 찍었다.
  * 요금은 아직 정해지지 않았다.
  */
 import type { PlanHotel } from "@/data/plan-b";
@@ -39,31 +39,18 @@ import wing from "@/public/photos/swiss/swiss-air-wing.jpg";
 import bern from "@/public/photos/swiss/bern-aare.jpg";
 import oldTown from "@/public/photos/swiss/bern-old-town.jpg";
 import untertor from "@/public/photos/swiss/bern-untertor-bridge.jpg";
+import cheese from "@/public/photos/swiss/gruyeres-cheese.jpg";
 import alphorn from "@/public/photos/swiss/gruyeres-alphorn.jpg";
 import street from "@/public/photos/swiss/gruyeres-main-street.jpg";
 import musegg from "@/public/photos/swiss/lucerne-musegg-wall.jpg";
 import gruyeres from "@/public/photos/swiss/gruyeres-castle.jpg";
-import rhinefalls from "@/public/photos/swiss/rhine-falls.jpg";
 import rhineBoat from "@/public/photos/swiss/rhine-falls-boat.jpg";
+import rhineRapids from "@/public/photos/swiss/rhine-falls-rapids.jpg";
 import rhineRock from "@/public/photos/swiss/rhine-falls-rock.jpg";
 import worth from "@/public/photos/swiss/rhine-falls-worth-castle.jpg";
 import train from "@/public/photos/swiss/gornergrat-train.jpg";
 
-const commons = (file: string) => `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(file.replaceAll(" ", "_"))}`;
-
-/** 명화 자리에 거는 명소 사진. 화면에는 사진 이름, 찍은 사람, 라이선스가 나온다. */
 type Photo = Artwork;
-const photo = (wall: Photo["wall"], image: Photo["image"], title: string, author: string, license: string, alt: string, note: string, file: string): Photo => ({
-  match: title,
-  wall,
-  image,
-  title,
-  artist: `사진 ${author}`,
-  year: license,
-  alt,
-  note,
-  source: commons(file),
-});
 
 /** 차가운순대가 찍은 사진. 화면에는 사진 이름과 찍은 곳이 나온다. */
 const own = (image: Photo["image"], title: string, place: string, alt: string, note = "", more?: Photo["more"]): Photo => ({
@@ -320,6 +307,7 @@ const drafts: Draft[] = [
           places: [{ name: "그뤼에르 마을과 성", main: true, mode: "외관 관람", text: "언덕 위 옛 마을을 걸으며 그뤼에르성을 밖에서 봅니다.", photos: [
             { image: street, alt: "돌이 깔린 넓은 거리 양쪽으로 옛집과 식당이 늘어선 그뤼에르 마을", label: "그뤼에르 마을 거리" },
             { image: alphorn, alt: "그뤼에르 광장에서 스위스 국기를 돌리는 남자와 나란히 서서 알프호른을 부는 연주자들", label: "알프호른 공연이 열린 날" },
+            { image: cheese, alt: "소와 마차 행렬 그림이 그려진 유리 진열장 안의 커다란 둥근 르 그뤼에르 치즈", label: "르 그뤼에르 치즈" },
           ] }],
         },
         {
@@ -340,10 +328,9 @@ const drafts: Draft[] = [
     date: "7월 8일(목)",
     cities: ["베른", "샤프하우젠", "취리히"],
     brief: "라인 폭포와 라우펜성, 취리히 시내",
-    photo: {
-      ...photo("swiss", rhinefalls, "라인 폭포", "Kabelleger / David Gubler", "CC BY-SA 4.0", "철교 아래로 하얗게 쏟아지는 라인 폭포와 언덕 위의 라우펜성", "유럽에서 가장 큰 폭포입니다. 오른쪽 언덕 위의 라우펜성에 들어가 가까이에서 봅니다.", "SBB RABe 514 DTZ Rheinfall.jpg"),
-      more: [own(limmat, "리마트강과 취리히 구시가지", "취리히", "리마트강 왼쪽에 그로스뮌스터의 쌍둥이 탑, 오른쪽에 프라우뮌스터의 초록 첨탑이 보이는 취리히")],
-    },
+    photo: own(rhineBoat, "라인 폭포", "유람선에서", "노란 유람선 뱃머리 너머로 보이는 라인 폭포와 바위섬", "유럽에서 가장 큰 폭포입니다. 라우펜성에 들어가 가까이에서 봅니다. 유람선은 이번 일정에 없습니다.", [
+      own(limmat, "리마트강과 취리히 구시가지", "취리히", "리마트강 왼쪽에 그로스뮌스터의 쌍둥이 탑, 오른쪽에 프라우뮌스터의 초록 첨탑이 보이는 취리히"),
+    ]),
     hotel: "zurich",
     plan: {
       summary: "라우펜성에서 라인 폭포를 가까이 보고, 오후에는 취리히 시내를 걷습니다.",
@@ -355,7 +342,7 @@ const drafts: Draft[] = [
             { name: "라인 폭포와 라우펜성", main: true, mode: "내부 관람", text: "성에 들어가 쏟아지는 폭포를 바로 앞에서 봅니다.", photos: [
               { image: rhineRock, alt: "하얗게 쏟아지는 라인 폭포 한가운데 스위스 국기가 꽂힌 바위섬", label: "폭포 한가운데의 바위섬" },
               { image: worth, alt: "강가의 돌집 뵈르트성과 그 앞에 떠 있는 분홍색 유람선", label: "폭포 맞은편 뵈르트성" },
-              { image: rhineBoat, alt: "노란 유람선 뱃머리 너머로 보이는 라인 폭포와 바위섬", label: "유람선에서 본 폭포(이번 일정에는 없음)" },
+              { image: rhineRapids, alt: "바위 사이로 하얗게 부서지며 쏟아지는 라인 폭포와 뒤편의 돌다리", label: "바로 앞에서 본 폭포" },
             ] },
             { name: "황금 황소의 집과 기사의 집", mode: "외관 관람", text: "벽화와 조각으로 꾸민 샤프하우젠의 옛집들입니다." },
           ],

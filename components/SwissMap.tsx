@@ -3,7 +3,7 @@ import { peaks } from "@/data/swiss";
 import chillon from "@/public/photos/swiss/chillon-castle.jpg";
 import gruyeres from "@/public/photos/swiss/gruyeres-castle.jpg";
 import relief from "@/public/photos/swiss/map-relief.jpg";
-import rhine from "@/public/photos/swiss/rhine-falls.jpg";
+import rhine from "@/public/photos/swiss/rhine-falls-rock.jpg";
 
 /** 지도 좌표는 가로세로 1000칸이다. 바탕 그림은 사방으로 더 넓다. 중심과 축척은 scripts/swiss-map.mjs와 같아야 한다. */
 const CENTER: Point = [46.86, 7.78];
@@ -81,7 +81,7 @@ const sights: { key: Key; spot: Point; day: number; name: string; note?: string;
   peak(2, "gornergrat", [660, 872]),
   { key: "chillon", spot: [112, 785], day: 5, name: "시옹성", image: chillon, focus: "62% 50%" },
   { key: "gruyeres", spot: [142, 505], day: 5, name: "그뤼에르", image: gruyeres, focus: "72% 60%" },
-  { key: "rhine", spot: [540, 112], day: 6, name: "라인 폭포", image: rhine, focus: "60% 70%" },
+  { key: "rhine", spot: [540, 112], day: 6, name: "라인 폭포", image: rhine, focus: "62% 60%" },
 ];
 
 /** 알프스 지형 위에 이동 순서와 묵는 도시, 명소 사진을 얹은 전체 지도. 누르면 그날 일정으로 간다. */
