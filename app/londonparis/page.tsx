@@ -9,13 +9,14 @@ import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
 import { airfares, hero, londonparis, lowest, price, stays, tickets } from "@/data/londonparis";
 import { site } from "@/lib/site";
+import { londonparisJsonLd } from "@/lib/structured-data";
 import { won } from "@/lib/tour";
 import guideAbbeyRoad from "@/public/photos/londonparis-tour/guide-london-abbey-road.jpg";
 import guidePainting from "@/public/photos/londonparis-tour/guide-london-blue-painting.jpg";
 import guideTottenham from "@/public/photos/londonparis-tour/guide-london-tottenham-stadium.jpg";
 
-const title = `런던·파리 아트 투어 ${londonparis.nights} | 내셔널 갤러리·루브르·오르세 미술관 여행`;
-const description = "런던 내셔널 갤러리와 테이트, 파리 루브르와 오르세, 오랑주리를 보는 미술관 여행 7박 9일. 공항 근처 3성급 호텔에 묵고 매일 전용 버스로 이동해 비용을 줄였습니다. 2027년 2월 20일 토요일에 떠납니다.";
+const title = `런던·파리 아트 투어 ${londonparis.nights} | 루브르·오르세 미술관 여행`;
+const description = `내셔널 갤러리와 테이트 모던, 루브르, 오르세, 오랑주리를 가이드와 함께 보는 런던·파리 미술관 여행. 2027년 2월 20일 출발, ${won(lowest)}부터(항공 별도). 매일 전용 버스, 노쇼핑, 노옵션.`;
 
 export const metadata: Metadata = {
   title,
@@ -112,7 +113,7 @@ function Fees() {
 
 const guidePhotos = [
   { image: guidePainting, alt: "파란 물감이 두껍게 칠해진 벽 앞에서 붓을 든 아이", label: "런던 거주 3년" },
-  { image: guideAbbeyRoad, alt: "빨간 이층 버스 앞 애비로드 횡단보도를 건너는 두 사람", label: "비틀즈 애비로드 바로 앞 거주" },
+  { image: guideAbbeyRoad, alt: "런던 애비로드 횡단보도를 건너는 두 사람과 빨간 이층 버스", label: "비틀즈 애비로드 바로 앞 거주" },
   { image: guideTottenham, alt: "토트넘 경기장 관중석에서 아이와 함께 사진을 찍는 차가운순대", label: "손흥민 떠나면서 같이 떠남" },
 ];
 
@@ -169,6 +170,7 @@ export default function LondonParisPage() {
   const nav = londonparis.days.map(({ day, brief, wall }) => ({ day: day.day, date: day.date, city: day.flights.length || !day.hotels.length ? (day.cities.at(-1) ?? "") : brief.split(",")[0], wall }));
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: londonparisJsonLd({ name: title, description }) }} />
       <SiteHeader sections={SECTIONS} />
       <main className="museums">
         <section className="hero twin">

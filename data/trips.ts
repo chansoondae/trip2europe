@@ -59,7 +59,7 @@ export const trips: Trip[] = [
     price: `${won(lowest)}부터 (항공권 별도)`,
     status: "준비 중",
     image: sunflowers,
-    alt: "노란 바탕에 노란 꽃병의 해바라기를 그린 반 고흐의 그림",
+    alt: "내셔널 갤러리에 걸린 반 고흐의 해바라기, 노란 바탕에 노란 꽃병",
     focus: "50% 42%",
     caption: "반 고흐, 해바라기",
   },

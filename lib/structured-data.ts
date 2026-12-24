@@ -1,5 +1,6 @@
 import { benelux } from "@/data/benelux";
 import { departures as spainDepartures, price as spainPrice, spain } from "@/data/spain";
+import { londonparis, price as londonparisPrice } from "@/data/londonparis";
 import { departures, price } from "@/data/plan-b";
 import { trips } from "@/data/trips";
 import { site } from "@/lib/site";
@@ -80,6 +81,14 @@ export const beneluxJsonLd = (text: Text) =>
   });
 
 export const spainJsonLd = (text: Text) => trip({ ...text, path: "/spain", days: spain.days, offers: spainDepartures.map(({ round, start, back }) => ({ name: `${round} ${start} 출발, ${back} 귀국, 항공 포함`, price: spainPrice.adult, url: `${site.url}/spain` })) });
+
+export const londonparisJsonLd = (text: Text) =>
+  trip({
+    ...text,
+    path: "/londonparis",
+    days: londonparis.days,
+    offers: londonparisPrice.groups.map(({ size, adult }) => ({ name: `${londonparis.start} 출발, ${londonparis.back} 귀국, ${size}명 기준, 항공권 별도`, price: adult, url: `${site.url}/londonparis` })),
+  });
 
 /** 첫 화면. 여행 목록을 적는다. */
 export const homeJsonLd = () =>
