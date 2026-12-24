@@ -4,23 +4,24 @@ import Image, { type StaticImageData } from "next/image";
 import { useState } from "react";
 import views from "@/data/londonparis-views.json";
 import { type Point, place, projector, spanOf } from "@/lib/map-sheet";
-import britishMuseum from "@/public/photos/londonparis-tour/british-great-court.jpg";
-import manetBar from "@/public/photos/londonparis-tour/courtauld-manet.jpg";
+import britishMuseum from "@/public/photos/londonparis-tour/british-museum-great-court.jpg";
+import manetBar from "@/public/photos/londonparis-tour/courtauld-gallery-manet-bar-folies-bergere.jpg";
 import londonBase from "@/public/photos/londonparis-tour/map-london.jpg";
 import parisBase from "@/public/photos/londonparis-tour/map-paris.jpg";
-import relief from "@/public/photos/londonparis-tour/map-relief.jpg";
-import dufy from "@/public/photos/londonparis-tour/mam-dufy.jpg";
-import notreDame from "@/public/photos/londonparis-tour/cite-notre-dame.jpg";
+import relief from "@/public/photos/londonparis-tour/map-london-paris.jpg";
+import dufy from "@/public/photos/londonparis-tour/paris-modern-art-museum-dufy.jpg";
+import notreDame from "@/public/photos/londonparis-tour/paris-notre-dame-facade.jpg";
 import sacreCoeur from "@/public/photos/londonparis-tour/montmartre-sacre-coeur.jpg";
-import sunflowers from "@/public/photos/londonparis-tour/national-sunflowers.jpg";
-import lilies from "@/public/photos/londonparis-tour/orangerie-visitors.jpg";
+import serpentine from "@/public/photos/londonparis-tour/serpentine-zaha-hadid-extension.jpg";
+import sunflowers from "@/public/photos/londonparis-tour/national-gallery-van-gogh-sunflowers.jpg";
+import lilies from "@/public/photos/londonparis-tour/orangerie-monet-water-lilies-visitors.jpg";
 import clock from "@/public/photos/londonparis-tour/orsay-clock.jpg";
 import arc from "@/public/photos/londonparis-tour/paris-arc-de-triomphe.jpg";
 import eiffel from "@/public/photos/londonparis-tour/paris-eiffel-night.jpg";
-import louvre from "@/public/photos/londonparis-tour/louvre.jpg";
+import louvre from "@/public/photos/londonparis-tour/louvre-pyramid-courtyard.jpg";
 import hockney from "@/public/photos/londonparis-tour/tate-britain-hockney.jpg";
 import rothko from "@/public/photos/londonparis-tour/tate-modern-rothko.jpg";
-import swing from "@/public/photos/londonparis-tour/wallace-swing.jpg";
+import swing from "@/public/photos/londonparis-tour/wallace-collection-fragonard-swing.jpg";
 
 type Sight = {
   name: string;
@@ -44,12 +45,13 @@ const CITIES: Record<keyof typeof views, City> = {
     base: londonBase,
     side: "right",
     sights: [
-      { name: "영국박물관", day: 2, at: [51.5194, -0.127], spot: [335, 115], far: [470, 80], image: britishMuseum },
-      { name: "내셔널 갤러리", day: 2, at: [51.5089, -0.1283], spot: [225, 640], far: [125, 180], image: sunflowers },
-      { name: "테이트 브리튼", day: 3, at: [51.4911, -0.1278], spot: [610, 785], image: hockney },
+      { name: "영국박물관", day: 2, at: [51.5194, -0.127], spot: [370, 125], far: [470, 80], image: britishMuseum },
+      { name: "내셔널 갤러리", day: 2, at: [51.5089, -0.1283], spot: [345, 660], far: [125, 180], image: sunflowers },
+      { name: "테이트 브리튼", day: 3, at: [51.4911, -0.1278], spot: [640, 795], image: hockney },
       { name: "코톨드 갤러리", day: 3, at: [51.5117, -0.1174], spot: [690, 165], image: manetBar, focus: "62% 50%" },
-      { name: "테이트 모던", day: 3, at: [51.5076, -0.0994], spot: [850, 660], far: [735, 115], image: rothko },
-      { name: "월리스 컬렉션", day: 4, at: [51.5175, -0.153], spot: [115, 385], far: [130, 415], image: swing, focus: "50% 58%" },
+      { name: "테이트 모던", day: 3, at: [51.5076, -0.0994], spot: [870, 680], far: [735, 115], image: rothko },
+      { name: "서펜타인 갤러리", day: 4, at: [51.507, -0.1697], spot: [125, 640], image: serpentine, focus: "60% 50%" },
+      { name: "월리스 컬렉션", day: 4, at: [51.5175, -0.153], spot: [125, 300], far: [130, 415], image: swing, focus: "50% 58%" },
     ],
     waters: [{ name: "템스강", at: [51.4975, -0.1228] }],
   },

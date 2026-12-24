@@ -11,7 +11,7 @@ import basel from "@/public/art/basel.jpg";
 import meninas from "@/public/art/las-meninas.jpg";
 import paris from "@/public/art/paris.jpg";
 import pearl from "@/public/art/pearl.jpg";
-import sunflowers from "@/public/photos/londonparis-tour/national-sunflowers.jpg";
+import sunflowers from "@/public/photos/londonparis-tour/national-gallery-van-gogh-sunflowers.jpg";
 import matterhorn from "@/public/photos/swiss/matterhorn-stars.jpg";
 
 type Trip = {

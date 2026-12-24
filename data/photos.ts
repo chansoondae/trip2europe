@@ -1,6 +1,6 @@
 /**
  * 첫 화면의 일자별 장소에 작게 넣는 사진. 일차와 장소 이름으로 찾는다.
- * 파일은 받은 원본을 4:3(720×540)으로 자른 것이다. 파일 이름은 원본(public/photos/europe)과 같다. 장소마다 세 장까지 한 줄에 놓인다.
+ * 파일은 받은 원본을 4:3(720×540)으로 자른 것이다. 장소마다 세 장까지 한 줄에 놓인다.
  */
 import type { StaticImageData } from "next/image";
 import bocca from "@/public/photos/tour/rome-mouth-of-truth.jpg";

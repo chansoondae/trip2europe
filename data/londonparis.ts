@@ -9,58 +9,58 @@ import type { Plan } from "@/data/itinerary";
 import type { PlanHotel, Spot } from "@/data/plan-b";
 import type { Artwork } from "@/lib/art";
 import type { Day, Flight, Hotel } from "@/lib/tour";
-import greatCourt from "@/public/photos/londonparis-tour/british-great-court.jpg";
-import korea from "@/public/photos/londonparis-tour/british-korea.jpg";
-import moonJar from "@/public/photos/londonparis-tour/british-moon-jar.jpg";
-import british from "@/public/photos/londonparis-tour/british-museum.jpg";
-import nebamun from "@/public/photos/londonparis-tour/british-nebamun.jpg";
-import rosetta from "@/public/photos/londonparis-tour/british-rosetta-stone.jpg";
-import cardPlayers from "@/public/photos/londonparis-tour/courtauld-cezanne.jpg";
-import teRerioa from "@/public/photos/londonparis-tour/courtauld-gauguin.jpg";
-import bar from "@/public/photos/londonparis-tour/courtauld-manet.jpg";
-import bandaged from "@/public/photos/londonparis-tour/courtauld-van-gogh.jpg";
-import cana from "@/public/photos/londonparis-tour/louvre-cana.jpg";
-import coronation from "@/public/photos/londonparis-tour/louvre-coronation.jpg";
+import greatCourt from "@/public/photos/londonparis-tour/british-museum-great-court.jpg";
+import korea from "@/public/photos/londonparis-tour/british-museum-korea-gallery.jpg";
+import moonJar from "@/public/photos/londonparis-tour/british-museum-moon-jar.jpg";
+import british from "@/public/photos/londonparis-tour/british-museum-facade.jpg";
+import nebamun from "@/public/photos/londonparis-tour/british-museum-nebamun-tomb-painting.jpg";
+import rosetta from "@/public/photos/londonparis-tour/british-museum-rosetta-stone.jpg";
+import cardPlayers from "@/public/photos/londonparis-tour/courtauld-gallery-cezanne.jpg";
+import teRerioa from "@/public/photos/londonparis-tour/courtauld-gallery-gauguin.jpg";
+import bar from "@/public/photos/londonparis-tour/courtauld-gallery-manet-bar-folies-bergere.jpg";
+import bandaged from "@/public/photos/londonparis-tour/courtauld-gallery-van-gogh.jpg";
+import cana from "@/public/photos/londonparis-tour/louvre-veronese-wedding-at-cana.jpg";
+import coronation from "@/public/photos/londonparis-tour/louvre-david-coronation-of-napoleon.jpg";
 import lamassu from "@/public/photos/londonparis-tour/louvre-lamassu.jpg";
 import grandeGalerie from "@/public/photos/londonparis-tour/louvre-grande-galerie.jpg";
-import liberty from "@/public/photos/londonparis-tour/louvre-liberty.jpg";
+import liberty from "@/public/photos/londonparis-tour/louvre-delacroix-liberty.jpg";
 import monaLisa from "@/public/photos/londonparis-tour/louvre-mona-lisa.jpg";
-import medusa from "@/public/photos/londonparis-tour/louvre-medusa.jpg";
-import sardanapalus from "@/public/photos/londonparis-tour/louvre-sardanapalus.jpg";
-import venus from "@/public/photos/londonparis-tour/louvre-venus.jpg";
-import louvre from "@/public/photos/londonparis-tour/louvre.jpg";
-import dufy from "@/public/photos/londonparis-tour/mam-dufy.jpg";
-import dance from "@/public/photos/londonparis-tour/mam-matisse.jpg";
-import ambassadors from "@/public/photos/londonparis-tour/national-ambassadors.jpg";
-import arnolfini from "@/public/photos/londonparis-tour/national-arnolfini.jpg";
-import nationalGallery from "@/public/photos/londonparis-tour/national-gallery.jpg";
-import seurat from "@/public/photos/londonparis-tour/national-seurat.jpg";
-import sunflowers from "@/public/photos/londonparis-tour/national-sunflowers.jpg";
-import titian from "@/public/photos/londonparis-tour/national-titian.jpg";
-import turner from "@/public/photos/londonparis-tour/national-turner.jpg";
-import liliesRoom from "@/public/photos/londonparis-tour/orangerie-room.jpg";
-import liliesVisitors from "@/public/photos/londonparis-tour/orangerie-visitors.jpg";
-import lilies from "@/public/photos/londonparis-tour/orangerie-water-lilies.jpg";
-import angelus from "@/public/photos/londonparis-tour/orsay-angelus.jpg";
-import auvers from "@/public/photos/londonparis-tour/orsay-auvers-church.jpg";
+import medusa from "@/public/photos/londonparis-tour/louvre-gericault-raft-of-the-medusa.jpg";
+import sardanapalus from "@/public/photos/londonparis-tour/louvre-delacroix-sardanapalus.jpg";
+import venus from "@/public/photos/londonparis-tour/louvre-venus-de-milo.jpg";
+import louvre from "@/public/photos/londonparis-tour/louvre-pyramid-courtyard.jpg";
+import dufy from "@/public/photos/londonparis-tour/paris-modern-art-museum-dufy.jpg";
+import dance from "@/public/photos/londonparis-tour/paris-modern-art-museum-matisse.jpg";
+import ambassadors from "@/public/photos/londonparis-tour/national-gallery-holbein-ambassadors.jpg";
+import arnolfini from "@/public/photos/londonparis-tour/national-gallery-van-eyck-arnolfini.jpg";
+import nationalGallery from "@/public/photos/londonparis-tour/national-gallery-london-facade.jpg";
+import seurat from "@/public/photos/londonparis-tour/national-gallery-seurat.jpg";
+import sunflowers from "@/public/photos/londonparis-tour/national-gallery-van-gogh-sunflowers.jpg";
+import titian from "@/public/photos/londonparis-tour/national-gallery-titian.jpg";
+import turner from "@/public/photos/londonparis-tour/national-gallery-turner.jpg";
+import liliesRoom from "@/public/photos/londonparis-tour/orangerie-oval-room.jpg";
+import liliesVisitors from "@/public/photos/londonparis-tour/orangerie-monet-water-lilies-visitors.jpg";
+import lilies from "@/public/photos/londonparis-tour/orangerie-monet-water-lilies.jpg";
+import angelus from "@/public/photos/londonparis-tour/orsay-millet-angelus.jpg";
+import auvers from "@/public/photos/londonparis-tour/orsay-van-gogh-church-at-auvers.jpg";
 import apples from "@/public/photos/londonparis-tour/orsay-cezanne.jpg";
 import clock from "@/public/photos/londonparis-tour/orsay-clock.jpg";
 import schuffenecker from "@/public/photos/londonparis-tour/orsay-gauguin.jpg";
-import luncheon from "@/public/photos/londonparis-tour/orsay-luncheon.jpg";
-import moulin from "@/public/photos/londonparis-tour/orsay-moulin.jpg";
+import luncheon from "@/public/photos/londonparis-tour/orsay-manet-luncheon-on-the-grass.jpg";
+import moulin from "@/public/photos/londonparis-tour/orsay-renoir-moulin-de-la-galette.jpg";
 import selfPortrait from "@/public/photos/londonparis-tour/orsay-van-gogh.jpg";
 import mondrian from "@/public/photos/londonparis-tour/tate-modern-mondrian.jpg";
 import snail from "@/public/photos/londonparis-tour/tate-modern-matisse.jpg";
-import boucher from "@/public/photos/londonparis-tour/wallace-boucher.jpg";
-import frontRoom from "@/public/photos/londonparis-tour/wallace-front-room.jpg";
-import greatGallery from "@/public/photos/londonparis-tour/wallace-great-gallery.jpg";
-import hertford from "@/public/photos/londonparis-tour/wallace-hertford-house.jpg";
-import porcelain from "@/public/photos/londonparis-tour/wallace-porcelain-room.jpg";
-import staircase from "@/public/photos/londonparis-tour/wallace-staircase.jpg";
-import swing from "@/public/photos/londonparis-tour/wallace-swing.jpg";
+import boucher from "@/public/photos/londonparis-tour/wallace-collection-boucher.jpg";
+import frontRoom from "@/public/photos/londonparis-tour/wallace-collection-portrait-room.jpg";
+import greatGallery from "@/public/photos/londonparis-tour/wallace-collection-great-gallery.jpg";
+import hertford from "@/public/photos/londonparis-tour/wallace-collection-hertford-house.jpg";
+import porcelain from "@/public/photos/londonparis-tour/wallace-collection-porcelain-room.jpg";
+import staircase from "@/public/photos/londonparis-tour/wallace-collection-staircase.jpg";
+import swing from "@/public/photos/londonparis-tour/wallace-collection-fragonard-swing.jpg";
 import bigBen from "@/public/photos/londonparis-tour/london-big-ben.jpg";
-import londonEye from "@/public/photos/londonparis-tour/london-eye-bus.jpg";
-import stPauls from "@/public/photos/londonparis-tour/london-st-pauls.jpg";
+import londonEye from "@/public/photos/londonparis-tour/london-eye-red-bus.jpg";
+import stPauls from "@/public/photos/londonparis-tour/london-st-pauls-cathedral.jpg";
 import towerBridge from "@/public/photos/londonparis-tour/london-tower-bridge.jpg";
 import modigliani from "@/public/photos/londonparis-tour/tate-modern-modigliani.jpg";
 import pollock from "@/public/photos/londonparis-tour/tate-modern-pollock.jpg";
@@ -68,7 +68,7 @@ import turbineHall from "@/public/photos/londonparis-tour/tate-modern-turbine-ha
 import bacon from "@/public/photos/londonparis-tour/tate-britain-bacon.jpg";
 import hirst from "@/public/photos/londonparis-tour/tate-britain-hirst.jpg";
 import hockney from "@/public/photos/londonparis-tour/tate-britain-hockney.jpg";
-import buren from "@/public/photos/londonparis-tour/mam-buren.jpg";
+import buren from "@/public/photos/londonparis-tour/paris-modern-art-museum-buren.jpg";
 import arc from "@/public/photos/londonparis-tour/paris-arc-de-triomphe.jpg";
 import eiffel from "@/public/photos/londonparis-tour/paris-eiffel-night.jpg";
 import duchamp from "@/public/photos/londonparis-tour/tate-modern-duchamp.jpg";
@@ -79,30 +79,33 @@ import lichtenstein from "@/public/photos/londonparis-tour/tate-modern-lichtenst
 import magritte from "@/public/photos/londonparis-tour/tate-modern-magritte.jpg";
 import morandi from "@/public/photos/londonparis-tour/tate-modern-morandi.jpg";
 import rothko from "@/public/photos/londonparis-tour/tate-modern-rothko.jpg";
-import nike from "@/public/photos/londonparis-tour/louvre-nike.jpg";
+import nike from "@/public/photos/londonparis-tour/louvre-winged-victory.jpg";
 import sugarBowl from "@/public/photos/londonparis-tour/orangerie-cezanne.jpg";
-import liliesLong from "@/public/photos/londonparis-tour/orangerie-lilies-long.jpg";
+import liliesLong from "@/public/photos/londonparis-tour/orangerie-monet-water-lilies-wall.jpg";
 import divan from "@/public/photos/londonparis-tour/orangerie-matisse.jpg";
 import antonia from "@/public/photos/londonparis-tour/orangerie-modigliani.jpg";
 import bather from "@/public/photos/londonparis-tour/orangerie-renoir.jpg";
 import bouguereau from "@/public/photos/londonparis-tour/orsay-bouguereau.jpg";
 import cabanel from "@/public/photos/londonparis-tour/orsay-cabanel.jpg";
 import burial from "@/public/photos/londonparis-tour/orsay-courbet.jpg";
-import goulue from "@/public/photos/londonparis-tour/orsay-lautrec.jpg";
-import olympia from "@/public/photos/londonparis-tour/orsay-olympia.jpg";
+import goulue from "@/public/photos/londonparis-tour/orsay-toulouse-lautrec.jpg";
+import olympia from "@/public/photos/londonparis-tour/orsay-manet-olympia.jpg";
 import gatesOfHell from "@/public/photos/londonparis-tour/orsay-rodin.jpg";
 import circus from "@/public/photos/londonparis-tour/orsay-seurat.jpg";
-import hillLawn from "@/public/photos/londonparis-tour/montmartre-lawn.jpg";
+import hillLawn from "@/public/photos/londonparis-tour/montmartre-sacre-coeur-lawn.jpg";
 import maisonRose from "@/public/photos/londonparis-tour/montmartre-maison-rose.jpg";
-import portraitist from "@/public/photos/londonparis-tour/montmartre-portrait.jpg";
+import portraitist from "@/public/photos/londonparis-tour/montmartre-portrait-artist.jpg";
 import sacreCoeur from "@/public/photos/londonparis-tour/montmartre-sacre-coeur.jpg";
-import tertre from "@/public/photos/londonparis-tour/montmartre-street.jpg";
-import hillView from "@/public/photos/londonparis-tour/montmartre-view.jpg";
-import windmill from "@/public/photos/londonparis-tour/montmartre-windmill.jpg";
-import dauphine from "@/public/photos/londonparis-tour/cite-dauphine.jpg";
-import notreDame from "@/public/photos/londonparis-tour/cite-notre-dame.jpg";
-import notreDameSeine from "@/public/photos/londonparis-tour/cite-notre-dame-seine.jpg";
-import shakespeare from "@/public/photos/londonparis-tour/cite-shakespeare.jpg";
+import tertre from "@/public/photos/londonparis-tour/montmartre-place-du-tertre.jpg";
+import hillView from "@/public/photos/londonparis-tour/montmartre-paris-view.jpg";
+import windmill from "@/public/photos/londonparis-tour/montmartre-moulin-de-la-galette.jpg";
+import dauphine from "@/public/photos/londonparis-tour/paris-place-dauphine.jpg";
+import notreDame from "@/public/photos/londonparis-tour/paris-notre-dame-facade.jpg";
+import notreDameSeine from "@/public/photos/londonparis-tour/paris-notre-dame-seine.jpg";
+import shakespeare from "@/public/photos/londonparis-tour/paris-shakespeare-and-company.jpg";
+import serpentineNorth from "@/public/photos/londonparis-tour/serpentine-north-gallery.jpg";
+import serpentineRoom from "@/public/photos/londonparis-tour/serpentine-north-exhibition-room.jpg";
+import serpentineZaha from "@/public/photos/londonparis-tour/serpentine-zaha-hadid-extension.jpg";
 
 type Wall = "britain" | "france";
 type More = NonNullable<Artwork["more"]>[number];
@@ -348,17 +351,28 @@ const drafts: Draft[] = [
   {
     date: "2월 23일(화)",
     cities: ["런던", "파리"],
-    brief: "월리스 컬렉션, 유로스타로 파리 이동",
+    brief: "서펜타인 갤러리, 월리스 컬렉션, 파리 이동",
     wall: "britain",
     art: hang("britain", work(swing, "그네", "장오노레 프라고나르", "1767–1768년경, 월리스 컬렉션", "어두운 숲속에서 분홍 드레스를 입은 여인이 그네를 타며 신발 한 짝을 날리는 그림"), "로코코를 대표하는 그림입니다. 날아가는 신발 한 짝과 덤불 속에 숨은 남자를 찾아보세요."),
     hotel: "paris",
     plan: {
-      summary: "런던의 마지막 일정은 귀족의 저택에 그대로 남은 월리스 컬렉션입니다. 오후에는 유로스타를 타고 해저 터널을 지나 파리로 갑니다.",
+      summary: "공원 속 서펜타인 갤러리에서 현대 미술을, 귀족의 저택에 그대로 남은 월리스 컬렉션에서 옛 거장을 봅니다. 오후에는 유로스타를 타고 해저 터널을 지나 파리로 갑니다.",
       stops: [
         {
           city: "런던",
           arrive: BUS,
           places: [
+            {
+              name: "서펜타인 갤러리",
+              main: true,
+              mode: "무료 입장",
+              text: "켄싱턴 가든 호숫가에 있는 현대 미술관입니다. 옛 화약고에 자하 하디드가 흰 지붕을 이어 붙인 노스와, 찻집을 고친 사우스 두 건물에서 그때그때 다른 기획전을 엽니다.",
+              photos: [
+                { image: serpentineZaha, alt: "물결치듯 휘어진 흰 지붕과 유리벽의 서펜타인 노스, 그 앞 정원 탁자에 앉은 사람들", label: "자하 하디드의 흰 지붕" },
+                { image: serpentineNorth, alt: "기둥이 늘어선 벽돌 건물 옆으로 흰 지붕이 이어진 서펜타인 노스 정면", label: "서펜타인 노스" },
+                { image: serpentineRoom, alt: "벽돌 기둥 사이로 붉은 벽에 작품이 걸린 전시실과 관람객들", label: "옛 화약고 전시실" },
+              ],
+            },
             {
               name: "월리스 컬렉션",
               main: true,
@@ -383,7 +397,7 @@ const drafts: Draft[] = [
         },
         { city: "파리", arrive: "런던 세인트판크라스역에서 파리 북역까지 유로스타로 약 2시간 20분", places: [{ name: "호텔 도착", text: "파리에서 네 밤을 묵을 호텔로 갑니다." }] },
       ],
-      notes: ["유로스타 시각은 예약한 뒤 알려 드립니다.", "유로스타를 타기 전에 여권 심사를 받습니다. 여권을 꼭 손에 지녀 주세요."],
+      notes: ["서펜타인 갤러리는 기획전만 열며, 전시 교체 기간에는 한 건물만 볼 수 있습니다.", "유로스타 시각은 예약한 뒤 알려 드립니다.", "유로스타를 타기 전에 여권 심사를 받습니다. 여권을 꼭 손에 지녀 주세요."],
     },
     meals: ["호텔식", NONE, NONE],
   },

@@ -1,5 +1,5 @@
 /**
- * 런던·파리 페이지 전체 지도의 바탕(public/photos/londonparis-tour/map-relief.jpg)을 그린다. 장소와 경로는 components/LondonParisMap.tsx가 얹는다.
+ * 런던·파리 페이지 전체 지도의 바탕(public/photos/londonparis-tour/map-london-paris.jpg)을 그린다. 장소와 경로는 components/LondonParisMap.tsx가 얹는다.
  * 쓰는 법: node scripts/londonparis-map.mjs <받은 자료를 둘 폴더>
  * 고도는 Terrain Tiles, 해안선과 국경, 강, 시가지는 Natural Earth에서 받는다.
  * 중심과 축척(CENTER, SPAN)은 components/LondonParisMap.tsx와 같아야 한다.
@@ -163,5 +163,5 @@ const water = [...rivers, ...moreRivers].filter(near).map(stream);
 await sharp(out, { raw: { width: W, height: H, channels: 3 } })
   .composite([{ input: svg(`${paths(water, 'fill="none" stroke="#7cc2dd" stroke-width="2" stroke-linejoin="round"')}${paths(all, 'fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"')}`) }])
   .jpeg({ quality: 84, mozjpeg: true })
-  .toFile("public/photos/londonparis-tour/map-relief.jpg");
+  .toFile("public/photos/londonparis-tour/map-london-paris.jpg");
 console.log(W, H, lands.length, water.length);
