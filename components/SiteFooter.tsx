@@ -1,27 +1,19 @@
-import Link from "next/link";
+import OtherTrips from "@/components/OtherTrips";
 import { businessInfo, contactHref, site } from "@/lib/site";
 
 type Props = {
   /** 이 여행을 소개한 카페 글. 없으면 카페 첫 화면을 연다. */
   cafePost?: string;
-  /** 하단에 소개할 다른 여행 */
-  others?: { href: string; label: string }[];
+  /** 지금 보는 여행의 주소. 넣으면 나머지 여행을 하단에 소개한다. */
+  current?: string;
 };
 
 /** 모든 페이지의 하단 정보와 고정 문의 버튼. 버튼을 누르면 카카오톡과 네이버 카페를 고르는 창이 열린다. */
-export default function SiteFooter({ cafePost, others }: Props) {
+export default function SiteFooter({ cafePost, current }: Props) {
   return (
     <>
+      {current && <OtherTrips current={current} />}
       <footer>
-        {others && (
-          <p className="other">
-            다른 여행 {others.map(({ href, label }) => (
-              <Link key={href} href={href}>
-                {label}
-              </Link>
-            ))}
-          </p>
-        )}
         <b>{site.name}</b>
         <p>{businessInfo}</p>
         <p>

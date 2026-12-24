@@ -6,7 +6,7 @@ import HotelMap from "@/components/HotelMap";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
 import { freeMeals, hero, nights, route, served, stays, swissart } from "@/data/swissart";
-import { site, trips } from "@/lib/site";
+import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: `${site.name} ${swissart.title} ${swissart.nights}`,
@@ -166,7 +166,7 @@ export default function SwissArtPage() {
           </ul>
         </section>
       </main>
-      <SiteFooter cafePost={`${site.cafe}/122272`} others={[trips.spain, trips.europe]} />
+      <SiteFooter cafePost={`${site.cafe}/122272`} current="/swissart" />
     </>
   );
 }

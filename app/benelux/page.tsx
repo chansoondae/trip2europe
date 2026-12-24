@@ -9,7 +9,7 @@ import Regions from "@/components/Regions";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
 import { benelux, hero, nights, route, served, stays } from "@/data/benelux";
-import { site, trips } from "@/lib/site";
+import { site } from "@/lib/site";
 import { beneluxJsonLd } from "@/lib/structured-data";
 import { won } from "@/lib/tour";
 
@@ -214,7 +214,7 @@ export default function BeneluxPage() {
           </ul>
         </section>
       </main>
-      <SiteFooter cafePost={`${site.cafe}/122817`} others={[trips.europe, trips.spain]} />
+      <SiteFooter cafePost={`${site.cafe}/122817`} current="/benelux" />
     </>
   );
 }

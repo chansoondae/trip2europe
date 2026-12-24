@@ -39,6 +39,7 @@ import wing from "@/public/photos/swiss/swiss-air-wing.jpg";
 import bern from "@/public/photos/swiss/bern-aare.jpg";
 import oldTown from "@/public/photos/swiss/bern-old-town.jpg";
 import untertor from "@/public/photos/swiss/bern-untertor-bridge.jpg";
+import zytglogge from "@/public/photos/swiss/bern-zytglogge.jpg";
 import cheese from "@/public/photos/swiss/gruyeres-cheese.jpg";
 import alphorn from "@/public/photos/swiss/gruyeres-alphorn.jpg";
 import street from "@/public/photos/swiss/gruyeres-main-street.jpg";
@@ -316,6 +317,7 @@ const drafts: Draft[] = [
           places: [{ name: "베른 구시가지와 장미 공원", main: true, mode: "외관 관람", text: "유네스코 세계유산인 옛 거리와 대성당을 보고, 아레강이 휘감은 시내를 언덕에서 내려다봅니다.", photos: [
             { image: oldTown, alt: "언덕에서 내려다본 베른 구시가지의 붉은 지붕과 대성당, 아레강", label: "언덕에서 본 구시가지" },
             { image: untertor, alt: "옥빛 아레강을 건너는 운터토어 다리와 강가의 탑", label: "운터토어 다리" },
+            { image: zytglogge, alt: "베른 구시가지 거리 한가운데 선 치트글로게 시계탑과 천문시계", label: "치트글로게 시계탑" },
           ] }],
         },
       ],

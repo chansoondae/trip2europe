@@ -99,6 +99,7 @@ img { display: block; max-width: 100%; height: auto; }
 
 .peaks { padding: clamp(44px, 6vw, 80px) var(--gutter); }
 .peaks h2 { font-size: clamp(26px, 3vw, 38px); }
+.peaks em { color: #d92348; font-style: normal; }
 .peaks ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 1.4vw, 22px); margin-top: 24px; }
 .peaks a { display: block; text-decoration: none; }
 .peaks img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
@@ -425,10 +426,18 @@ thead th { color: var(--mute); font-size: 14px; font-weight: 400; }
 .ready h2 { grid-column: 1 / -1; }
 .ready .when { font-size: clamp(26px, 3vw, 36px); margin-bottom: 8px; }
 .ready li { padding: 9px 0; border-bottom: 1px solid rgb(2 48 71 / .4); }
+/* 하단의 다른 여행 */
+.others { padding: clamp(44px, 6vw, 80px) var(--gutter); border-bottom: 1px solid var(--rule); }
+.others ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px clamp(12px, 1.6vw, 24px); margin-top: 24px; }
+.others a { display: block; text-decoration: none; }
+.others img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.others b { display: block; margin-top: 12px; font-family: var(--display), "AppleMyungjo", serif; font-size: 30px; font-weight: 600; line-height: 1.2; }
+.others h3 { margin-top: 4px; line-height: 1.45; }
+.others a:hover h3 { text-decoration: underline; text-underline-offset: 4px; }
+.others p { margin-top: 4px; color: var(--mute); font-size: 14px; }
+.others .open { color: #a34f00; font-weight: 600; }
 footer { padding: 34px var(--gutter) 48px; display: grid; gap: 8px; color: var(--mute); font-size: 14px; }
 footer b { color: var(--ink); }
-footer .other { margin-bottom: 14px; color: var(--ink); font-size: 16px; }
-footer .other a { display: inline-block; margin-left: 10px; font-weight: 600; text-underline-offset: 4px; }
 
 @media screen and (max-width: 900px) {
   .route { padding-inline: var(--gutter); }
@@ -477,6 +486,7 @@ footer .other a { display: inline-block; margin-left: 10px; font-weight: 600; te
   .starry figure::after { content: none; }
   .starry figcaption { right: auto; left: 0; bottom: 8px; padding-left: var(--gutter); }
   .starry dd { font-size: 16px; white-space: nowrap; }
+  .others ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .peaks ol { grid-template-columns: minmax(0, 1fr); gap: 34px; }
   .peaks img { aspect-ratio: 3 / 2; }
   .peaks b { font-size: 40px; }
@@ -518,7 +528,7 @@ footer .other a { display: inline-block; margin-left: 10px; font-weight: 600; te
 @page { size: A4; margin: 12mm; }
 @media print {
   body { font-size: 12px; line-height: 1.5; }
-  .top, .daynav, .overview, .peaks, .album, .departures, .button, .kakao, .contact, .other, figure.wall, .hero figure { display: none; }
+  .top, .daynav, .overview, .peaks, .album, .departures, .button, .kakao, .contact, .others, figure.wall, .hero figure { display: none; }
   .hero, .day, .ready { display: block; background: none; color: var(--ink); }
   .map, .hotels .note, .choices, .stay::after, .stays > li::before { display: none; }
   .hotels { display: block; padding: 3mm 0; break-inside: avoid; border-top: 1px solid var(--ink); }

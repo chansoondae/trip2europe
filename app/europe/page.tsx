@@ -14,7 +14,7 @@ import SiteHeader from "@/components/SiteHeader";
 import Videos from "@/components/Videos";
 import { departures, type PlanB, price } from "@/data/plan-b";
 import { findArt, hero } from "@/lib/art";
-import { site, trips } from "@/lib/site";
+import { site } from "@/lib/site";
 import { europeJsonLd } from "@/lib/structured-data";
 import { won } from "@/lib/tour";
 
@@ -132,7 +132,7 @@ export default function EuropePage() {
           </ul>
         </section>
       </main>
-      <SiteFooter cafePost={`${site.cafe}/122819`} others={[trips.spain, trips.benelux]} />
+      <SiteFooter cafePost={`${site.cafe}/122819`} current="/europe" />
     </>
   );
 }

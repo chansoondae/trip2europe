@@ -8,7 +8,7 @@ import Regions from "@/components/Regions";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
 import { departures, hero, nights, price, route, served, spain, stays } from "@/data/spain";
-import { site, trips } from "@/lib/site";
+import { site } from "@/lib/site";
 import { spainJsonLd } from "@/lib/structured-data";
 import { won } from "@/lib/tour";
 
@@ -206,7 +206,7 @@ export default function SpainPage() {
           </ul>
         </section>
       </main>
-      <SiteFooter cafePost={`${site.cafe}/121107`} others={[trips.europe, trips.benelux]} />
+      <SiteFooter cafePost={`${site.cafe}/121107`} current="/spain" />
     </>
   );
 }

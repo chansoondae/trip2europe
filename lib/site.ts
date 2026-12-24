@@ -18,13 +18,6 @@ export const site = {
   cafe: "https://cafe.naver.com/amateurmagician",
 };
 
-/** 하단의 '다른 여행'에 소개하는 페이지 */
-export const trips = {
-  europe: { href: "/europe", label: "극가성비 유럽여행 8박 10일, 2027년 5월 출발" },
-  spain: { href: "/spain", label: "스페인 아트 투어 7박 9일, 2027년 4월 출발" },
-  benelux: { href: "/benelux", label: "네덜란드·벨기에·프랑스 아트 투어 7박 9일" },
-};
-
 /** 문의 버튼이 여는 주소 */
 export const contactHref = site.kakao;
 

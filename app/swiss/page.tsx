@@ -10,7 +10,7 @@ import SiteHeader from "@/components/SiteHeader";
 import SwissAlbum from "@/components/SwissAlbum";
 import SwissMap from "@/components/SwissMap";
 import { hero, peaks, stays, swiss } from "@/data/swiss";
-import { site, trips } from "@/lib/site";
+import { site } from "@/lib/site";
 
 const title = `스위스 그랜드 투어 ${swiss.nights} | 융프라우·마테호른·리기산 스위스 일주`;
 const description = "리기산과 융프라우요흐, 고르너그라트에 오르고 시옹성, 그뤼에르, 라인 폭포를 보는 스위스 일주 6박 8일. 스위스항공 취리히 직항으로 2027년 7월 3일 토요일에 떠납니다.";
@@ -122,6 +122,10 @@ export default function SwissPage() {
                 일정 보기
               </a>
               <PrintButton />
+              {/* scripts/page-jpg.mjs로 만든 그림. 페이지를 고치면 다시 만든다. */}
+              <a className="button" href="/download/swiss.jpg" download="스위스 그랜드 투어 일정표.jpg">
+                JPG 저장
+              </a>
             </div>
           </div>
           <figure>
@@ -133,7 +137,7 @@ export default function SwissPage() {
         </section>
 
         <section className="peaks" aria-labelledby="peaks-title">
-          <h2 id="peaks-title">세 개의 산에 오릅니다</h2>
+          <h2 id="peaks-title">스위스 인기 <em>Top3</em> 명산 모두 갑니다</h2>
           <ol>
             {peaks.map(({ day, name, height, text, image, alt, focus }) => (
               <li key={name}>
@@ -190,7 +194,7 @@ export default function SwissPage() {
           </ul>
         </section>
       </main>
-      <SiteFooter others={[trips.spain, trips.europe]} />
+      <SiteFooter current="/swiss" />
     </>
   );
 }
