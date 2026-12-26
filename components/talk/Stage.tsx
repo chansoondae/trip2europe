@@ -225,7 +225,9 @@ export default function Stage({ cue, line, pace, paused = false, caption }: { cu
         <div className="board" key={id} data-many={screen.board.length > 4 || undefined}>
           <h2>{screen.title}</h2>
           <ol>
-            {screen.board.map((item, i) => (
+            {screen.board.map((item, i) => item.startsWith("# ") ? (
+              <li key={item} className="head" style={{ "--i": i } as CSSProperties}>{item.slice(2)}</li>
+            ) : (
               <li key={item} style={{ "--i": i } as CSSProperties}>
                 {screen.checked ? <Tick /> : <b>{i + 1}</b>}
                 <span>
@@ -257,7 +259,7 @@ export default function Stage({ cue, line, pace, paused = false, caption }: { cu
         </div>
       )}
       <div className="shade" data-on={shade || undefined} />
-      {extras[id] && <Extras key={id} id={id} on={on} phone={phone} />}
+      {extras[id] && <Extras key={`${id}-extras`} id={id} on={on} seen={cues.map(({ stops = [] }) => stops.filter(reached).length)} phone={phone} area={[W, H]} />}
       {reached(tears) && <Tears />}
     </div>
   );

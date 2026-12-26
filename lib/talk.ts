@@ -12,7 +12,7 @@ export function readTakes(): Record<string, Take> {
 }
 
 /** 강연 대본의 한 단락. 화면 번호 하나와 그때 할 말 */
-export type Speech = { id: string; section: string; action: string; say: string[]; /** 자막 한 장씩과 떠 있을 시간(초) */ captions: { text: string; seconds: number }[]; tips: string[]; seconds: number; take?: Take; /** 자료 그림이 들고 나는 때. extras와 같은 순서 */ cues: { from: Spot; until?: Spot }[]; /** 눈물이 흐르는 때 */ tears?: Spot };
+export type Speech = { id: string; section: string; action: string; say: string[]; /** 자막 한 장씩과 떠 있을 시간(초) */ captions: { text: string; seconds: number }[]; tips: string[]; seconds: number; take?: Take; /** 자료 그림이 들고 나는 때. extras와 같은 순서 */ cues: { from: Spot; until?: Spot; /** 지도의 stops가 나타나는 때 */ stops?: Spot[] }[]; /** 눈물이 흐르는 때 */ tears?: Spot };
 /** 몇 번째 자막의 어디쯤(0에서 1)인지 */
 export type Spot = [line: number, part: number];
 
@@ -61,7 +61,7 @@ export function readTalk(): Speech[] {
         const lines = rest.map((line) => line.trim()).filter(Boolean);
         const say = lines.filter((line) => !line.startsWith(">"));
         const captions = captionsOf(say);
-        const cues = (extras[id] ?? []).map(({ say: from, until }) => ({ from: spotOf(id, captions, from), until: until ? spotOf(id, captions, until) : undefined }));
+        const cues = (extras[id] ?? []).map(({ say: from, until, stops }) => ({ stops: stops?.map(([word]) => spotOf(id, captions, word)), from: spotOf(id, captions, from), until: until ? spotOf(id, captions, until) : undefined }));
         return { id, section, action, say, captions, cues, tears: tears[id] ? spotOf(id, captions, tears[id]) : undefined, take: takes[id], tips: lines.filter((line) => line.startsWith(">")).map((line) => line.replace(/^>\s*/, "")), seconds: secondsOf(say.join("")) + PAUSE };
       });
     });

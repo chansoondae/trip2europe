@@ -95,9 +95,9 @@ function curve(from: number, to: number) {
 }
 const over = [curve(0, TUNNEL), curve(TUNNEL + 1, rail.length - 1)];
 
-function Photos({ sights, small }: { sights: { sight: Sight; spot: Point }[]; small?: true }) {
-  return sights.map(({ sight: { name, day, image, focus }, spot }) => (
-    <a key={name} className="sight" href={`#day-${day}`} style={place(spot)} aria-label={`${name}, ${day}일차 일정 보기`}>
+function Photos({ sights, small }: { sights: { sight: Sight; spot: Point; seen?: boolean }[]; small?: true }) {
+  return sights.map(({ sight: { name, day, image, focus }, spot, seen }) => (
+    <a key={name} className="sight" data-seen={seen || undefined} href={`#day-${day}`} style={place(spot)} aria-label={`${name}, ${day}일차 일정 보기`}>
       <Image src={image} alt="" sizes={small ? "240px" : "280px"} style={{ objectPosition: focus }} />
       <span>
         <b>{name}</b>
@@ -147,7 +147,8 @@ export function Whole({ pick }: { pick?: (key: Key) => void }) {
   );
 }
 
-function Zoomed({ city }: { city: Key }) {
+/** 도시 하나를 확대한 지도. seen에 든 곳은 도드라져 보인다 */
+export function Zoomed({ city, seen = [] }: { city: Key; seen?: string[] }) {
   const { name, base, sights, waters } = CITIES[city];
   const { center, km } = views[city];
   const project = projector(center as Point, spanOf(km, center[0]));
@@ -168,7 +169,7 @@ function Zoomed({ city }: { city: Key }) {
         {sights.map(({ name, at }) => (
           <i key={name} className="dot" style={place(project(at))} />
         ))}
-        <Photos sights={sights.map((sight) => ({ sight, spot: sight.spot }))} />
+        <Photos sights={sights.map((sight) => ({ sight, spot: sight.spot, seen: seen.includes(sight.name) }))} />
       </div>
       <p>
         지도 OpenFreeMap © OpenMapTiles,{" "}

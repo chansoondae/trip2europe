@@ -66,6 +66,7 @@ export type Shot = {
 export type Screen = { wall: string } & (
   | { cover: "open" | "end" }
   | { chart: string[] | "all"; hot?: string[]; cam?: [x: number, y: number, zoom: number]; note?: string }
+  /** "# "로 시작하면 묶음 제목 */
   | { board: string[]; title: string; checked?: true }
   | { shot: Shot; points: string[] }
   | { pair: [Shot, Shot]; points: string[] }
@@ -161,7 +162,7 @@ export const screens: Record<string, Screen> = {
 
   "end-1": { wall: "", chart: "all", hot: ["a", "z"], note: "물려받고, 맞서고" },
   "end-2": { wall: "florence", title: "세 가지 질문", checked: true, board: ["빛은 금박에서, 조명에서, 햇빛에서, ==색 자체==에서", "사람은 무게를 얻고, 조각나고, ==물보라==만 남기고", "누구에게 배우고 맞섰는지, 이제 ==선을 따라가면== 보인다"] },
-  "end-3": { wall: "flanders", title: "두 도시, 여덟 개 미술관", checked: true, board: ["내셔널 갤러리", "테이트 브리튼", "코톨드 갤러리", "테이트 모던", "월리스 컬렉션", "루브르 박물관", "오르세미술관", "오랑주리미술관"] },
+  "end-3": { wall: "flanders", title: "런던·파리, 두 도시 여덟 개 미술관", checked: true, board: ["# 런던", "내셔널 갤러리", "테이트 브리튼", "코톨드 갤러리", "테이트 모던", "월리스 컬렉션", "# 파리", "루브르 박물관", "오르세미술관", "오랑주리미술관"] },
   "end-4": { wall: "contemporary", cover: "end" },
 };
 
@@ -182,7 +183,12 @@ export type Extra = {
   at: [x: number, y: number, w: number, h: number];
   from: "left" | "right" | "top" | "bottom";
   /** cut은 배경을 딴 물건, full은 화면을 가득 채우는 사진, round는 동그란 것 */
-  look?: "cut" | "full" | "round";
+  /** guide는 투어 페이지의 가이드 소개, voyage는 두 도시를 오가는 기차(Voyage.tsx) */
+  look?: "cut" | "full" | "round" | "guide" | "voyage";
+  /** 그림 대신 투어 페이지의 도시 지도를 화면 절반에 놓는다 */
+  map?: "london" | "paris";
+  /** 지도에서 도드라질 곳. 앞의 말이 나올 때 하나씩 커진다 */
+  stops?: [say: string, name: string][];
   /** 뒤의 그림을 어둡게 한다 */
   shade?: true;
 };
@@ -264,6 +270,25 @@ export const extras: Record<string, Extra[]> = {
     { say: "모네의 다리도", ...piece("lily"), title: "모네의 다리", at: threeOf(1), from: "bottom", shade: true },
     { say: "반 고흐의 방도", ...piece("ear"), title: "반 고흐의 방", at: threeOf(2), from: "right", shade: true },
   ],
+  "end-3": [
+    { say: "런던의 내셔널", until: "처음에 드린", map: "london", src: "/photos/londonparis-tour/map-london.jpg", width: 1, height: 1, title: "런던", at: [25.5, 50, 46, 90], from: "left", shade: true, stops: [["내셔널 갤러리", "내셔널 갤러리"], ["테이트 브리튼", "테이트 브리튼"], ["테이트 모던", "테이트 모던"], ["코톨드", "코톨드 갤러리"], ["월리스 컬렉션", "월리스 컬렉션"]] },
+    { say: "파리의 루브르", until: "처음에 드린", map: "paris", src: "/photos/londonparis-tour/map-paris.jpg", width: 1, height: 1, title: "파리", at: [74.5, 50, 46, 90], from: "right", shade: true, stops: [["루브르", "루브르 박물관"], ["오르세", "오르세미술관"], ["오랑주리", "오랑주리미술관"]] },
+    // 첫 말에서 실이 끊어지고, 다음 말부터 Voyage.tsx의 그림이 차례로 놓인다
+    { say: "한 도시만 가면", look: "voyage", src: "/talk/giotto-stigmata.jpg", width: 1, height: 1, at: whole, from: "bottom", stops: ["중간에 끊깁니다", "조토와 모나리자는", "모나리자는 파리에", "얀 반 에이크와", "해바라기는 런던에", "만종은 다시", "우는 여인과", "호크니는 런던에"].map((word) => [word, word]) },
+  ],
+  "end-4": [
+    { say: "모나리자의 입꼬리도", until: "언젠가 그 앞에", ...pic("mona-smile.jpg", 930, 700), title: "모나리자의 입꼬리", at: threeOf(0), from: "left", shade: true },
+    { say: "홀바인의 해골도", until: "언젠가 그 앞에", ...pic("holbein-skull.jpg", 666, 900), title: "홀바인의 해골", at: threeOf(1), from: "top", shade: true },
+    { say: "렘브란트의 물감도", until: "언젠가 그 앞에", ...pic("rembrandt-paint.jpg", 720, 600), title: "렘브란트의 물감", at: threeOf(2), from: "right", shade: true },
+    { say: "저와 함께라면", look: "guide", src: "/photos/londonparis-tour/guide-london-tottenham-stadium.jpg", width: 1, height: 1, at: whole, from: "bottom" },
+  ],
 };
+/** 마지막 가이드 소개에 함께 날아오는 사진 */
+export const guidePhotos = [
+  { src: "/photos/londonparis-tour/guide-london-tottenham-stadium.jpg", title: "토트넘 경기장에서" },
+  { src: "/photos/londonparis-tour/guide-london-abbey-road.jpg", title: "애비로드 바로 앞 거주" },
+  { src: "/photos/guide/guide-kbs-walk-the-world.jpg", title: "KBS 걸어서 세계속으로" },
+  { src: "/photos/guide/guide-ebs-jungfrau.jpg", title: "EBS 세계테마기행" },
+];
 /** 이 말이 나오면 화면에 눈물이 흐른다 */
 export const tears: Record<string, string> = { "rothko-1": "우는 분들이" };

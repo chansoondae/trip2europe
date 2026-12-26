@@ -6,12 +6,12 @@ import kbs from "@/public/photos/guide/guide-kbs-walk-the-world.jpg";
 import sbs from "@/public/photos/guide/guide-sbs-special.jpg";
 
 /** 가이드 소개. 내용과 사진은 차가운순대가 아트프렌즈 카페에 쓴 글(122819)에서 가져왔다. */
-const CAREER = [
+export const CAREER = [
   { label: "방송", items: ["2019년 SBS 스페셜 〈나도 돈 벌고 싶다〉", "2023년 EBS 세계테마기행 〈스위스〉", "2026년 KBS 걸어서 세계속으로 〈스위스〉"] },
   { label: "인솔", items: ["2015년~2017년 스위스 패키지여행 가이드", "2026년 해외 아트 투어 22회 인솔"] },
 ];
 
-const CAFES = [
+export const CAFES = [
   { name: "스위스프렌즈", members: "17만 명", href: "https://cafe.naver.com/swissfriends" },
   { name: "아트프렌즈", members: "4만 명", href: "https://cafe.naver.com/amateurmagician" },
 ];
