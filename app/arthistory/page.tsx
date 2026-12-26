@@ -4,6 +4,7 @@ import Link from "next/link";
 import type { CSSProperties } from "react";
 import Crop from "@/components/Crop";
 import HistoryLines, { type Edge, type Person } from "@/components/HistoryLines";
+import Lecture from "@/components/Lecture";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
 import { byId, chart, chartLines, eras, isArtist, museums, nodes, trunk, type Artist, type Museum, type Node, type Outside, type Relation, type Work } from "@/data/arthistory";
@@ -20,6 +21,19 @@ export const metadata: Metadata = {
   description,
   alternates: { canonical: "/arthistory" },
   openGraph: { type: "website", siteName: site.name, locale: "ko_KR", url: "/arthistory", title, description },
+};
+
+/** 구글이 읽는 영상 정보 */
+const video = {
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  name: "조토에서 호크니까지, 서양미술사 700년을 30분에",
+  description: "모나리자, 대사들, 그네, 만종, 해바라기, 우는 여인, 더 큰 첨벙까지, 런던과 파리의 미술관에서 만나는 그림으로 서양미술사 700년을 듣는 30분 강연입니다.",
+  thumbnailUrl: ["https://i.ytimg.com/vi/1b5hz6XGBSM/maxresdefault.jpg"],
+  uploadDate: "2026-12-26T03:51:01-08:00",
+  duration: "PT29M31S",
+  embedUrl: "https://www.youtube.com/embed/1b5hz6XGBSM",
+  publisher: { "@type": "Organization", name: site.name, url: site.url },
 };
 
 const artists = nodes.filter(isArtist);
@@ -394,6 +408,9 @@ export default function ArtHistoryPage() {
           </div>
           <Chart />
         </section>
+
+        <Lecture />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(video).replace(/</g, "\\u003c") }} />
 
         <HistoryLines edges={edges} people={people}>
           <nav className="tabs" aria-label="시대">
