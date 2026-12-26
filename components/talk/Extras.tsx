@@ -21,7 +21,7 @@ export function useReached(cue: Speech, line: number, pace: number, paused: bool
     if (read.current.key !== key) read.current = { key, part: 0 };
     if (paused) return;
     const start = Date.now();
-    const spots = [...cue.cues.flatMap(({ from, until, stops = [] }) => [from, until, ...stops]), cue.tears].filter((spot) => spot?.[0] === line) as Spot[];
+    const spots = [...cue.cues.flatMap(({ from, until, stops = [] }) => [from, until, ...stops]), cue.tears, ...cue.marks, ...cue.points].filter((spot) => spot?.[0] === line) as Spot[];
     const timers = spots.map(([, part]) => setTimeout(() => setBeat((now) => (now.key === key && now.part > part ? now : { key, part })), Math.max(0, (part - read.current.part) * pace * 1000 - EARLY)));
     return () => {
       timers.forEach(clearTimeout);
@@ -29,7 +29,7 @@ export function useReached(cue: Speech, line: number, pace: number, paused: bool
     };
   }, [cue, key, line, pace, paused]);
   const part = beat.key === key ? beat.part : -1;
-  return (spot?: Spot) => Boolean(spot) && (line > spot![0] || (line === spot![0] && part >= spot![1]));
+  return (spot?: Spot | null) => Boolean(spot) && (line > spot![0] || (line === spot![0] && part >= spot![1]));
 }
 
 /** 세로 화면에서는 그림 아래 설명 자리로 옮긴다 */
@@ -69,15 +69,28 @@ const GuideCard = () => (
   </div>
 );
 
+/** 음악 이야기를 할 때 그림 위로 떠오르는 음표 */
+const Notes = () => (
+  <div className="melody" aria-hidden="true">
+    {[6, 52, 27, 64, 15, 41, 58, 33, 9, 48].map((x, i) => (
+      <svg key={x} viewBox="0 0 40 40" style={{ left: `${x}%`, "--i": i, fill: ["#ffe14a", "#fff", "#7fd0ff"][i % 3] } as CSSProperties}>
+        <path d={i % 2 ? "M14 5l20-3v25a6 5 0 1 1-4-4.7V11l-12 2v18a6 5 0 1 1-4-4.7z" : "M18 3h4c1 7 10 7 9 17c-2-5-5-6-9-6v17a7 5.5 0 1 1-4-5z"} />
+      </svg>
+    ))}
+  </div>
+);
+
 /** 말하는 중간에 들어왔다 나가는 자료 그림들. 미리 받아 두려고 나오기 전에도 그려 둔다 */
 export default function Extras({ id, on, seen, phone, area }: { id: string; on: boolean[]; /** 지도마다 지금까지 말한 곳의 수 */ seen: number[]; phone: boolean; area: [number, number] }) {
   return extras[id].map((extra, i) => {
-    const { src, width, height, title, credit, from, map, stops = [], look = map ? "map" : "card" } = extra;
+    const { src, width, height, title, credit, from, map, ring, stops = [], look = map ? "map" : "card" } = extra;
     const [x, y, w, h] = place(extra, phone);
     return (
       <figure key={extra.say} className="extra" data-look={look} data-from={from} data-on={on[i] || undefined} aria-hidden={!on[i]} style={{ left: `${x}%`, top: `${y}%`, "--w": w, "--h": h, "--ratio": width / height, "--i": i } as CSSProperties}>
         {look === "guide" ? (
           <GuideCard />
+        ) : look === "notes" ? (
+          <Notes />
         ) : look === "voyage" ? (
           <Voyage seen={seen[i]} phone={phone} area={area} />
         ) : map ? (
@@ -88,6 +101,7 @@ export default function Extras({ id, on, seen, phone, area }: { id: string; on: 
         ) : (
         <div>
           <Image src={src} alt={title ?? ""} width={width} height={height} unoptimized loading="eager" />
+          {ring && <i className="ring" style={{ left: `${ring[0]}%`, marginTop: `${ring[1]}%`, width: `${ring[2]}%`, paddingTop: `${ring[3]}%` }} />}
           {title && (
             <figcaption>
               {title}

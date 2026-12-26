@@ -274,3 +274,8 @@ button:hover .face, [aria-pressed=true] .face { box-shadow: 0 0 0 4px var(--wall
 }
 @media (prefers-reduced-motion: reduce) { .lines path, .chart a { transition: none; } .arrived .face, .arrived > [data-face] { animation: none; } }
 @media print { .tabs, .now, .status { display: none; } }
+
+/* 문의 버튼 자리의 강연 버튼. 휴대폰에서도 글자를 남긴다 */
+.kakao.lecture { width: auto; padding: 0 22px 0 18px; border-radius: 28px; background: #10293a; color: #fff; }
+.kakao.lecture:hover { background: #1d4560; }
+.kakao.lecture svg { width: 20px; height: 20px; color: #ffe14a; }

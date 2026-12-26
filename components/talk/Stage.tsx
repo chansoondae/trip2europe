@@ -7,7 +7,7 @@ import Extras, { Tears, useReached } from "@/components/talk/Extras";
 import { chart, chartLines, eras, museums } from "@/data/arthistory";
 import { images } from "@/data/arthistory-images";
 import { arts, extras, screens, type Art, type Mark, type Motion, type Shot } from "@/data/talk";
-import type { Speech } from "@/lib/talk";
+import type { Speech, Spot } from "@/lib/talk";
 
 const wallOf = Object.fromEntries(eras.map((era) => [era.id, era]));
 const order = Object.keys(screens);
@@ -34,11 +34,13 @@ const Tick = () => (
   </svg>
 );
 
-function Points({ points }: { points: string[] }) {
+/** 기다리던 말이 나올 때까지 숨긴다. 자리는 비워 두어 글이 밀리지 않는다 */
+type Wait = (i: number) => "wait" | "now" | undefined;
+function Points({ points, wait }: { points: string[]; wait: Wait }) {
   return (
     <ul className="points">
       {points.map((point, i) => (
-        <li key={point} style={{ "--i": i } as CSSProperties}>
+        <li key={point} data-beat={wait(i)} style={{ "--i": i } as CSSProperties}>
           {point.startsWith("✓ ") && <Tick />}
           <span>
             <Text>{point.replace("✓ ", "")}</Text>
@@ -118,7 +120,7 @@ function marksOf(id: string, side?: 0 | 1): { mark: Mark; key: string; old: bool
   return [...before, ...(shot?.marks ?? []).map((mark, i) => ({ mark, key: `${id}-${i}`, old: false }))];
 }
 
-function Picture({ id, shot, side, area: [W, H] }: { id: string; shot: Shot; side?: 0 | 1; area: [number, number] }) {
+function Picture({ id, shot, side, wait, area: [W, H] }: { id: string; shot: Shot; side?: 0 | 1; wait: Wait; area: [number, number] }) {
   const art: Art = arts[shot.art];
   const [x, y, zoom] = shot.cam ?? [50, 50, 1];
   const fit = Math.min((W * 0.94) / art.width, (H * 0.92) / art.height);
@@ -135,7 +137,7 @@ function Picture({ id, shot, side, area: [W, H] }: { id: string; shot: Shot; sid
           {shot.motion && <Moving motion={shot.motion} />}
           <svg viewBox={`0 0 1000 ${tall.toFixed(1)}`} aria-hidden="true" className={art.red && "red"}>
             {marksOf(id, side).map(({ mark, key, old }, i) => (
-              <g key={key} className={old ? "old" : undefined} style={{ "--i": i } as CSSProperties}>
+              <g key={key} className={old ? "old" : undefined} data-beat={old ? undefined : wait(i)} style={{ "--i": i } as CSSProperties}>
                 {[pen * 2, pen].map((width, layer) => (
                   <path key={layer} pathLength={1} d={pathOf(mark, tall, pen)} strokeWidth={width} />
                 ))}
@@ -201,6 +203,8 @@ export default function Stage({ cue, line, pace, paused = false, caption }: { cu
   const [W, full] = useWindow();
   const phone = W < full;
   const H = caption ? full * (phone ? 0.8 : 0.84) : full;
+  const beat = (spots: (Spot | null)[]): Wait => (i) => (spots[i] ? (reached(spots[i]) ? "now" : "wait") : undefined);
+  const [marks, points] = [beat(cue.marks), beat(cue.points)];
   const screen = screens[id];
   const era = wallOf[screen.wall];
   const style = { "--wall": era?.wall ?? "#fff", "--ink": era?.ink ?? "#10293a" } as CSSProperties;
@@ -228,7 +232,7 @@ export default function Stage({ cue, line, pace, paused = false, caption }: { cu
             {screen.board.map((item, i) => item.startsWith("# ") ? (
               <li key={item} className="head" style={{ "--i": i } as CSSProperties}>{item.slice(2)}</li>
             ) : (
-              <li key={item} style={{ "--i": i } as CSSProperties}>
+              <li key={item} data-beat={points(i)} style={{ "--i": i } as CSSProperties}>
                 {screen.checked ? <Tick /> : <b>{i + 1}</b>}
                 <span>
                   <Text>{item}</Text>
@@ -240,10 +244,10 @@ export default function Stage({ cue, line, pace, paused = false, caption }: { cu
       )}
       {"shot" in screen && (
         <div className="single">
-          <Picture key={screen.shot.art} id={id} shot={screen.shot} area={phone ? [W, H * 0.6] : [W * 0.69, H]} />
+          <Picture key={screen.shot.art} id={id} shot={screen.shot} wait={marks} area={phone ? [W, H * 0.6] : [W * 0.69, H]} />
           <div className="side">
             <Label key={screen.shot.art} art={arts[screen.shot.art]} />
-            <Points key={id} points={screen.points} />
+            <Points key={id} points={screen.points} wait={points} />
           </div>
         </div>
       )}
@@ -251,11 +255,11 @@ export default function Stage({ cue, line, pace, paused = false, caption }: { cu
         <div className="pair">
           {screen.pair.map((shot, i) => (
             <div key={shot.art}>
-              <Picture id={id} shot={shot} side={i as 0 | 1} area={[W / 2, H * 0.72]} />
+              <Picture id={id} shot={shot} side={i as 0 | 1} wait={marks} area={[W / 2, H * 0.72]} />
               <Label art={arts[shot.art]} />
             </div>
           ))}
-          <Points key={id} points={screen.points} />
+          <Points key={id} points={screen.points} wait={points} />
         </div>
       )}
       <div className="shade" data-on={shade || undefined} />

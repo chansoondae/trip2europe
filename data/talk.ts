@@ -101,9 +101,9 @@ export const screens: Record<string, Screen> = {
   "raphael-2": { wall: "florence", shot: { art: "raphael", cam: [42, 44, 1.45], marks: [arrow([44, 25], [30, 34], [29, 44]), arrow([33, 48], [42, 40], [47, 29]), arrow([52, 62], [44, 60], [36, 53])] }, points: ["눈길이 ==빙글빙글== 돈다"] },
 
   "north-1": { wall: "", chart: ["a", "b", "c"], hot: ["c"], cam: [76, 11, 2.1], note: "남쪽은 자, 북쪽은 돋보기" },
-  "arnolfini-1": { wall: "flanders", shot: { art: "arnolfini", marks: [circle(51, 13, 14, 8), circle(47, 91, 11, 7)] }, points: ["기름에 갠 물감, ==유화==", "✓ 놋쇠의 반짝임", "✓ 강아지 털 한 올"] },
+  "arnolfini-1": { wall: "flanders", shot: { art: "arnolfini", marks: [circle(51, 13, 14, 8), circle(47, 91, 11, 7), circle(8, 48, 7, 8), circle(8, 92, 8, 6)] }, points: ["기름에 갠 물감, ==유화==", "✓ 놋쇠의 반짝임", "✓ 강아지 털 한 올"] },
   "arnolfini-2": { wall: "flanders", shot: { art: "arnolfini", cam: [50.5, 28.5, 5.2], marks: [circle(50.5, 30, 4.8, 3.6), line([42.5, 22.6], [54.5, 22.6])], slow: true }, points: ["문으로 들어오는 ==두 사람==", "“얀 반 에이크가 __여기 있었다__, 1434”"] },
-  "holbein-1": { wall: "flanders", shot: { art: "holbein", motion: "skull", marks: [check(43, 21), check(44, 59), check(57, 26), check(66, 56)] }, points: ["✓ 천구의", "✓ 지구의", "✓ 해시계", "✓ 악기"] },
+  "holbein-1": { wall: "flanders", shot: { art: "holbein", motion: "skull", marks: [check(43, 21), check(44, 59), check(57, 26), check(66, 56), circle(65, 56.5, 5, 3.5)] }, points: ["✓ 천구의", "✓ 지구의", "✓ 해시계", "✓ 악기"] },
   "holbein-2": { wall: "flanders", shot: { art: "holbein", cam: [48, 84, 1.7], motion: "skull", marks: [circle(47, 88, 29, 9), { kind: "question", at: [80, 79] }] }, points: ["발밑의 이 얼룩은 ==무엇일까요?=="] },
   "holbein-3": { wall: "flanders", shot: { art: "holbein", motion: "skull-open" }, points: ["옆에서 봐야 보이는 ==해골==", "__그림 옆에 직접__ 서야 보입니다"] },
 
@@ -113,7 +113,7 @@ export const screens: Record<string, Screen> = {
 
   "baroque-1": { wall: "", chart: ["a", "b", "c", "e", "f"], hot: ["f"], cam: [42, 20, 1.45], note: "1600년, 누군가 불을 껐습니다" },
   "emmaus-1": { wall: "baroque", shot: { art: "emmaus", motion: "beam" }, points: ["✓ 빛은 ==왼쪽 위==에서", "금박이 아니라 __조명__"] },
-  "emmaus-2": { wall: "baroque", shot: { art: "emmaus", marks: [arrow([32, 50], [27, 55], [21, 60]), arrow([84, 50], [91, 51], [99, 55]), arrow([80, 46], [75, 46], [71, 49])] }, points: ["팔이 ==화면 밖으로==", "우리는 식탁 __앞자리__에"] },
+  "emmaus-2": { wall: "baroque", shot: { art: "emmaus", marks: [arrow([32, 50], [27, 55], [21, 60]), arrow([84, 50], [91, 51], [99, 55]), arrow([80, 46], [75, 46], [71, 49]), circle(31, 17, 8, 13)] }, points: ["팔이 ==화면 밖으로==", "우리는 식탁 __앞자리__에"] },
   "emmaus-3": { wall: "baroque", shot: { art: "emmaus", cam: [61, 72, 2.5], motion: "basket", marks: [circle(62.5, 71.5, 9.5, 9.5)] }, points: ["==떨어지기 직전==의 바구니"] },
   "rembrandt-1": { wall: "baroque", shot: { art: "rembrandt", motion: "dawn" }, points: ["예순세 살, ==마지막 해=="] },
   "rembrandt-2": { wall: "baroque", shot: { art: "rembrandt", cam: [44, 27, 3], slow: true }, points: ["물감이 그대로 ==주름==이 되다", "이 앞에서 __1분__만"] },
@@ -182,13 +182,15 @@ export type Extra = {
   /** 가운데 놓을 곳과 가장 큰 폭, 높이. 화면 전체를 100으로 본다 */
   at: [x: number, y: number, w: number, h: number];
   from: "left" | "right" | "top" | "bottom";
-  /** cut은 배경을 딴 물건, full은 화면을 가득 채우는 사진, round는 동그란 것 */
+  /** cut은 배경을 딴 물건, full은 화면을 가득 채우는 사진, round는 동그란 것, lens는 그림 한 곳을 비춘 돋보기, notes는 떠오르는 음표 */
   /** guide는 투어 페이지의 가이드 소개, voyage는 두 도시를 오가는 기차(Voyage.tsx) */
-  look?: "cut" | "full" | "round" | "guide" | "voyage";
+  look?: "cut" | "full" | "round" | "lens" | "guide" | "voyage" | "notes";
   /** 그림 대신 투어 페이지의 도시 지도를 화면 절반에 놓는다 */
   map?: "london" | "paris";
   /** 지도에서 도드라질 곳. 앞의 말이 나올 때 하나씩 커진다 */
   stops?: [say: string, name: string][];
+  /** 돋보기 안에서 동그라미 칠 곳. 왼쪽, 위, 폭, 높이의 퍼센트 */
+  ring?: [x: number, y: number, w: number, h: number];
   /** 뒤의 그림을 어둡게 한다 */
   shade?: true;
 };
@@ -202,7 +204,49 @@ const room = (file: string) => ({ src: `/photos/londonparis-tour/${file}.jpg`, w
 const whole: Extra["at"] = [50, 50, 100, 100];
 const threeOf = (i: number): Extra["at"] => [18.5 + i * 31.5, 48, 28, 62];
 
+/** 큰 돋보기 자리. 오른쪽 아래로 뻗는 손잡이만큼 작다 */
+const glass: Extra["at"] = [84.5, 46, 21, 50];
+const lens = (file: string, title: string) => ({ ...pic(file, 600, 600), title, look: "lens" as const });
+const notes = { src: "/museum/tate-modern/kandinsky-cossacks.jpg", width: 1, height: 1, at: whole, from: "bottom" as const, look: "notes" as const };
+
+/**
+ * 말하는 순간에 나타날 표시와 설명 글. 화면의 marks, points(또는 board)와 같은 순서이고, null이면 처음부터 보인다.
+ * extras처럼 대본의 자막 한 장 안에 있는 말이어야 한다.
+ */
+export const beats: Record<string, { marks?: (string | null)[]; points?: (string | null)[] }> = {
+  "open-4": { points: ["첫째,", "둘째,", "셋째,"] },
+  "giotto-2": { marks: ["하늘이 파랗지", "얼굴이 스티커"], points: ["거룩한 세계", "부엌에서"] },
+  "raphael-2": { marks: ["어머니는 아기를", "아기는 어머니를", "요한은 아기를"] },
+  "arnolfini-1": { marks: ["놋쇠 샹들리에", "강아지 털", "창가의 오렌지", "벗어 놓은 나막신"], points: [null, "놋쇠 샹들리에", "강아지 털"] },
+  "holbein-1": { marks: ["천구의", "지구의", "해시계", "악기.", "악기 줄이"], points: ["천구의", "지구의", "해시계", "악기."] },
+  "emmaus-2": { marks: ["팔꿈치가", "한 손은 화면", "한 손은 어둠", "서 있는 식당 주인"], points: ["팔꿈치가", "우리를 식탁"] },
+  "swing-2": { marks: ["신발 찾으셨나요", "애인이 숨어서", "나이 든 남자는"], points: ["신발 찾으셨나요", "애인이 숨어서", "나이 든 남자는"] },
+  "horatii-1": { marks: ["아들들,", "아버지,", "여인들."], points: ["아치 셋", "아들들,"] },
+  "horatii-2": { marks: ["팔과 다리", "팔과 다리", "팔과 다리", "여인들은 곡선"], points: ["남자들은 직선", "여인들은 곡선", "선과 이성으로"] },
+  "liberty-2": { marks: ["프랑스 깃발의", "사람의 옷에도"], points: ["사람의 옷에도", "선보다 색"] },
+  "manet-2": { marks: ["저 멀리 오른쪽", "그 앞에 신사도", "초록 신발"], points: ["저 멀리 오른쪽", "바로 우리가", "초록 신발"] },
+  "ear-1": { marks: ["붕대를 감고", "오른쪽 벽을"], points: [null, "오른쪽 벽을"] },
+  "cezanne-1": { marks: ["왼쪽 접시는", "왼쪽 접시는", "왼쪽 접시는", "가운데 그릇은", "가운데 그릇은", "가운데 그릇은"], points: ["왼쪽 접시는", "원근법을"] },
+  "weeping-1": { marks: ["눈은 두 개", "눈은 두 개", "얼굴은 옆모습"], points: ["얼굴은 옆모습", "얼굴에 한"] },
+  "kandinsky-1": { marks: ["무지개가 있고", "기병 셋이", "기병 셋이", "기병 셋이"], points: ["무지개가 있고", "기병 셋이", "음악에는"] },
+  "warhol-1": { marks: ["왼쪽은 화려한", "오른쪽은 점점"], points: ["왼쪽은 화려한", "오른쪽은 점점"] },
+  "end-2": { points: ["금박에서", "무게를 얻고", "그건 이제"] },
+};
+
 export const extras: Record<string, Extra[]> = {
+  "giotto-4": [{ say: "새들에게 설교하는", ...lens("giotto-birds.jpg", "새들에게 설교하는 성 프란체스코"), at: glass, from: "bottom" }],
+  "arnolfini-1": [
+    { say: "창가의 오렌지", ...lens("arnolfini-orange.jpg", "창가의 오렌지"), at: upper, from: "top" },
+    { say: "벗어 놓은 나막신", ...lens("arnolfini-clogs.jpg", "벗어 놓은 나막신"), at: lower, from: "right" },
+  ],
+  "holbein-1": [{ say: "악기 줄이", ...lens("holbein-string.jpg", "끊어져 말려 올라간 줄"), ring: [4, 31, 36, 18], at: glass, from: "right" }],
+  "holbein-3": [{ say: "왼쪽 맨 위 커튼", ...pic("holbein-cross.jpg", 450, 1110), title: "커튼 뒤에 숨은 십자가", at: side, from: "left" }],
+  "emmaus-2": [{ say: "서 있는 식당 주인", ...lens("emmaus-host.jpg", "아무것도 모르는 식당 주인"), at: glass, from: "right" }],
+  "cezanne-1": [
+    { say: "정말 그렇게", ...room("paris-modern-art-museum-matisse"), title: "마티스의 춤", at: upper, from: "top" },
+    { say: "피카소가 모두", src: "/museum/tate-modern/picasso-the-three-dancers.jpg", width: 714, height: 1088, title: "피카소의 세 무용수", at: lower, from: "right" },
+  ],
+  "kandinsky-1": [{ say: "음악에는", until: "정답을 찾으려고", ...notes }, { say: "노래를 들을 때", ...notes }],
   "piero-2": [{ say: "자와 실과 계산으로", ...pic("durer-lute.jpg", 1230, 850), title: "실을 당겨 원근법을 재는 화가, 뒤러 1525년", at: side, from: "top" }],
   "mona-1": [{ say: "앞에는 늘 사람이", until: "딱 두 군데만", ...room("louvre-mona-lisa"), title: "루브르의 모나리자 앞", at: whole, from: "bottom", look: "full" }],
   "mona-2": [{ say: "사람 몸을 직접", ...pic("leonardo-skull.jpg", 737, 900), title: "다빈치가 해부하고 그린 머리뼈", at: side, from: "right" }],

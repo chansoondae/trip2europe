@@ -13,10 +13,12 @@
 .stage p, .stage h1, .stage h2 { margin: 0; }
 .remote { position: absolute; right: 16px; bottom: 16px; z-index: 4; display: flex; gap: 14px; align-items: center; width: max-content; max-width: calc(100% - 32px); color: #fff; font-size: 15px; opacity: 0; transition: opacity .3s; }
 [data-awake] .remote, .remote:focus-within { opacity: 1; }
-.remote[data-open] { padding: 8px 8px 8px 16px; border-radius: 40px; background: #111; }
-.remote button { min-height: 36px; padding: 0 12px; border: 0; border-radius: 18px; background: #333; color: #fff; font: inherit; cursor: pointer; }
+.remote[data-open] { flex-wrap: wrap; justify-content: center; padding: 8px 8px 8px 16px; border-radius: 40px; background: #111; }
+.remote button { min-height: 36px; padding: 0 12px; border: 0; border-radius: 18px; background: #333; color: #fff; font: inherit; white-space: nowrap; cursor: pointer; }
+.remote a { display: flex; align-items: center; min-height: 36px; padding: 0 12px; border-radius: 18px; background: #333; color: #fff; text-decoration: none; white-space: nowrap; }
 .remote button:disabled { opacity: .4; }
 .remote button[aria-pressed=true], .podium button[aria-pressed=true] { background: #fff; color: #111; }
+@media (max-width: 1140px) { .remote[data-open] { gap: 8px; } .remote[data-open] a, .remote[data-open] > button:not(.gear), .remote .speeds button { padding: 0 9px; font-size: 14px; } }
 .remote .count { min-width: 4em; text-align: center; font-variant-numeric: tabular-nums; }
 .remote .gear, .remote .play { display: grid; width: 56px; height: 56px; padding: 0; place-items: center; border-radius: 50%; }
 .remote .play { background: #ffe14a; color: #111; }
@@ -29,7 +31,7 @@
 .remote .deck button, .podium .deck button { display: grid; width: 48px; min-width: 0; height: 48px; min-height: 0; padding: 0; place-items: center; border: 0; border-radius: 50%; background: #333; color: #fff; }
 .remote .deck .play, .podium .deck .play { width: 64px; height: 64px; background: #ffe14a; color: #111; }
 .deck svg { width: 46%; fill: currentColor; }
-.remote button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.remote button:focus-visible, .remote a:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 .remote .speeds { overflow: hidden; border-radius: 18px; }
 .remote .speeds button { border-radius: 0; }
 .speeds { display: inline-flex; }
@@ -149,6 +151,25 @@
 .extra[data-look=full][data-on] img { animation: near 16s both ease-out; }
 @keyframes near { from { transform: scale(1.1); } }
 .extra[data-look=full] figcaption { position: absolute; left: 3cqw; bottom: 4cqh; padding: .5em .9em; background: #fff; font-size: 1.15em; text-align: left; }
+/* 그림 한 곳을 비춘 돋보기. 여백의 %는 폭을 따르므로 손잡이가 늘 렌즈 끝에 붙는다 */
+.extra[data-look=lens] > div { position: relative; padding: 0; background: none; box-shadow: none; animation-name: hang; }
+.extra[data-look=lens] img { position: relative; border: .7cqw solid #10293a; border-radius: 50%; box-shadow: 0 0 0 .25cqw #ffe14a, 0 .8cqw 2.6cqw rgb(0 0 0 / .5); }
+.extra[data-look=lens] > div::before { content: ""; position: absolute; left: 82%; top: 0; width: 9%; height: 34cqmin; max-height: 32%; margin-top: 82%; border-radius: 1cqw; background: #10293a; box-shadow: 0 0 0 .25cqw #ffe14a; transform: rotate(-42deg); transform-origin: 50% 0; }
+.extra[data-look=lens] figcaption { padding: .7em 26% 0 0; color: var(--ink); }
+.extra .ring { position: absolute; top: 0; border: .35cqw solid #ffe14a; border-radius: 50%; }
+/* 음악 이야기를 할 때 떠오르는 음표 */
+.extra[data-look=notes] { width: 100cqw; height: 100cqh; transform: translate(-50%, -50%); transition: opacity .6s; }
+.extra .melody { position: relative; height: 100%; padding: 0; overflow: hidden; background: none; box-shadow: none; animation: none; }
+.melody svg { position: absolute; bottom: -14cqmin; width: 11cqmin; overflow: visible; stroke: #111; stroke-width: 1.6; stroke-linejoin: round; paint-order: stroke; }
+.extra[data-on] .melody svg { animation: melody 5s calc(var(--i) * .45s) infinite linear both; }
+@keyframes melody { from { transform: translate(0, 0) rotate(-14deg); } 25% { transform: translate(3cqw, -30cqh) rotate(12deg); } 50% { transform: translate(-1cqw, -60cqh) rotate(-12deg); } 75% { transform: translate(3cqw, -90cqh) rotate(12deg); } to { transform: translate(0, -125cqh) rotate(-10deg); } }
+/* 말하는 순간에 나타나는 표시와 글. 차례를 기다리는 시간 없이 바로 나온다 */
+.stage [data-beat=wait] { visibility: hidden; }
+.stage [data-beat=wait], .stage [data-beat=wait] * { animation: none; }
+.points li[data-beat=now], .board li[data-beat=now] { animation-delay: 0s; }
+.stage [data-beat=now] :is(mark, u) { animation-delay: .5s; }
+[data-beat=now] .tick path, .canvas [data-beat=now] path { animation-delay: .1s; }
+.canvas [data-beat=now] .head { animation-delay: .9s; }
 /* 양쪽에서 들어오는 도시 지도 카드. 말하는 미술관이 순서대로 하나씩 커진다 */
 .extra[data-look=map] { width: calc(var(--w) * 1cqw); height: calc(var(--h) * 1cqh); }
 .extra[data-look=map] > div { position: relative; height: 100%; }
@@ -293,7 +314,7 @@
   .talk[data-caption] .remote { bottom: calc(20% + 8px); }
   .caption { top: 80%; font-size: 4.6vw; }
   .remote { right: 8px; max-width: calc(100% - 16px); }
-  .remote[data-open] { flex-wrap: wrap; justify-content: center; gap: 8px 12px; padding: 12px; border-radius: 28px; }
+  .remote[data-open] { gap: 8px 12px; padding: 12px; border-radius: 28px; }
   .stage { font-size: 4.4cqw; }
   .single { flex-direction: column; }
   /* 지도는 위아래로 */

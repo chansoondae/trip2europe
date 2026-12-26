@@ -16,7 +16,7 @@ const why = (error: Error) =>
 
 /** 화면 하나씩 녹음한다. 멈추거나 다음 화면으로 넘어가면 저절로 저장된다 */
 export default function Recorder({ speech }: { speech: Speech[] }) {
-  const { now: index, takes } = useTalk();
+  const { now: index, takes } = useTalk(speech);
   const cue = speech[index];
   const take = takeOf(cue, takes);
   const [mic, setMic] = useState(() => ({ id: localStorage.getItem("talk-mic") ?? "" }));

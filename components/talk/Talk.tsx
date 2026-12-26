@@ -13,6 +13,13 @@ const back = ["ArrowLeft", "PageUp", "Backspace"];
 const openNotes = () => window.open("/arthistory/talk/notes", "art-history-notes", "width=1200,height=820");
 const fullScreen = () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen());
 
+/** 우리 사이트에서 들어왔으면 보던 자리로 돌아가고, 아니면 링크대로 미술사 페이지로 간다 */
+const leave = (event: MouseEvent) => {
+  if (event.metaKey || event.ctrlKey || event.shiftKey || history.length < 2 || !document.referrer.startsWith(`${location.origin}/`)) return;
+  event.preventDefault();
+  history.back();
+};
+
 /** 마우스로 누른 버튼에 초점이 남으면 스페이스가 다음 화면 대신 그 버튼을 다시 누른다 */
 const letGo = (event: MouseEvent) => {
   // 버튼만 놓는다. 펼친 목록에서 초점을 빼면 목록이 닫힌다
@@ -22,7 +29,8 @@ const letGo = (event: MouseEvent) => {
 /** 자막도 소리도 꺼 두었을 때는 자료 그림이 남아 있으면 그것부터 꺼내고, 없으면 다음 화면으로 간다 */
 function goForward(speech: Speech[]) {
   const { now: index, line, caption, voice } = now();
-  const lines = caption || voice ? [] : [...speech[index].cues.map(({ from }) => from[0]), speech[index].tears?.[0] ?? 0].filter((at) => at > line);
+  const { cues, tears, marks, points } = speech[index];
+  const lines = caption || voice ? [] : [...cues.map(({ from }) => from), tears, ...marks, ...points].map((spot) => spot?.[0] ?? 0).filter((at) => at > line);
   if (lines.length) change({ line: Math.min(...lines) });
   else show(index + 1);
 }
@@ -33,7 +41,7 @@ function useKeys(speech: Speech[]) {
     const press = (event: KeyboardEvent) => {
       if (event.metaKey || event.ctrlKey || event.altKey) return;
       // 버튼이나 목록을 쓰는 중이면 그 동작을 가로채지 않는다
-      if ((event.target as Element).closest("select") || ((event.key === " " || event.key === "Enter") && (event.target as Element).closest("button"))) return;
+      if ((event.target as Element).closest("select") || ((event.key === " " || event.key === "Enter") && (event.target as Element).closest("button, a"))) return;
       if (event.key === " " && (now().caption || now().voice)) togglePause();
       else if (forward.includes(event.key)) goForward(speech);
       else if (back.includes(event.key)) show(now().now - 1);
@@ -211,7 +219,7 @@ function Switches({ caption, voice, speed }: State) {
 
 /** 관객이 보는 화면 */
 export function Talk({ speech }: { speech: Speech[] }) {
-  const talk = useTalk();
+  const talk = useTalk(speech);
   const { now: index, caption, line, voice, speed, paused } = talk;
   const captions = speech[index].captions;
   const [awake, setAwake] = useState(false);
@@ -286,6 +294,9 @@ export function Talk({ speech }: { speech: Speech[] }) {
             <span className="count">{index + 1} / {ids.length}</span>
             <Switches {...talk} />
             <button onClick={fullScreen} title="F">전체 화면</button>
+            {index > 0 && <button onClick={() => show(0)} title="Home">처음부터</button>}
+            {/* 강연 화면의 스타일이 돌아간 페이지와 섞이지 않게 새로 연다 */}
+            <a href="/arthistory" onClick={leave}>종료</a>
           </>
         ) : (
           stopped && <PlayButton stopped onPlay={play} />
@@ -302,7 +313,7 @@ const clock = (seconds: number) => `${Math.floor(seconds / 60)}:${String(Math.fl
 
 /** 발표자가 보는 화면. 대본과 시계, 지금 화면과 다음 화면 */
 export function Notes({ speech }: { speech: Speech[] }) {
-  const talk = useTalk();
+  const talk = useTalk(speech);
   const { now: index, caption, voice, line } = talk;
   const [clockOn, setClockOn] = useState(false);
   const [spent, setSpent] = useState(0);

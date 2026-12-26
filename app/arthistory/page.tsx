@@ -447,7 +447,17 @@ export default function ArtHistoryPage() {
         <ByMuseum />
         <Credits />
       </main>
-      <SiteFooter />
+      <SiteFooter
+        action={
+          // 강연 화면의 스타일이 이 페이지와 섞이지 않게 새로 연다
+          <a className="kakao lecture" href="/arthistory/talk">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+              <path fill="currentColor" d="M6 3.5v17L21 12z" />
+            </svg>
+            30분 강연 보기
+          </a>
+        }
+      />
     </>
   );
 }

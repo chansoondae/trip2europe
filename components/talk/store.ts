@@ -10,6 +10,16 @@ const first: State = { now: 0, line: 0, caption: false, voice: false, speed: 1, 
 type Settings = Pick<State, "caption" | "voice" | "speed">;
 const usual: Settings = { caption: true, voice: true, speed: 1 };
 const saved = (): Settings => ({ ...usual, ...JSON.parse(localStorage.getItem("talk-settings") ?? "{}") });
+/** 보던 곳은 48시간 동안 이 브라우저에 남긴다. 마지막 화면까지 봤으면 처음부터 */
+const KEEP = 48 * 60 * 60 * 1000;
+function lastPlace(): Pick<State, "now" | "line"> {
+  const { id, line = 0, at = 0 } = JSON.parse(localStorage.getItem("talk-place") ?? "{}") as { id?: string; line?: number; at?: number };
+  const kept = Date.now() - at < KEEP ? ids.indexOf(id ?? "") : -1;
+  // 새로고침했거나 특정 화면 주소로 열었으면 주소가 먼저다
+  const asked = ids.indexOf(location.hash.slice(1));
+  if (asked >= 0) return { now: asked, line: asked === kept ? line : 0 };
+  return kept < 0 || kept === ids.length - 1 ? { now: 0, line: 0 } : { now: kept, line };
+}
 const listeners = new Set<() => void>();
 let channel: BroadcastChannel | undefined;
 let state = first;
@@ -18,6 +28,7 @@ export const now = () => state;
 export function change(next: Partial<State>, tell = true) {
   state = { ...state, ...next };
   history.replaceState(null, "", `#${ids[state.now]}`);
+  localStorage.setItem("talk-place", JSON.stringify({ id: ids[state.now], line: state.line, at: Date.now() }));
   // 바뀐 것만 보낸다. 방금 연 창의 빈 값이 다른 창의 녹음 기록을 덮지 않는다
   if (tell) channel?.postMessage(next);
   listeners.forEach((run) => run());
@@ -32,13 +43,12 @@ export const toggleCaption = () => set({ caption: !state.caption });
 export const togglePause = () => change({ paused: !state.paused });
 export const toggleVoice = () => set({ voice: !state.voice });
 
-/** 발표 화면과 발표자 화면은 같은 브라우저 안에서 서로 상태를 알린다. 새로고침하면 주소의 번호로 돌아온다 */
+/** 발표 화면과 발표자 화면은 같은 브라우저 안에서 서로 상태를 알린다. 새로 열면 보던 곳에서 시작한다 */
 function subscribe(run: () => void) {
   if (!listeners.size) {
     channel = new BroadcastChannel("art-history-talk");
     channel.onmessage = ({ data }) => (data === "where" ? channel?.postMessage(state) : change(data, false));
-    const start = ids.indexOf(location.hash.slice(1));
-    state = { ...first, now: Math.max(0, start), ...saved() };
+    state = { ...first, ...lastPlace(), ...saved() };
     channel.postMessage("where");
   }
   listeners.add(run);
@@ -47,7 +57,11 @@ function subscribe(run: () => void) {
     if (!listeners.size) channel?.close();
   };
 }
-export const useTalk = () => useSyncExternalStore(subscribe, () => state, () => first);
+export function useTalk(speech: Speech[]): State {
+  const talk = useSyncExternalStore(subscribe, () => state, () => first);
+  // 저장해 둔 뒤에 대본이 짧아졌으면 마지막 문장으로
+  return { ...talk, line: Math.min(talk.line, speech[talk.now].captions.length - 1) };
+}
 
 /** 이 화면의 녹음. 대본이 바뀌어 말이 달라졌으면 old */
 export function takeOf(cue: Speech, takes: State["takes"]): (Take & { old: boolean }) | undefined {
