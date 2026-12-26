@@ -11,8 +11,8 @@ import { faces, images } from "@/data/arthistory-images";
 import { site } from "@/lib/site";
 import "./history.css";
 
-const title = "조토에서 호크니까지, 한눈에 보는 서양미술사 700년";
-const description = "루브르의 조토에서 테이트 브리튼의 호크니까지. 런던·파리 미술관에서 만나는 거장과 명화를 시대순으로 걸고, 누가 누구에게 영향을 받았는지 선으로 이었습니다.";
+const title = "🇬🇧 런던 🇫🇷 파리 아트 투어, 가야 하는 이유 한눈에 보기";
+const description = "미술에 막 관심이 생겼다면 여기서 시작하세요. 모나리자, 해바라기, 수련까지 런던·파리 미술관에서 만나는 명화로 조토에서 호크니까지 서양미술사 700년을 한눈에 봅니다. 사조를 누르면 그 시대 작품으로 바로 갑니다.";
 
 export const metadata: Metadata = {
   title,
