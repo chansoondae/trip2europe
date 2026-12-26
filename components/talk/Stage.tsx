@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { Fragment, useSyncExternalStore, type CSSProperties, type ReactNode } from "react";
 import Crop from "@/components/Crop";
+import Opening, { ArtWall } from "@/components/talk/Opening";
 import Extras, { Tears, useReached } from "@/components/talk/Extras";
 import { chart, chartLines, eras, museums } from "@/data/arthistory";
 import { images } from "@/data/arthistory-images";
@@ -11,6 +12,8 @@ import type { Speech, Spot } from "@/lib/talk";
 
 const wallOf = Object.fromEntries(eras.map((era) => [era.id, era]));
 const order = Object.keys(screens);
+/** 계보도에 걸린 그림 가운데 파리에 있는 것. 나머지는 런던에 있다 */
+const inParis = ["a", "b", "h", "i", "j"];
 const px = (value: number) => `${value.toFixed(1)}px`;
 
 const onResize = (run: () => void) => {
@@ -167,7 +170,7 @@ function Label({ art }: { art: Art }) {
   );
 }
 
-function Map({ on, hot: fixed = [], cam = [50, 50, 1], note, trail = [], wait, area: [W, H] }: { on: string[] | "all"; hot?: string[]; cam?: [number, number, number]; note?: string; trail?: string[]; wait: Wait; area: [number, number] }) {
+function Map({ on, hot: fixed = [], cam = [50, 50, 1], note, trail = [], step = 0, wait, area: [W, H] }: { /** 계보도를 덮은 장면이 어디까지 왔는지 */ step?: number; on: string[] | "all"; hot?: string[]; cam?: [number, number, number]; note?: string; trail?: string[]; wait: Wait; area: [number, number] }) {
   const at = Object.fromEntries(chart.map((stop) => [stop.id, stop]));
   // 지금까지 내려온 구간 수. 지나온 사조는 켜진 채로 남는다
   const legs = trail.slice(1).filter((_, i) => wait(i + 2) === "now").length;
@@ -177,7 +180,7 @@ function Map({ on, hot: fixed = [], cam = [50, 50, 1], note, trail = [], wait, a
   const [x, y, zoom] = cam;
   const shift = (center: number) => Math.min(0, Math.max(100 - 100 * zoom, 50 - center * zoom));
   return (
-    <div className="tree">
+    <div className="tree" data-hop={step > 6 || undefined}>
       <div className="ground" style={{ transform: `translate(${shift(x)}%, ${shift(y)}%) scale(${zoom})` }}>
         <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
           {chartLines.map(([from, to, against], i) => (
@@ -199,6 +202,7 @@ function Map({ on, hot: fixed = [], cam = [50, 50, 1], note, trail = [], wait, a
               <b>{label}</b>
               {year}
             </span>
+            {image && step > (inParis.includes(id) ? 8 : 7) && <em data-city={inParis.includes(id) ? "파리" : "런던"}>{inParis.includes(id) ? "파리" : "런던"}</em>}
           </div>
         ))}
       </div>
@@ -218,6 +222,7 @@ export default function Stage({ cue, line, pace, paused = false, caption }: { cu
   const beat = (spots: (Spot | null)[]): Wait => (i) => (spots[i] ? (reached(spots[i]) ? "now" : "wait") : undefined);
   const [marks, points] = [beat(cue.marks), beat(cue.points)];
   const screen = screens[id];
+  const step = cue.marks.filter((_, i) => marks(i) === "now").length;
   const era = wallOf[screen.wall];
   const style = { "--wall": era?.wall ?? "#fff", "--ink": era?.ink ?? "#10293a" } as CSSProperties;
   // 자료 그림이 설명 자리에 들어오면 설명 글이 비켜나고, 가운데 들어오면 뒤가 어두워진다
@@ -226,17 +231,26 @@ export default function Stage({ cue, line, pace, paused = false, caption }: { cu
   return (
     <div className="stage" data-wall={screen.wall} data-busy={shown.some(({ at }) => at[0] === 84.5) || undefined} style={style}>
       {"cover" in screen && (
-        <div className="cover" key={screen.cover}>
+        <div className="cover" key={screen.cover} data-cover={screen.cover}>
+          {screen.cover === "open" && <ArtWall bitten={Math.max(0, step - 2)} area={phone ? [W, H * 0.54] : [W * 0.55, H]} />}
           <h1>
             조토<small>에서</small>
             <br />
             호크니<small>까지</small>
           </h1>
-          <p>{screen.cover === "open" ? "30분에 보는 서양미술사 700년" : "고맙습니다. 그림 앞에서 만나요."}</p>
+          {screen.cover === "open" ? (
+            <p>
+              <mark data-on={step > 0 || undefined}>30분</mark>에 보는 서양미술사 <mark data-on={step > 1 || undefined}>700년</mark>
+            </p>
+          ) : (
+            <p>고맙습니다. 그림 앞에서 만나요.</p>
+          )}
           <p className="brand">아트프렌즈 런던·파리 아트 투어</p>
         </div>
       )}
-      {"chart" in screen && <Map on={screen.chart} hot={screen.hot} cam={screen.cam} note={screen.note} trail={screen.trail} wait={marks} area={[W, H]} />}
+      {/* 장면에 덮여 있는 동안 그려 두고, 걷힐 때 새로 그려 네모가 하나씩 나타나게 한다 */}
+      {"chart" in screen && <Map key={screen.opening && step < 6 ? "under" : "tree"} step={screen.opening ? step : 0} on={screen.chart} hot={screen.hot} cam={screen.cam} note={screen.note} trail={screen.trail} wait={marks} area={[W, H]} />}
+      {"chart" in screen && screen.opening && <Opening step={step} />}
       {"board" in screen && (
         <div className="board" key={id} data-many={screen.board.length > 4 || undefined}>
           <h2>{screen.title}</h2>

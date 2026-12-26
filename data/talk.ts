@@ -65,7 +65,7 @@ export type Shot = {
 /** ==형광펜==, __밑줄__, 앞에 "✓ "를 붙이면 체크 표시 */
 export type Screen = { wall: string } & (
   | { cover: "open" | "end" }
-  | { chart: string[] | "all"; hot?: string[]; cam?: [x: number, y: number, zoom: number]; note?: string; /** 말에 맞춰 선이 따라 내려갈 사조. beats의 marks는 처음, 끝, 그다음부터 한 구간씩이다 */ trail?: string[] }
+  | { chart: string[] | "all"; hot?: string[]; cam?: [x: number, y: number, zoom: number]; note?: string; /** 말에 맞춰 선이 따라 내려갈 사조. beats의 marks는 처음, 끝, 그다음부터 한 구간씩이다 */ trail?: string[]; /** 계보도를 덮는 장면들(Opening.tsx)로 시작한다 */ opening?: true }
   /** "# "로 시작하면 묶음 제목 */
   | { board: string[]; title: string; checked?: true }
   | { shot: Shot; points: string[] }
@@ -82,7 +82,7 @@ const eye = (x: number, y: number): Mark => ({ kind: "eye", at: [x, y] });
 
 export const screens: Record<string, Screen> = {
   "open-1": { wall: "gothic", cover: "open" },
-  "open-2": { wall: "", chart: "all" },
+  "open-2": { wall: "", chart: "all", opening: true },
   "open-3": { wall: "", chart: "all", trail: ["a", "b", "f", "i", "k", "l", "n", "z"] },
   "open-4": { wall: "florence", title: "세 가지 질문", board: ["빛은 ==어디서== 올까?", "저 사람은 ==진짜 거기== 있는 것 같은가?", "누구에게 ==배우고==, 누구에게 ==맞섰을까==?"] },
 
@@ -214,6 +214,10 @@ const notes = { src: "/museum/tate-modern/kandinsky-cossacks.jpg", width: 1, hei
  * extras처럼 대본의 자막 한 장 안에 있는 말이어야 한다.
  */
 export const beats: Record<string, { marks?: (string | null)[]; points?: (string | null)[] }> = {
+  // 30분, 700년에 형광펜을 긋고, 뒤의 셋에서 한 입씩 베어 문다
+  "open-1": { marks: ["30분 동안", "700년을", "통째로", "씹어먹어", "보겠습니다"] },
+  // Opening.tsx의 장면 순서. "왜?" 뒤에 쉬는 만큼 "그 정도야"는 다음 말의 자리에, 계보도는 그다음 자리에 맞췄다
+  "open-2": { marks: ["런던이랑", "파리, 유명한", "미술관만", "왜?", "그 답이", "화면에", "이 네모", "런던 아니면", "파리에 있습니다", "미술을 오래", "이 일정표를", "미쳤다고", "반대로", "갸웃하셨고요", "오늘은 그"] },
   "open-3": { marks: ["맨 위가", "맨 아래가", "금빛 하늘", "하늘에서 출발", "출발해서", "푸른 수영장", "수영장에", "도착하는", "여행이에요"] },
   "open-4": { points: ["첫째,", "둘째,", "셋째,"] },
   "giotto-2": { marks: ["하늘이 파랗지", "얼굴이 스티커"], points: ["거룩한 세계", "부엌에서"] },
