@@ -1,0 +1,29 @@
+/* 인스타그램 릴스 화면. 1080×1920으로 그리고, --u가 그때의 1픽셀이다 */
+.reel-room { position: fixed; inset: 0; display: grid; place-items: center; background: #000; }
+.reel { position: relative; width: min(100vw, 100dvh * 9 / 16); aspect-ratio: 9 / 16; container-type: size; overflow: hidden; background: #111; user-select: none; cursor: pointer; }
+.reel > * { --u: calc(100cqw / 1080); }
+.reel section { position: absolute; inset: 0; overflow: hidden; background: var(--wall); color: var(--ink); }
+.reel .art { position: absolute; left: 0; width: 100%; overflow: hidden; }
+.reel .art > div { position: absolute; }
+.reel .art > div > img { display: block; width: 100%; height: 100%; max-width: none; }
+.reel svg.pen { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: none; stroke-linecap: round; }
+.reel .piece, .reel .skull { position: absolute; }
+.reel .piece img, .reel .skull img { display: block; width: 100%; height: 100%; max-width: none; }
+.reel .skull { box-shadow: 0 calc(20 * var(--u)) calc(80 * var(--u)) #000; }
+/* 위 220, 아래 320, 오른쪽 120은 인스타그램 버튼과 글에 가려지는 곳이라 글을 두지 않는다 */
+.reel h2 { position: absolute; left: calc(60 * var(--u)); display: grid; justify-items: start; margin: 0; font-family: var(--display), serif; font-size: calc(118 * var(--u)); font-weight: 600; letter-spacing: -.045em; line-height: 1.12; white-space: nowrap; transform-origin: 0 50%; }
+.reel h2 span { padding: 0 .16em .1em .12em; background: #ffe14a; color: #111; }
+.reel .chip { position: absolute; left: calc(60 * var(--u)); top: calc(1318 * var(--u)); margin: 0; padding: calc(8 * var(--u)) calc(20 * var(--u)) calc(11 * var(--u)); background: #10293a; color: #fff; font-size: calc(33 * var(--u)); font-weight: 600; }
+.reel .line { position: absolute; left: calc(60 * var(--u)); right: calc(140 * var(--u)); top: calc(1424 * var(--u)); margin: 0; font-size: calc(62 * var(--u)); font-weight: 600; letter-spacing: -.03em; line-height: 1.28; text-wrap: balance; word-break: keep-all; }
+.reel .tiles { position: absolute; inset: calc(-80 * var(--u)); display: grid; grid-template-columns: repeat(3, 1fr); gap: calc(16 * var(--u)); }
+.reel .tiles img { display: block; width: 100%; height: calc(480 * var(--u)); object-fit: cover; }
+.reel .end { position: absolute; inset: calc(720 * var(--u)) 0 0; padding: calc(70 * var(--u)) calc(60 * var(--u)); background: #d09b2c; color: #111; }
+.reel .end h2 { position: static; font-size: calc(138 * var(--u)); }
+.reel .end p { width: fit-content; margin: calc(34 * var(--u)) 0 0; font-size: calc(50 * var(--u)); font-weight: 600; }
+.reel .end p + p { margin-top: calc(26 * var(--u)); padding: calc(12 * var(--u)) calc(30 * var(--u)) calc(16 * var(--u)); background: #10293a; color: #fff; font-size: calc(58 * var(--u)); }
+.reel button { position: absolute; inset: 0; display: grid; width: 100%; place-items: center; border: 0; background: none; cursor: pointer; }
+.reel button svg { width: 22%; padding: 5%; border-radius: 50%; background: #ffe14a; }
+.reel .chat { position: absolute; display: flex; gap: calc(16 * var(--u)); align-items: center; width: max-content; max-width: calc(860 * var(--u)); padding: calc(12 * var(--u)) calc(28 * var(--u)) calc(14 * var(--u)) calc(14 * var(--u)); border-radius: calc(20 * var(--u)); background: rgb(17 17 17 / .86); color: #fff; }
+.reel .chat i { display: grid; flex: none; width: calc(72 * var(--u)); height: calc(72 * var(--u)); place-items: center; border-radius: 50%; font-size: calc(34 * var(--u)); font-style: normal; font-weight: 600; }
+.reel .chat p { margin: 0; font-size: calc(40 * var(--u)); font-weight: 600; line-height: 1.25; letter-spacing: -.02em; word-break: keep-all; }
+.reel .chat small { display: block; font-size: calc(25 * var(--u)); font-weight: 400; opacity: .75; }
