@@ -1,0 +1,704 @@
+[
+ {
+  "id": "giotto-stigmata",
+  "kind": "works",
+  "page": "https://commons.wikimedia.org/wiki/File:Giotto_-_Saint_Francis_Receiving_the_Stigmata.jpg",
+  "license": "Public domain"
+ },
+ {
+  "id": "millais-ophelia",
+  "kind": "works",
+  "page": "https://commons.wikimedia.org/wiki/File:John_Everett_Millais_-_Ophelia_-_Google_Art_Project.jpg",
+  "license": "Public domain"
+ },
+ {
+  "id": "manet-bar",
+  "kind": "works",
+  "page": "https://commons.wikimedia.org/wiki/File:Edouard_Manet,_A_Bar_at_the_Folies-Berg%C3%A8re.jpg",
+  "license": "Public domain"
+ },
+ {
+  "id": "van-gogh-bandaged-ear",
+  "kind": "works",
+  "page": "https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_Self-Portrait_with_Bandaged_Ear_1889_-_Google_Art_Project.jpg",
+  "license": "Public domain"
+ },
+ {
+  "id": "fragonard-swing",
+  "kind": "works",
+  "page": "https://commons.wikimedia.org/wiki/File:Joean_Honor%C3%A9_Fragonard_-_The_Swing.jpg",
+  "license": "Public domain"
+ },
+ {
+  "id": "hals-laughing-cavalier",
+  "kind": "works",
+  "page": "https://commons.wikimedia.org/wiki/File:Frans_Hals_%E2%80%93_The_Laughing_Cavalier.jpg",
+  "license": "Public domain"
+ },
+ {
+  "id": "hokusai-great-wave",
+  "kind": "works",
+  "page": "https://commons.wikimedia.org/wiki/File:Tsunami_by_hokusai_19th_century.jpg",
+  "license": "Public domain"
+ },
+ {
+  "id": "daguerre-boulevard",
+  "kind": "works",
+  "page": "https://commons.wikimedia.org/wiki/File:Boulevard_du_Temple_by_Daguerre.jpg",
+  "license": "Public domain"
+ },
+ {
+  "id": "cimabue",
+  "kind": "artists",
+  "page": "https://commons.wikimedia.org/wiki/File:Giovanni_Cimabue.jpg",
+  "license": "Public domain",
+  "by": "Giorgio Vasari"
+ },
+ {
+  "id": "giotto",
+  "kind": "artists",
+  "page": "https://commons.wikimedia.org/wiki/File:Uffizi_Giotto.jpg",
+  "license": "CC BY-SA 3.0",
+  "by": "Original uploader was Frieda at it.wikipedia"
+ },
+ {
+  "id": "vaneyck",
+  "kind": "artists",
+  "page": "https://commons.wikimedia.org/wiki/File:Jan_van_Eyck_-_Portrait_of_a_Man_(Self_Portrait%3F)_1433.jpg",
+  "license": "Public domain",
+  "by": "Jan van Eyck"
+ },
+ {
+  "id": "piero",
+  "kind": "artists",
+  "page": "https://commons.wikimedia.org/wiki/File:Delle_vite_de%27_pi%C3%B9_eccellenti_pittori,_scultori,_et_architetti_(1648)_(14799608033).jpg",
+  "license": "Public domain",
+  "by": "Giorgio Vasari"
+ },
+ {
+  "id": "botticelli",
+  "kind": "artists",
+  "page": "https://commons.wikimedia.org/wiki/File:Sandro_Botticelli_Self-portrait_ca_1475.jpg",
+  "license": "Public domain",
+  "by": "Sandro Botticelli"
+ },
+ {
+  "id": "leonardo",
+  "kind": "artists",
+  "page": "https://commons.wikimedia.org/wiki/File:Francesco_Melzi_-_Portrait_of_Leonardo.png",
+  "license": "Public domain",
+  "by": "Attributed to Francesco Melzi"
+ },
+ {
+  "id": "michelangelo",
+  "kind": "artists",
+  "page": "https://commons.wikimedia.org/wiki/File:Michelangelo_Daniele_da_Volterra_(dettaglio).jpg",
+  "license": "Public domain",
+  "by": "Attributed to Daniele da Volterra"
+ },
+ {
+  "id": "raphael",
+  "kind": "artists",
+  "page": "https://commons.wikimedia.org/wiki/File:Raffaello_Sanzio.jpg",
+  "license": "Public domain",
+  "by": "Raphael"
+ },
+ {
+  "id": "titian",
+  "kind": "artists",
+  "page": "https://commons.wikimedia.org/wiki/File:Vecellio_di_Gregorio_Tiziano_-_autoritratto.jpg",
+  "license": "Public domain",
+  "by": "Titian"
+ },
+ {
+  "id": "durer",
+  "kind": "artists",
+  "page": "https://commons.wikimedia.org/wiki/File:D%C3%BCrer_Alte_Pinakothek.jpg",
+  "license": "Public domain",
+  "by": "Albrecht Dürer"
+ },
+ {
+  "id": "holbein",
+  "kind": "artists",
+  "page": "https://commons.wikimedia.org/wiki/File:Hans_Holbein_the_Younger,_self-portrait.jpg",
+  "license": "Public domain",
+  "by": "Hans Holbein the Younger"
+ },
+ {
+  "id": "bruegel",
+  "kind": "artists",
+  "page": "https://commons.wikimedia.org/wiki/File:Pieter_Bruegel_the_Elder_-_The_Painter_and_the_Buyer,_ca._1566_-_Google_Art_Project.jpg",
+  "license": "Public domain",
+  "by": "Pieter Bruegel the Elder"
+ },
+ {
+  "id": "caravaggio",
+  "kind": "artists",
+  "page": "https://commons.wikimedia.org/wiki/File:Bild-Ottavio_Leoni,_Caravaggio.jpg",
+  "license": "Public domain",
+  "by": "Ottavio Leoni"
+ },
+ {
+  "id": "artemisia",
+  "kind": "artists",
+  "page": "https://commons.wikimedia.org/wiki/File:Artemisia_Gentileschi_Selfportrait_Martyr.jpg",
+  "license": "Public domain",
+  "by": "Artemisia Gentileschi"
+ },
+ {
+  "id": "rubens",
+  "kind": "artists",
+  "page": "https://commons.wikimedia.org/wiki/File:Sir_Peter_Paul_Rubens_-_Portrait_of_the_Artist_-_Google_Art_Project.jpg",
+  "license": "Public domain",
+  "by": "Peter Paul Rubens"
+ },
+ {
+  "id": "rembrandt",
+  "kind": "artists",
+  "page": "https://commons.wikimedia.org/wiki/File:Rembrandt_van_Rijn_-_Self-Portrait_-_Google_Art_Project.jpg",
+  "license": "Public domain",
+  "by": "Rembrandt"
+ },
+ {
+  "id": "hals",
+  "kind": "artists",
+  "page": "https://commons.wikimedia.org/wiki/File:Frans_Hals_(1582-83%E2%80%931666)_MET_DP251935.jpg",
+  "license": "Public domain",
+  "by": "After Frans Hals"
+ },
+ {
+  "id": "velazquez",
+  "kind": "artists",
+  "page": "https://commons.wikimedia.org/wiki/File:Diego_Vel%C3%A1zquez_Autorretrato_45_x_38_cm_-_Colecci%C3%B3n_Real_Academia_de_Bellas_Artes_de_San_Carlos_-_Museo_de_Bellas_Artes_de_Valencia.jpg",
+  "license": "Public domain",
+  "by": "Diego Velázquez"
+ },
+ {
+  "id": "vermeer",
+  "kind": "artists",
+  "page": "https://commons.wikimedia.org/wiki/File:Cropped_version_of_Jan_Vermeer_van_Delft_002.jpg",
+  "license": "Public domain",
+  "by": "Johannes Vermeer"
+ },
+ {
+  "id": "watteau",
+  "kind": "artists",
+  "page": "https://commons.wikimedia.org/wiki/File:(Treviso)_The_painter_Antoine_Watteau_by_Rosalba_Carriera_-_Museo_civico_di_Santa_Caterina.jpg",
+  "license": "CC BY-SA 4.0",
+  "by": "Rosalba Carriera"
+ },
+ {
+  "id": "boucher",
+  "kind": "artists",
+  "page": "https://commons.wikimedia.org/wiki/File:Boucher_par_Gustav_Lundberg_1741.jpg",
+  "license": "Public domain",
+  "by": "Gustaf Lundberg"
+ },
+ {
+  "id": "fragonard",
+  "kind": "artists",
+  "page": "https://commons.wikimedia.org/wiki/File:Jean-Honor%C3%A9_Fragonard_self-portrait.jpg",
+  "license": "Public domain",
+  "by": "Jean-Honoré Fragonard"
+ },
+ {
+  "id": "david",
+  "kind": "artists",
+  "page": "https://commons.wikimedia.org/wiki/File:David_Self_Portrait.jpg",
+  "license": "Public domain",
+  "by": "Jacques-Louis David"
+ },
+ {
+  "id": "ingres",
+  "kind": "artists",
+  "page": "https://commons.wikimedia.org/wiki/File:Ingres,_Self-portrait.jpg",
+  "license": "Public domain",
+  "by": "Jean-Auguste-Dominique Ingres"
+ },
+ {
+  "id": "goya",
+  "kind": "artists",
+  "page": "https://commons.wikimedia.org/wiki/File:Vicente_L%C3%B3pez_Porta%C3%B1a_-_el_pintor_Francisco_de_Goya.jpg",
+  "license": "Public domain",
+  "by": "Vicente López Portaña"
+ },
+ {
+  "id": "gericault",
+  "kind": "artists",
+  "page": "https://commons.wikimedia.org/wiki/File:Horace_Vernet,_Jean-Louis-Andr%C3%A9-Th%C3%A9odore_Gericault,_probably_1822_or_1823,_1998.84,_MET.jpg",
+  "license": "CC0",
+  "by": "Horace Vernet"
+ },
+ {
+  "id": "delacroix",
+  "kind": "artists",
+  "page": "https://commons.wikimedia.org/wiki/File:F%C3%A9lix_Nadar_1820-1910_portraits_Eug%C3%A8ne_Delacroix_restored.jpg",
+  "license": "Public domain",
+  "by": "Nadar"
+ },
+ {
+  "id": "turner",
+  "kind": "artists",
+  "page": "https://commons.wikimedia.org/wiki/File:Joseph_Mallord_William_Turner_auto-retrato.jpg",
+  "license": "Public domain",
+  "by": "J. M. W. Turner"
+ },
+ {
+  "id": "constable",
+  "kind": "artists",
+  "page": "https://commons.wikimedia.org/wiki/File:John_Constable_by_Daniel_Gardner,_1796.JPG",
+  "license": "CC BY-SA 4.0",
+  "by": "Stephencdickson"
+ },
+ {
+  "id": "courbet",
+  "kind": "artists",
+  "page": "https://commons.wikimedia.org/wiki/File:Gustave_Courbet,_photograph_Atelier_Nadar,_c._1860s.jpg",
+  "license": "Public domain",
+  "by": "Nadar"
+ },
+ {
+  "id": "millet",
+  "kind": "artists",
+  "page": "https://commons.wikimedia.org/wiki/File:Jean-FrancoisMillet(Nadar).jpg",
+  "license": "Public domain",
+  "by": "Nadar"
+ },
+ {
+  "id": "millais",
+  "kind": "artists",
+  "page": "https://commons.wikimedia.org/wiki/File:JE_Millais_photo.jpg",
+  "license": "Public domain",
+  "by": "Tucker Collection"
+ },
+ {
+  "id": "manet",
+  "kind": "artists",
+  "page": "https://commons.wikimedia.org/wiki/File:%C3%89douard_Manet,_en_buste,_de_face_-_Nadar.jpg",
+  "license": "Public domain",
+  "by": "Nadar / Adam Cuerden"
+ },
+ {
+  "id": "monet",
+  "kind": "artists",
+  "page": "https://commons.wikimedia.org/wiki/File:Claude_Monet_1899_Nadar_crop.jpg",
+  "license": "Public domain",
+  "by": "Nadar"
+ },
+ {
+  "id": "renoir",
+  "kind": "artists",
+  "page": "https://commons.wikimedia.org/wiki/File:Pierre_Auguste_Renoir,_uncropped_image.jpg",
+  "license": "Public domain",
+  "by": "UnknownUnknown Musée d'Orsay, Dist. RMN-Grand Palais / Patrice Schmidt"
+ },
+ {
+  "id": "degas",
+  "kind": "artists",
+  "page": "https://commons.wikimedia.org/wiki/File:Edgar_Degas_self_portrait_1855FXD.jpg",
+  "license": "Public domain",
+  "by": "Edgar Degas"
+ },
+ {
+  "id": "morisot",
+  "kind": "artists",
+  "page": "https://commons.wikimedia.org/wiki/File:Morisot_berthe_photo.jpg",
+  "license": "Public domain",
+  "by": "Unknown authorUnknown author"
+ },
+ {
+  "id": "rodin",
+  "kind": "artists",
+  "page": "https://commons.wikimedia.org/wiki/File:Auguste_Rodin_fotografato_da_Nadar_nel_1891.jpg",
+  "license": "Public domain",
+  "by": "Nadar"
+ },
+ {
+  "id": "cezanne",
+  "kind": "artists",
+  "page": "https://commons.wikimedia.org/wiki/File:Paul-Cezanne.jpg",
+  "license": "Public domain",
+  "by": "Unknown; Cézanne was born in 1839 and died in 1906"
+ },
+ {
+  "id": "seurat",
+  "kind": "artists",
+  "page": "https://commons.wikimedia.org/wiki/File:Georges_Seurat_1888_(cropped).jpg",
+  "license": "Public domain",
+  "by": "Unidentified photographer"
+ },
+ {
+  "id": "vangogh",
+  "kind": "artists",
+  "page": "https://commons.wikimedia.org/wiki/File:Self-portrait_-_Vincent_van_Gogh.jpg",
+  "license": "CC BY-SA 4.0",
+  "by": "Vincent van Gogh"
+ },
+ {
+  "id": "gauguin",
+  "kind": "artists",
+  "page": "https://commons.wikimedia.org/wiki/File:Paul_Gauguin_1891.png",
+  "license": "Public domain",
+  "by": "Louis-Maurice Boutet de Monvel"
+ },
+ {
+  "id": "lautrec",
+  "kind": "artists",
+  "page": "https://commons.wikimedia.org/wiki/File:Photolautrec.jpg",
+  "license": "Public domain",
+  "by": "Paul Sescau"
+ },
+ {
+  "id": "munch",
+  "kind": "artists",
+  "page": "https://commons.wikimedia.org/wiki/File:Edvard_Munch_1921.jpg",
+  "license": "Public domain",
+  "by": "Anders Beer Wilse"
+ },
+ {
+  "id": "matisse",
+  "kind": "artists",
+  "page": "https://commons.wikimedia.org/wiki/File:Portrait_of_Henri_Matisse_1933_May_20.jpg",
+  "license": "Public domain",
+  "by": "Carl Van Vechten"
+ },
+ {
+  "id": "derain",
+  "kind": "artists",
+  "page": "https://commons.wikimedia.org/wiki/File:Andr%C3%A9_Derain_1928.jpg",
+  "license": "Public domain",
+  "by": "Agence de presse Meurisse"
+ },
+ {
+  "id": "picasso",
+  "kind": "artists",
+  "page": "https://commons.wikimedia.org/wiki/File:Portrait_de_Picasso,_1908_(background_retouched).jpg",
+  "license": "Public domain",
+  "by": "AnonymousUnknown author"
+ },
+ {
+  "id": "braque",
+  "kind": "artists",
+  "page": "https://commons.wikimedia.org/wiki/File:Georges_Braque,_1908,_photograph_published_in_Gelett_Burgess,_The_Wild_Men_of_Paris,_Architectural_Record,_May_1910.jpg",
+  "license": "Public domain",
+  "by": "Photographer non-identified, anonymous"
+ },
+ {
+  "id": "kandinsky",
+  "kind": "artists",
+  "page": "https://commons.wikimedia.org/wiki/File:Wassily_kandinsky.jpg",
+  "license": "Public domain",
+  "by": "未知上傳者"
+ },
+ {
+  "id": "mondrian",
+  "kind": "artists",
+  "page": "https://commons.wikimedia.org/wiki/File:Piet_Mondriaan.jpg",
+  "license": "Public domain",
+  "by": "AnonymousUnknown author"
+ },
+ {
+  "id": "modigliani",
+  "kind": "artists",
+  "page": "https://commons.wikimedia.org/wiki/File:Amedeo_Modigliani_1918_restored.jpg",
+  "license": "Public domain",
+  "by": "Unknown authorUnknown author"
+ },
+ {
+  "id": "duchamp",
+  "kind": "artists",
+  "page": "https://commons.wikimedia.org/wiki/File:Marcel_Duchamp_01.jpg",
+  "license": "Public domain",
+  "by": "Unknown authorUnknown author"
+ },
+ {
+  "id": "dali",
+  "kind": "artists",
+  "page": "https://commons.wikimedia.org/wiki/File:Salvador_Dal%C3%AD_1939.jpg",
+  "license": "Public domain",
+  "by": "Van Vechten, Carl, 1880-1964."
+ },
+ {
+  "id": "magritte",
+  "kind": "artists",
+  "page": "https://commons.wikimedia.org/wiki/File:Ren%C3%A9_Magritte_in_1961.jpg",
+  "license": "CC0",
+  "by": "Unknown authorUnknown author Restored by Giovanni Cardinali"
+ },
+ {
+  "id": "ernst",
+  "kind": "artists",
+  "page": "https://commons.wikimedia.org/wiki/File:Max_Ernst_1968.jpg",
+  "license": "CC0",
+  "by": "Unknown authorUnknown author"
+ },
+ {
+  "id": "miro",
+  "kind": "artists",
+  "page": "https://commons.wikimedia.org/wiki/File:Joan_Miro_(cropped).jpg",
+  "license": "Public domain",
+  "by": "Carl Van Vechten"
+ },
+ {
+  "id": "giacometti",
+  "kind": "artists",
+  "page": "https://commons.wikimedia.org/wiki/File:Emmy_Andriesse_-_Alberto_Giacometti_(Ende_1940er_PK-F-A.06801)_cut.jpg",
+  "license": "Public domain",
+  "by": "Emmy Andriesse"
+ },
+ {
+  "id": "bacon",
+  "kind": "artists",
+  "page": "https://commons.wikimedia.org/wiki/File:Bacon_by_Gray_257.jpg",
+  "license": "CC BY-SA 3.0",
+  "by": "Reginald Gray"
+ },
+ {
+  "id": "pollock",
+  "kind": "artists",
+  "page": "https://commons.wikimedia.org/wiki/File:Jackson_Pollock_by_Hans_Namuth.jpg",
+  "license": "Public domain",
+  "by": "Hans Namuth"
+ },
+ {
+  "id": "rothko",
+  "kind": "artists",
+  "page": "https://commons.wikimedia.org/wiki/File:Consuelo_Kanaga,_Mark_Rothko,_Yorktown_Heights,_ca._1949.jpg",
+  "license": "No restrictions",
+  "by": "Consuelo Kanaga"
+ },
+ {
+  "id": "leeufan",
+  "kind": "artists",
+  "page": "https://commons.wikimedia.org/wiki/File:Lee_Ufan.jpg",
+  "license": "CC BY-SA 4.0",
+  "by": "Andrew Tupalev"
+ },
+ {
+  "id": "warhol",
+  "kind": "artists",
+  "page": "https://commons.wikimedia.org/wiki/File:Andy_Warhol_at_the_Jewish_Museum_(by_Bernard_Gotfryd)_%E2%80%93_LOC.jpg",
+  "license": "Public domain",
+  "by": "Bernard Gotfryd"
+ },
+ {
+  "id": "lichtenstein",
+  "kind": "artists",
+  "page": "https://commons.wikimedia.org/wiki/File:Roy_Lichtenstein,_painter_1969_(cropped).jpg",
+  "license": "Public domain",
+  "by": "Gotfryd, Bernard, photographer"
+ },
+ {
+  "id": "hirst",
+  "kind": "artists",
+  "page": "https://commons.wikimedia.org/wiki/File:Damien-Hirst-1_(2007).jpg",
+  "license": "CC BY-SA 3.0"
+ },
+ {
+  "id": "hockney",
+  "kind": "artists",
+  "page": "https://commons.wikimedia.org/wiki/File:David_Hockney_2017_at_Flash_Expo.jpg",
+  "license": "CC BY 3.0",
+  "by": "Connaissance des Arts"
+ },
+ {
+  "id": "verrocchio",
+  "kind": "artists",
+  "page": "https://commons.wikimedia.org/wiki/File:Andr%C3%A9_Verrochio.jpg",
+  "license": "Public domain",
+  "by": "Nicolas de Larmessin"
+ },
+ {
+  "id": "ghirlandaio",
+  "kind": "artists",
+  "page": "https://commons.wikimedia.org/wiki/File:Pala_degli_innocenti,_ghirlandaio,_autoritratto,_dettaglio.jpg",
+  "license": "Public domain",
+  "by": "Domenico Ghirlandaio"
+ },
+ {
+  "id": "weyden",
+  "kind": "artists",
+  "page": "https://commons.wikimedia.org/wiki/File:Rogier_van_der_Weyden_by_Jan_Wierix,_1572.jpg",
+  "license": "Public domain",
+  "by": "Attributed to Johannes Wierix"
+ },
+ {
+  "id": "bosch",
+  "kind": "artists",
+  "page": "https://commons.wikimedia.org/wiki/File:Jheronimus_Bosch_(cropped).jpg",
+  "license": "Public domain",
+  "by": "Attributed to Jacques Le Boucq"
+ },
+ {
+  "id": "antonello",
+  "kind": "artists",
+  "page": "https://commons.wikimedia.org/wiki/File:Antonello_da_Messina_-_Portrait_of_a_Man_-_National_Gallery_London.jpg",
+  "license": "Public domain",
+  "by": "Antonello da Messina"
+ },
+ {
+  "id": "bellini",
+  "kind": "artists",
+  "page": "https://commons.wikimedia.org/wiki/File:Portr%C3%A6t_af_den_venezianske_maler_Giovanni_Bellini.jpg",
+  "license": "Public domain",
+  "by": "Titian"
+ },
+ {
+  "id": "tintoretto",
+  "kind": "artists",
+  "page": "https://commons.wikimedia.org/wiki/File:Tintoretto_-_Self-Portrait_as_a_Young_Man,_ca._1548,_CAI.103_(cropped).jpg",
+  "license": "Public domain",
+  "by": "Jacopo Tintoretto"
+ },
+ {
+  "id": "veronese",
+  "kind": "artists",
+  "page": "https://commons.wikimedia.org/wiki/File:Paolo_Veronese,_1528-1588_-_Nationalmuseum_-_39582.tif",
+  "license": "Public domain",
+  "by": "Workshop of Georg Engelhard Schröder"
+ },
+ {
+  "id": "poussin",
+  "kind": "artists",
+  "page": "https://commons.wikimedia.org/wiki/File:Nicolas_Poussin_078.jpg",
+  "license": "Public domain",
+  "by": "Nicolas Poussin"
+ },
+ {
+  "id": "claude",
+  "kind": "artists",
+  "page": "https://commons.wikimedia.org/wiki/File:Claude_Lorrain.jpg",
+  "license": "Public domain",
+  "by": "Unknown artistUnknown artist"
+ },
+ {
+  "id": "vandyck",
+  "kind": "artists",
+  "page": "https://commons.wikimedia.org/wiki/File:Sir_Anthony_van_Dyck_-_Self-portrait.jpg",
+  "license": "Public domain",
+  "by": "Anthony van Dyck"
+ },
+ {
+  "id": "sargent-carnation-lily-lily-rose",
+  "kind": "works",
+  "page": "https://commons.wikimedia.org/wiki/File:John_Singer_Sargent_-_Carnation,_Lily,_Lily,_Rose_-_Google_Art_Project.jpg",
+  "license": "Public domain"
+ },
+ {
+  "id": "sargent",
+  "kind": "artists",
+  "page": "https://commons.wikimedia.org/wiki/File:Sargent,_John_SInger_(1856-1925)_-_Self-Portrait_1907_b.jpg",
+  "license": "Public domain"
+ },
+ {
+  "id": "cezanne-bathers",
+  "kind": "works",
+  "page": "https://commons.wikimedia.org/wiki/File:Paul_C%C3%A9zanne_-_Bathers_(Les_Grandes_Baigneuses)_-_Google_Art_Project.jpg",
+  "license": "Public domain"
+ },
+ {
+  "id": "picasso-weeping-woman",
+  "kind": "works",
+  "page": "https://www.tate.org.uk/art/artworks/picasso-weeping-woman-t05010",
+  "license": "© Succession Picasso/DACS, 사진 Tate"
+ },
+ {
+  "id": "chirico",
+  "kind": "artists",
+  "page": "https://commons.wikimedia.org/wiki/File:Giorgio_de_Chirico_(portrait).jpg",
+  "license": "Public domain",
+  "by": "Carl Van Vechten"
+ },
+ {
+  "id": "richter",
+  "kind": "artists",
+  "page": "https://commons.wikimedia.org/wiki/File:Gerhard_Richter,_Prague_(2017).jpg",
+  "license": "CC BY-SA 4.0",
+  "by": "Jindřich Nosek (NoJin)"
+ },
+ {
+  "id": "de-chirico-uncertainty-of-the-poet",
+  "kind": "works",
+  "page": "https://www.tate.org.uk/art/artworks/de-chirico-the-uncertainty-of-the-poet-t04109",
+  "license": "© DACS, 사진 Tate"
+ },
+ {
+  "id": "richter-cage",
+  "kind": "works",
+  "page": "https://www.tate.org.uk/visit/tate-modern/display/artist-and-society/gerhard-richter",
+  "license": "© Gerhard Richter, 사진 Tate"
+ },
+ {
+  "id": "morandi",
+  "kind": "artists",
+  "page": "https://commons.wikimedia.org/wiki/File:Giorgio_Morandi,_cropped.jpg",
+  "license": "Public domain",
+  "by": "AnonymousUnknown author / Imagno"
+ },
+ {
+  "id": "morandi-still-life",
+  "kind": "works",
+  "page": "https://www.tate.org.uk/art/artworks/morandi-still-life-n05782",
+  "license": "© DACS, 사진 Tate"
+ },
+ {
+  "id": "rodin-the-gates-of-hell",
+  "kind": "works",
+  "page": "https://commons.wikimedia.org/wiki/File:Rodin_Porte_enfer.jpg",
+  "license": "CC BY-SA 3.0"
+ },
+ {
+  "id": "warhol-marilyn-diptych",
+  "kind": "works",
+  "page": "https://www.wikiart.org/en/andy-warhol",
+  "license": "저작권은 작가와 소장처에 있음"
+ },
+ {
+  "id": "dali-metamorphosis-of-narcissus",
+  "kind": "works",
+  "page": "https://www.wikiart.org/en/salvador-dali",
+  "license": "저작권은 작가와 소장처에 있음"
+ },
+ {
+  "id": "picasso-the-three-dancers",
+  "kind": "works",
+  "page": "https://www.wikiart.org/en/pablo-picasso",
+  "license": "저작권은 작가와 소장처에 있음"
+ },
+ {
+  "id": "ernst-celebes",
+  "kind": "works",
+  "page": "https://www.wikiart.org/en/max-ernst",
+  "license": "저작권은 작가와 소장처에 있음"
+ },
+ {
+  "id": "braque-mandora",
+  "kind": "works",
+  "page": "https://www.wikiart.org/en/georges-braque",
+  "license": "저작권은 작가와 소장처에 있음"
+ },
+ {
+  "id": "pollock-naked-man-with-knife",
+  "kind": "works",
+  "page": "https://www.wikiart.org/en/jackson-pollock",
+  "license": "저작권은 작가와 소장처에 있음"
+ },
+ {
+  "id": "miro-women-and-bird-in-the-moonlight",
+  "kind": "works",
+  "page": "https://www.wikiart.org/en/joan-miro",
+  "license": "저작권은 작가와 소장처에 있음"
+ },
+ {
+  "id": "magritte-the-reckless-sleeper",
+  "kind": "works",
+  "page": "https://www.wikiart.org/en/rene-magritte",
+  "license": "저작권은 작가와 소장처에 있음"
+ },
+ {
+  "id": "bacon-study-for-a-portrait-of-van-gogh-iv",
+  "kind": "works",
+  "page": "https://www.wikiart.org/en/francis-bacon",
+  "license": "저작권은 작가와 소장처에 있음"
+ }
+]
