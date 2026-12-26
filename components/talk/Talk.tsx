@@ -7,7 +7,7 @@ import { change, cutsOf, ids, now, paceOf, set, show, takeOf, toggleCaption, tog
 import { arts, extras, screens } from "@/data/talk";
 import type { Speech } from "@/lib/talk";
 
-const speeds = [0.8, 1, 1.2];
+const speeds = [0.8, 1, 1.5, 2];
 const forward = ["ArrowRight", "PageDown", " ", "Enter"];
 const back = ["ArrowLeft", "PageUp", "Backspace"];
 const openNotes = () => window.open("/arthistory/talk/notes", "art-history-notes", "width=1200,height=820");

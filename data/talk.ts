@@ -212,6 +212,7 @@ export const extras: Record<string, Extra[]> = {
   "swing-1": [{ say: "태양왕 루이", until: "분홍 치마", ...pic("louis-xiv.jpg", 844, 1200), title: "태양왕 루이 14세, 루브르", at: side, from: "top" }],
   "swing-3": [{ say: "프랑스 대혁명이", ...pic("guillotine.jpg", 1200, 778), title: "루이 16세의 처형, 1793년", at: side, from: "right" }],
   "liberty-1": [{ say: "라파엘로의 편안한", until: "신사 모자를", ...piece("raphael"), title: "라파엘로의 아름다운 정원사", at: side, from: "right" }],
+  "angelus-1": [{ say: "한때 우리나라 이발소", until: "생각보다 아주", ...pic("barbershop.jpg", 1152, 864), title: "그 시절 이발소 풍경", at: [50, 48, 70, 80], from: "bottom", shade: true }],
   "photo-1": [{ say: "사진이 세상에", until: "이상하지 않나요", ...pic("camera.webp", 934, 758), title: "1839년의 사진기", at: side, from: "top", look: "cut" }],
   "manet-1": [{ say: "얀 반 에이크의 거울이", until: "앞에 놓인", ...pic("mirror.jpg", 380, 380), title: "아르놀피니 부부의 거울", at: side, from: "top", look: "round" }],
   "wave-1": [{ say: "물감이 튜브에", until: "거기에 기차까지", ...pic("tubes.webp", 657, 912), title: "1857년의 물감 튜브", at: side, from: "top", look: "cut" }],
