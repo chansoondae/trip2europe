@@ -210,16 +210,16 @@ const scenes: Scene[] = [
   },
 ];
 
-/** 카페에 달린 실제 댓글. 글은 그대로 두고 별명은 첫 글자만 보인다. left, bottom은 쌓이는 자리 */
+/** 카페에 달린 실제 댓글. left, bottom은 쌓이는 자리 */
 type Said = { from: number; name: string; text: string; left?: number; bottom?: number };
 const chats: Said[] = [
-  { from: at.die + 0.2, name: "노", text: "와우!!!!" },
-  { from: at.die2 - 0.1, name: "리", text: "대박! 감사합니다." },
-  { from: at.lover2 + 0.7, name: "우", text: "ㅎㅎㅎ" },
-  { from: at.this + 0.55, name: "느", text: "대~~~~~~~~~~~박", left: 550, bottom: 450 },
-  { from: at.weeks2 + 0.5, name: "폴", text: "우와!!! 역시 아프의 일타강사~" },
-  { from: at.withme + 1.7, name: "파", text: "앜 오프라인에서 뵙고 싶은데요 ㅋㅋㅋㅋㅋ", bottom: 690 },
-  { from: at.withme + 3.1, name: "하", text: "글 보자마자 남편이 먼데? 하더니 같이 재밌게 잘 들었습니다^^", bottom: 690 },
+  { from: at.die + 0.2, name: "노란후리지아", text: "와우!!!!" },
+  { from: at.die2 - 0.1, name: "리빌드12", text: "대박! 감사합니다." },
+  { from: at.lover2 + 0.7, name: "우리출발", text: "ㅎㅎㅎ" },
+  { from: at.this + 0.55, name: "느리게", text: "대~~~~~~~~~~~박", left: 550, bottom: 450 },
+  { from: at.weeks2 + 0.5, name: "폴리아나", text: "우와!!! 역시 아프의 일타강사~" },
+  { from: at.withme + 1.7, name: "파랑새홍", text: "앜 오프라인에서 뵙고 싶은데요 ㅋㅋㅋㅋㅋ", bottom: 690 },
+  { from: at.withme + 3.1, name: "하장루프", text: "글 보자마자 남편이 먼데? 하더니 같이 재밌게 잘 들었습니다^^", bottom: 690 },
 ];
 const stay = 3.2;
 const paints = ["#0b74a6", "#c8102e", "#1f5140", "#8c2420", "#3a2a63", "#b4551d"];
@@ -233,9 +233,9 @@ function Chats({ t }: { t: number }) {
     const lift = on.slice(i + 1).reduce((sum, next) => sum + ease(t, next.from, 0.3) * (next.text.length > 26 ? 172 : 124), 0);
     return (
       <div key={from} className="chat" style={{ left: u(left), top: u(bottom), transform: `translateY(calc(-100% + ${u((1 - k) * 60 - lift)}))`, opacity: k * (1 - ease(t, chatEnd(from) - 0.25, 0.25)) }}>
-        <i style={{ background: paints[name.charCodeAt(0) % paints.length] }}>{name}</i>
+        <i style={{ background: paints[name.charCodeAt(0) % paints.length] }}>{name[0]}</i>
         <p>
-          <small>{name}** · 아트프렌즈 카페</small>
+          <small>{name} · 아트프렌즈 카페</small>
           {text}
         </p>
       </div>
