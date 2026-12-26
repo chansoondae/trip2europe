@@ -29,6 +29,8 @@ type Trip = {
   /** 가로로 자를 때 남길 자리 */
   focus?: string;
   caption: string;
+  /** 떠나기 전에 볼거리. 일정 보기 옆에 단다 */
+  extras?: { href: string; label: string }[];
 };
 
 /** "2027년 1월 2일(토)" → "1월 2일(토)" */
@@ -62,6 +64,10 @@ export const trips: Trip[] = [
     alt: "내셔널 갤러리에 걸린 반 고흐의 해바라기, 노란 바탕에 노란 꽃병",
     focus: "50% 42%",
     caption: "반 고흐, 해바라기",
+    extras: [
+      { href: "/arthistory/talk", label: "▶ 30분 미술사 강연" },
+      { href: "/arthistory", label: "미술사 한눈에 보기" },
+    ],
   },
   {
     href: "/spain",

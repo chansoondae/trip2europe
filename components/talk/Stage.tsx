@@ -167,8 +167,12 @@ function Label({ art }: { art: Art }) {
   );
 }
 
-function Map({ on, hot = [], cam = [50, 50, 1], note }: { on: string[] | "all"; hot?: string[]; cam?: [number, number, number]; note?: string }) {
+function Map({ on, hot: fixed = [], cam = [50, 50, 1], note, trail = [], wait, area: [W, H] }: { on: string[] | "all"; hot?: string[]; cam?: [number, number, number]; note?: string; trail?: string[]; wait: Wait; area: [number, number] }) {
   const at = Object.fromEntries(chart.map((stop) => [stop.id, stop]));
+  // 지금까지 내려온 구간 수. 지나온 사조는 켜진 채로 남는다
+  const legs = trail.slice(1).filter((_, i) => wait(i + 2) === "now").length;
+  const hot = trail.length ? trail.filter((_, i) => (i === 0 ? wait(0) : i <= legs || (i === trail.length - 1 && wait(1) === "now"))) : fixed;
+  const dot = (id: string) => [(at[id].x / 100) * W, (at[id].y / 100) * H * 0.948];
   const lit = (stop: string) => on === "all" || on.includes(stop);
   const [x, y, zoom] = cam;
   const shift = (center: number) => Math.min(0, Math.max(100 - 100 * zoom, 50 - center * zoom));
@@ -180,8 +184,16 @@ function Map({ on, hot = [], cam = [50, 50, 1], note }: { on: string[] | "all"; 
             <line key={from + to} x1={at[from].x} y1={at[from].y} x2={at[to].x} y2={at[to].y} className={[lit(from) && lit(to) ? "on" : "", against ? "against" : "", on !== "all" && hot.includes(to) && (hot.length < 3 || hot.includes(from)) ? "new" : ""].join(" ")} style={{ "--i": i } as CSSProperties} />
           ))}
         </svg>
+        {trail.length > 0 && (
+          <svg className="trail" viewBox={`0 0 ${W} ${H * 0.948}`} aria-hidden="true">
+            {trail.slice(1).map((id, i) => (
+              <path key={id} pathLength={1} d={`M${dot(trail[i]).join(" ")}L${dot(id).join(" ")}`} data-on={i < legs || undefined} />
+            ))}
+            <circle r={H * 0.016} data-on={legs > 0 || undefined} style={{ transform: `translate(${dot(trail[legs]).map((value) => `${value}px`).join(",")})` }} />
+          </svg>
+        )}
         {chart.map(({ id, era, label, year, x, y, image, crop }, i) => (
-          <div key={id} className={["stop", image ? "" : "out", lit(id) ? "on" : "", hot.length ? (hot.includes(id) ? "hot" : "calm") : ""].join(" ")} style={{ left: `${x}%`, top: `${y}%`, background: era && wallOf[era].wall, color: era && wallOf[era].ink, "--i": i } as CSSProperties}>
+          <div key={id} className={["stop", image ? "" : "out", lit(id) ? "on" : "", hot.length || trail.length ? (hot.includes(id) ? "hot" : "calm") : ""].join(" ")} style={{ left: `${x}%`, top: `${y}%`, background: era && wallOf[era].wall, color: era && wallOf[era].ink, "--i": i } as CSSProperties}>
             {image && crop && <Crop image={images[image]} crop={crop} />}
             <span>
               <b>{label}</b>
@@ -224,7 +236,7 @@ export default function Stage({ cue, line, pace, paused = false, caption }: { cu
           <p className="brand">아트프렌즈 런던·파리 아트 투어</p>
         </div>
       )}
-      {"chart" in screen && <Map on={screen.chart} hot={screen.hot} cam={screen.cam} note={screen.note} />}
+      {"chart" in screen && <Map on={screen.chart} hot={screen.hot} cam={screen.cam} note={screen.note} trail={screen.trail} wait={marks} area={[W, H]} />}
       {"board" in screen && (
         <div className="board" key={id} data-many={screen.board.length > 4 || undefined}>
           <h2>{screen.title}</h2>

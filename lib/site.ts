@@ -13,6 +13,8 @@ export const site = {
   email: "info@mongtravel.net",
   /** 구글 태그 관리자 컨테이너 ID */
   gtm: "GTM-TVBR7WCQ",
+  /** 그 안에 연결된 구글 애널리틱스 측정 ID */
+  ga: "G-NB6PBCVSM5",
   kakao: "https://pf.kakao.com/_gIxlNb/chat",
   /** 아트프렌즈 네이버 카페 */
   cafe: "https://cafe.naver.com/amateurmagician",

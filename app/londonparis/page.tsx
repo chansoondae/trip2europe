@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import ArtHistoryBand from "@/components/ArtHistoryBand";
 import DayNav from "@/components/DayNav";
 import Guide from "@/components/Guide";
 import DaySection from "@/components/DaySection";
@@ -274,6 +275,8 @@ export default function LondonParisPage() {
             ))}
           </ol>
         </section>
+
+        <ArtHistoryBand />
 
         <section className="overview" aria-labelledby="overview-title">
           <h2 id="overview-title">한눈에 보는 {londonparis.days.length}일</h2>

@@ -33,7 +33,7 @@ export default function Home() {
         </section>
 
         <ol id="trips" className="trips">
-          {trips.map(({ href, month, title, nights, text, dates, price, status, image, alt, focus, caption }, i) => (
+          {trips.map(({ href, month, title, nights, text, dates, price, status, image, alt, focus, caption, extras }, i) => (
             <li key={href}>
               <p className="month">
                 {month}
@@ -66,6 +66,12 @@ export default function Home() {
                 <span className="more" aria-hidden="true">
                   일정 보기
                 </span>
+                {/* 미술사 쪽 스타일이 이 페이지와 섞이지 않게 새로 연다 */}
+                {extras?.map(({ href, label }) => (
+                  <a key={href} className="more" href={href}>
+                    {label}
+                  </a>
+                ))}
               </div>
             </li>
           ))}

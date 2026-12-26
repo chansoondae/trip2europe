@@ -239,6 +239,11 @@
 .ground line.on { opacity: .8; animation: appear .8s calc(var(--i) * .06s) both; }
 .ground line.against { stroke-dasharray: 10 8; }
 .ground line.new { stroke: #f0260f; stroke-width: 6px; opacity: 1; }
+/* 조토에서 호크니까지 말에 맞춰 내려가는 선 */
+.trail path { fill: none; stroke: #f0260f; stroke-width: 1.1cqh; stroke-linecap: round; stroke-dasharray: 1 2; stroke-dashoffset: 1.02; opacity: 0; }
+.trail path[data-on] { stroke-dashoffset: 0; opacity: 1; transition: stroke-dashoffset .5s linear; }
+.trail circle { fill: #f0260f; opacity: 0; }
+.trail circle[data-on] { opacity: 1; transition: transform .5s linear; }
 .stop { position: absolute; display: flex; align-items: center; transform: translate(-50%, -50%); font-size: 1.75cqh; line-height: 1.25; white-space: nowrap; transition: transform 1s, box-shadow 1s; }
 /* 흐린 사조는 뒤의 선이 비치지 않게 투명하게 하지 않고 흰색을 덮는다 */
 .stop::after { content: ""; position: absolute; inset: -2px; border-radius: inherit; background: #fff; opacity: .92; transition: opacity 1s; }

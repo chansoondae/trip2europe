@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState, type MouseEvent } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, type MouseEvent } from "react";
 import Recorder from "@/components/talk/Recorder";
+import { useListen } from "@/components/talk/listen";
 import Stage from "@/components/talk/Stage";
 import { change, cutsOf, ids, now, paceOf, set, show, takeOf, toggleCaption, togglePause, toggleVoice, useTalk, type State } from "@/components/talk/store";
 import { arts, extras, screens } from "@/data/talk";
@@ -11,7 +12,19 @@ const speeds = [0.8, 1, 1.5, 2];
 const forward = ["ArrowRight", "PageDown", " ", "Enter"];
 const back = ["ArrowLeft", "PageUp", "Backspace"];
 const openNotes = () => window.open("/arthistory/talk/notes", "art-history-notes", "width=1200,height=820");
-const fullScreen = () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen());
+const fullScreen = () => {
+  if (document.fullscreenElement) document.exitFullscreen();
+  else if (document.fullscreenEnabled) document.documentElement.requestFullscreen().catch(() => {});
+};
+const onFull = (run: () => void) => {
+  document.addEventListener("fullscreenchange", run);
+  return () => document.removeEventListener("fullscreenchange", run);
+};
+/** 아이폰처럼 전체 화면을 지원하지 않는 곳에서는 버튼을 내지 않는다 */
+function FullButton() {
+  const label = useSyncExternalStore(onFull, () => (document.fullscreenElement ? "전체 화면 끄기" : document.fullscreenEnabled ? "전체 화면" : ""), () => "");
+  return label && <button onClick={fullScreen} title="F">{label}</button>;
+}
 
 /** 우리 사이트에서 들어왔으면 보던 자리로 돌아가고, 아니면 링크대로 미술사 페이지로 간다 */
 const leave = (event: MouseEvent) => {
@@ -271,6 +284,7 @@ export function Talk({ speech }: { speech: Speech[] }) {
   const runs = caption || voice;
   const stopped = waiting || (paused && runs);
   const play = waiting ? start : togglePause;
+  useListen(speech, index, runs && !stopped, speed);
   const wake = () => {
     setAwake(true);
     clearTimeout(timer.current);
@@ -293,7 +307,7 @@ export function Talk({ speech }: { speech: Speech[] }) {
             <Deck index={index} stopped={stopped} onPlay={runs ? play : undefined} onNext={() => goForward(speech)} />
             <span className="count">{index + 1} / {ids.length}</span>
             <Switches {...talk} />
-            <button onClick={fullScreen} title="F">전체 화면</button>
+            <FullButton />
             {index > 0 && <button onClick={() => show(0)} title="Home">처음부터</button>}
             {/* 강연 화면의 스타일이 돌아간 페이지와 섞이지 않게 새로 연다 */}
             <a href="/arthistory" onClick={leave}>종료</a>

@@ -65,7 +65,7 @@ export type Shot = {
 /** ==형광펜==, __밑줄__, 앞에 "✓ "를 붙이면 체크 표시 */
 export type Screen = { wall: string } & (
   | { cover: "open" | "end" }
-  | { chart: string[] | "all"; hot?: string[]; cam?: [x: number, y: number, zoom: number]; note?: string }
+  | { chart: string[] | "all"; hot?: string[]; cam?: [x: number, y: number, zoom: number]; note?: string; /** 말에 맞춰 선이 따라 내려갈 사조. beats의 marks는 처음, 끝, 그다음부터 한 구간씩이다 */ trail?: string[] }
   /** "# "로 시작하면 묶음 제목 */
   | { board: string[]; title: string; checked?: true }
   | { shot: Shot; points: string[] }
@@ -83,13 +83,13 @@ const eye = (x: number, y: number): Mark => ({ kind: "eye", at: [x, y] });
 export const screens: Record<string, Screen> = {
   "open-1": { wall: "gothic", cover: "open" },
   "open-2": { wall: "", chart: "all" },
-  "open-3": { wall: "", chart: "all", hot: ["a", "z"] },
+  "open-3": { wall: "", chart: "all", trail: ["a", "b", "f", "i", "k", "l", "n", "z"] },
   "open-4": { wall: "florence", title: "세 가지 질문", board: ["빛은 ==어디서== 올까?", "저 사람은 ==진짜 거기== 있는 것 같은가?", "누구에게 ==배우고==, 누구에게 ==맞섰을까==?"] },
 
   "giotto-1": { wall: "gothic", pair: [{ art: "cimabue" }, { art: "giotto" }], points: ["스승과 제자, ==뭐가 다를까요?=="] },
   "giotto-2": { wall: "gothic", pair: [{ art: "cimabue", marks: [circle(50, 14, 30, 10), curve([6, 33], [30, 29], [60, 29], [94, 36])] }, { art: "giotto" }], points: ["금빛은 하늘이 아니라 ==거룩한 세계==", "2019년 __부엌에서 발견__"] },
   "giotto-3": { wall: "gothic", shot: { art: "giotto", cam: [42, 54, 2.1], marks: [curve([36, 53], [48, 54], [58, 57], [59, 67]), curve([24, 69], [38, 71], [60, 69])] }, points: ["옷 아래에 ==무릎==이 있다", "✓ 저 사람은 거기 있다"] },
-  "giotto-4": { wall: "gothic", shot: { art: "giotto", cam: [48, 43, 1.6], marks: [arrow([57, 27], [49, 42]), arrow([64, 32], [28, 47]), arrow([68, 35], [58, 68])] }, points: ["손과 발, 옆구리에 닿는 ==빛=="  , "무게, 그리고 __감정__"] },
+  "giotto-4": { wall: "gothic", shot: { art: "giotto", cam: [48, 43, 1.6], marks: [arrow([45.4, 26], [49.8, 42.5]), arrow([71.6, 20.6], [29.8, 48.2]), arrow([79, 42.5], [24.2, 66.5]), arrow([76, 43.8], [59.4, 67.6]), arrow([59.4, 29.8], [38.4, 49.5])] }, points: ["손과 발, 옆구리에 닿는 ==빛=="  , "무게, 그리고 __감정__"] },
   "giotto-5": { wall: "", chart: ["a", "b", "c"], hot: ["b", "c"], cam: [50, 10, 1.3], note: "남쪽 피렌체, 북쪽 플랑드르" },
 
   "piero-1": { wall: "florence", shot: { art: "piero", marks: [line([50, 32], [50, 93])] }, points: ["한 줄로 선 ==비둘기, 물그릇, 얼굴, 손, 발=="] },
@@ -214,8 +214,11 @@ const notes = { src: "/museum/tate-modern/kandinsky-cossacks.jpg", width: 1, hei
  * extras처럼 대본의 자막 한 장 안에 있는 말이어야 한다.
  */
 export const beats: Record<string, { marks?: (string | null)[]; points?: (string | null)[] }> = {
+  "open-3": { marks: ["맨 위가", "맨 아래가", "금빛 하늘", "하늘에서 출발", "출발해서", "푸른 수영장", "수영장에", "도착하는", "여행이에요"] },
   "open-4": { points: ["첫째,", "둘째,", "셋째,"] },
   "giotto-2": { marks: ["하늘이 파랗지", "얼굴이 스티커"], points: ["거룩한 세계", "부엌에서"] },
+  // 그림에 그려진 금빛 선 그대로 손에서 손으로, 발에서 발로, 옆구리에서 옆구리로
+  "giotto-4": { marks: ["손과 발", "손과 발", "발, 옆구리", "발, 옆구리", "옆구리에 닿아"], points: ["손과 발", "무게와 감정을"] },
   "raphael-2": { marks: ["어머니는 아기를", "아기는 어머니를", "요한은 아기를"] },
   "arnolfini-1": { marks: ["놋쇠 샹들리에", "강아지 털", "창가의 오렌지", "벗어 놓은 나막신"], points: [null, "놋쇠 샹들리에", "강아지 털"] },
   "holbein-1": { marks: ["천구의", "지구의", "해시계", "악기.", "악기 줄이"], points: ["천구의", "지구의", "해시계", "악기."] },
