@@ -400,7 +400,12 @@
   .caption { top: 80%; font-size: 4.6vw; }
   .remote { right: 8px; max-width: calc(100% - 16px); }
   .remote[data-open] { gap: 8px 12px; padding: 12px; border-radius: 28px; }
-  .stage { font-size: 4.4cqw; }
+  .stage { font-size: min(4.4cqw, 2.75cqh); }
+  .tree .note { right: auto; left: 1.5cqw; font-size: 1.1em; white-space: nowrap; }
+  .extra[data-row] { width: max-content; }
+  .extra[data-row] > div { display: flex; gap: .4em; align-items: center; }
+  .extra[data-row] img { width: min(calc(var(--w) * 1cqw), calc(var(--h) * 1cqh * var(--ratio))); }
+  .extra[data-row] figcaption { width: max-content; max-width: 8.5em; padding-right: .7em; font-size: 1em; text-align: left; }
   .cover[data-cover=open] { justify-content: flex-start; padding: 4cqh 6cqw 0; }
   .cover[data-cover=open] p { margin-top: .5em; font-size: 1.35em; }
   .cover[data-cover=open] .brand { margin-top: .6em; font-size: 1.1em; }
@@ -438,11 +443,14 @@
   .voyage figure img { height: 11.5cqh; }
   .voyage figcaption { padding: .1em 0; font-size: .65em; }
   .train { width: 15cqw; }
-  .side { justify-content: flex-start; padding: 0 5cqw; }
+  .side { justify-content: flex-start; padding: 1cqh 5cqw 0; }
   .points { gap: .5em; margin-top: 1em !important; }
+  .pair { grid-template-rows: 64cqh auto 1fr; }
   .pair .points { flex-direction: column; gap: .4em; }
-  .board[data-many] h2 { font-size: 1.9em; }
-  .board[data-many] ol { display: grid; grid-template: none; grid-auto-flow: row; gap: .6em; }
+  .pair .points li { font-size: 1em; text-align: center; }
+  .pair .label p { display: block; margin: .2em 0 0; }
+  .board[data-many] h2 { margin-bottom: .5em; font-size: 1.8em; }
+  .board[data-many] ol { display: grid; grid-template: none; grid-auto-flow: row; gap: .5em; }
   .stop { font-size: 1.1cqh; }
   .stop b { font-size: 1.35cqh; }
   .crop { width: 4.4cqh; height: 4.4cqh; }

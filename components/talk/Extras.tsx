@@ -84,9 +84,11 @@ const Notes = () => (
 export default function Extras({ id, on, seen, phone, area }: { id: string; on: boolean[]; /** 지도마다 지금까지 말한 곳의 수 */ seen: number[]; phone: boolean; area: [number, number] }) {
   return extras[id].map((extra, i) => {
     const { src, width, height, title, credit, from, map, ring, stops = [], look = map ? "map" : "card" } = extra;
-    const [x, y, w, h] = place(extra, phone);
+    // 세로 화면에서 홀로 나오는 길쭉한 그림은 설명을 아래가 아니라 옆에 둔다
+    const row = phone && extra.at[0] === 84.5 && extra.at[1] === 50 && width / height < 0.9 && (look === "card" || look === "cut");
+    const [x, y, w, h] = row ? [50, 78.5, 48, 36] : place(extra, phone);
     return (
-      <figure key={extra.say} className="extra" data-look={look} data-from={from} data-on={on[i] || undefined} aria-hidden={!on[i]} style={{ left: `${x}%`, top: `${y}%`, "--w": w, "--h": h, "--ratio": width / height, "--i": i } as CSSProperties}>
+      <figure key={extra.say} className="extra" data-look={look} data-row={row || undefined} data-from={from} data-on={on[i] || undefined} aria-hidden={!on[i]} style={{ left: `${x}%`, top: `${y}%`, "--w": w, "--h": h, "--ratio": width / height, "--i": i } as CSSProperties}>
         {look === "guide" ? (
           <GuideCard />
         ) : look === "notes" ? (

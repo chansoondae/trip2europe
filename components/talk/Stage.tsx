@@ -177,7 +177,9 @@ function Map({ on, hot: fixed = [], cam = [50, 50, 1], note, trail = [], step = 
   const hot = trail.length ? trail.filter((_, i) => (i === 0 ? wait(0) : i <= legs || (i === trail.length - 1 && wait(1) === "now"))) : fixed;
   const dot = (id: string) => [(at[id].x / 100) * W, (at[id].y / 100) * H * 0.948];
   const lit = (stop: string) => on === "all" || on.includes(stop);
-  const [x, y, zoom] = cam;
+  const [x, y] = cam;
+  // 세로 화면에서 다가가면 양옆의 불 켜진 사조가 잘린다
+  const zoom = W < H && hot.length > 1 ? 1 : cam[2];
   const shift = (center: number) => Math.min(0, Math.max(100 - 100 * zoom, 50 - center * zoom));
   return (
     <div className="tree" data-hop={step > 6 || undefined}>
@@ -270,7 +272,7 @@ export default function Stage({ cue, line, pace, paused = false, caption }: { cu
       )}
       {"shot" in screen && (
         <div className="single">
-          <Picture key={screen.shot.art} id={id} shot={screen.shot} wait={marks} area={phone ? [W, H * 0.6] : [W * 0.69, H]} />
+          <Picture key={screen.shot.art} id={id} shot={screen.shot} wait={marks} area={phone ? [W, H * 0.57] : [W * 0.69, H]} />
           <div className="side">
             <Label key={screen.shot.art} art={arts[screen.shot.art]} />
             <Points key={id} points={screen.points} wait={points} />
@@ -281,7 +283,7 @@ export default function Stage({ cue, line, pace, paused = false, caption }: { cu
         <div className="pair">
           {screen.pair.map((shot, i) => (
             <div key={shot.art}>
-              <Picture id={id} shot={shot} side={i as 0 | 1} wait={marks} area={[W / 2, H * 0.72]} />
+              <Picture id={id} shot={shot} side={i as 0 | 1} wait={marks} area={[W / 2, H * (phone ? 0.64 : 0.72)]} />
               <Label art={arts[shot.art]} />
             </div>
           ))}
