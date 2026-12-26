@@ -193,9 +193,6 @@ export const eras: Era[] = [
       [
         { id: "david", name: "자크루이 다비드", years: "1748–1825", text: "나라를 위해 칼을 받는 세 형제. 팔과 다리가 자로 그은 듯 곧고, 배경은 텅 비었습니다. 5년 뒤 혁명이 일어났습니다.", works: [w("louvre/david-the-oath-of-the-horatii", "호라티우스 형제의 맹세", "1784", "louvre")], from: [{ from: "fragonard", how: "분홍빛 놀이는 끝, 의무와 희생을 그렸습니다", against: true }, { from: "antiquity", how: "부조처럼 늘어선 인물" }, { from: "poussin", how: "엄격한 구도의 프랑스 선배" }] },
         { id: "ingres", name: "도미니크 앵그르", years: "1780–1867", text: "등이 너무 깁니다. 아름다운 곡선을 위해 등뼈를 늘렸다는 말을 들었습니다. 그에게는 색보다 선이 먼저였습니다.", works: [w("louvre/ingres-grande-odalisque", "그랑드 오달리스크", "1814", "louvre")], from: [{ from: "david", teacher: "sure", how: "정확한 선과 고대 취향을 배웠습니다" }, { from: "raphael", how: "평생 라파엘로를 우러러보았습니다" }] },
-        [
-          { id: "goya", rank: "minor", name: "프란시스코 고야", years: "1746–1828", text: "스페인의 궁정화가. 검은 레이스 너머로 사람의 성격이 보입니다. 빠르고 과감한 붓이 다음 세기를 앞당겼습니다.", works: [w("national-gallery/goya-portrait-of-dona-isabel-de-porcel", "이사벨 데 포르셀 부인", "1805년 이전", "ng")], from: [{ from: "velazquez", how: "궁정에 걸린 벨라스케스를 판화로 옮기며 배웠습니다" }] },
-        ],
       ],
       [
         { id: "gericault", name: "테오도르 제리코", years: "1791–1824", text: "실제 난파 사건을 신화만큼 크게 그렸습니다. 쓰러진 몸에서 시작해 멀리 보이는 배를 향해 피라미드처럼 솟습니다.", works: [w("louvre/gericault-the-raft-of-the-medusa", "메두사호의 뗏목", "1818–19", "louvre")], from: [{ from: "michelangelo", how: "로마에서 본 뒤틀린 근육" }] },
@@ -226,7 +223,7 @@ export const eras: Era[] = [
         { id: "millais", name: "존 에버렛 밀레이", years: "1829–1896", text: "햄릿의 오필리아. 모델은 물을 채운 욕조에 누워 포즈를 취하다 심한 감기에 걸렸습니다. 풀 한 포기까지 야외에서 보고 그렸습니다.", works: [w("history/millais-ophelia", "오필리아", "1851–52", "britain")], group: { name: "라파엘전파", years: "1848년 런던", text: "라파엘로를 정답으로 가르치던 미술 학교에 맞서, 그 이전의 맑고 정직한 그림으로 돌아가자던 모임입니다. 밀레이, 로세티, 헌트가 시작했습니다. 젖은 흰 바탕에 칠한 보석 같은 색, 잎사귀 하나까지 그린 자연, 셰익스피어와 중세 전설, 뜻을 숨긴 꽃을 찾아보세요." }, from: [{ from: "raphael", how: "라파엘로를 정답으로 삼은 학교식 그림을 거부했습니다", against: true }, { from: "vaneyck", how: "내셔널 갤러리에 막 들어온 아르놀피니 부부의 선명함" }] },
       ],
       [
-        { id: "manet", rank: "pivot", name: "에두아르 마네", years: "1832–1883", text: "옛 거장의 구도에 지금의 파리 사람을 앉혔습니다. 여신이 아닌 여자가 관객을 똑바로 봅니다. 그림자를 지운 납작한 색도 충격이었습니다. 인상주의의 문이 여기서 열립니다.", works: [w("history/manet-luncheon-on-the-grass", "풀밭 위의 점심 식사", "1863", "orsay"), w("history/manet-bar", "폴리베르제르의 술집", "1882", "courtauld")], from: [{ from: "titian", how: "전원의 합주를 오늘의 파리로 옮겼습니다" }, { from: "velazquez", how: "‘화가 중의 화가’라고 불렀습니다", pair: [w("national-gallery/velazquez-philip-iv-in-brown-and-silver", "갈색과 은색 옷의 펠리페 4세", "1631–32년경", "ng"), w("orsay/manet-the-fifer", "피리 부는 소년", "1866", "orsay")] }, { from: "goya", how: "오르세에 있는 발코니는 고야의 구도에서 나왔습니다", pair: [null, w("orsay/manet-the-balcony", "발코니", "1868–69", "orsay")] }, { from: "courbet", how: "지금 여기를 그리라" }] },
+        { id: "manet", rank: "pivot", name: "에두아르 마네", years: "1832–1883", text: "옛 거장의 구도에 지금의 파리 사람을 앉혔습니다. 여신이 아닌 여자가 관객을 똑바로 봅니다. 그림자를 지운 납작한 색도 충격이었습니다. 인상주의의 문이 여기서 열립니다.", works: [w("history/manet-luncheon-on-the-grass", "풀밭 위의 점심 식사", "1863", "orsay"), w("history/manet-bar", "폴리베르제르의 술집", "1882", "courtauld")], from: [{ from: "titian", how: "전원의 합주를 오늘의 파리로 옮겼습니다" }, { from: "velazquez", how: "‘화가 중의 화가’라고 불렀습니다", pair: [w("national-gallery/velazquez-philip-iv-in-brown-and-silver", "갈색과 은색 옷의 펠리페 4세", "1631–32년경", "ng"), w("orsay/manet-the-fifer", "피리 부는 소년", "1866", "orsay")] }, { from: "courbet", how: "지금 여기를 그리라" }] },
       ],
     ],
   },
@@ -265,7 +262,7 @@ export const eras: Era[] = [
         { id: "seurat", name: "조르주 쇠라", years: "1859–1891", text: "강가에서 쉬는 노동자들. 스치는 순간을 계산해서 영원히 멈춰 세웠습니다. 나중에 모자 위에 작은 색점을 덧찍었습니다.", works: [w("national-gallery/seurat-bathers-at-asnieres", "아스니에르의 물놀이", "1884", "ng")], from: [{ from: "monet", how: "즉흥적인 붓질을 계산된 점으로 바꾸었습니다", against: true }, { from: "delacroix", how: "나란히 놓인 색이 서로를 밝힌다는 생각" }, { from: "piero", how: "학교에 걸린 모사화에서 본 고요하고 단단한 인물" }] },
         { id: "gauguin", name: "폴 고갱", years: "1848–1903", text: "보이는 대로가 아니라 기억하는 대로. 넓고 납작한 색면으로 타히티를 그렸습니다. 코톨드의 테 레리오아는 타히티 말로 꿈입니다. 같은 해에 그린 네버모어도 코톨드에서 찾아보세요. 낙원을 찾는 유럽인의 시선이라는 비판도 함께 받습니다.", works: [w("orsay/gauguin-tahitian-women-on-the-beach", "해변의 타히티 여인들", "1891", "orsay"), { ...w("tour/courtauld-gallery-gauguin", "테 레리오아(꿈)", "1897", "courtauld"), away: "" }], from: [{ from: "vangogh", how: "아를의 노란 집에서 함께 살며 다투었습니다" }] },
         [
-          { id: "lautrec", rank: "minor", name: "툴루즈로트레크", years: "1864–1901", text: "몽마르트르 밤의 화가. 무대 뒤에서 쉬는 여자의 등을 그렸습니다. 포스터를 예술로 만든 사람이기도 합니다.", works: [w("orsay/toulouse-lautrec-la-toilette", "화장", "1889", "orsay")], from: [{ from: "degas", how: "무대 뒤를 엿보는 구도" }] },
+          { id: "lautrec", rank: "minor", name: "툴루즈로트레크", years: "1864–1901", text: "몽마르트르 밤의 화가. 바닥에 앉은 붉은 머리 여자의 등을 그렸습니다. 포스터를 예술로 만든 사람이기도 합니다.", works: [w("orsay/toulouse-lautrec-la-toilette", "붉은 머리 여인(몸단장)", "1889", "orsay")], from: [{ from: "degas", how: "등 뒤에서 내려다보는 구도" }] },
           { id: "munch", rank: "minor", name: "에드바르 뭉크", years: "1863–1944", text: "어린 시절 누나를 잃은 기억을 평생 여섯 번 그렸습니다. 긁힌 물감 자국이 눈물처럼 흐릅니다.", works: [w("tate-modern/munch-the-sick-child", "아픈 아이", "1907", "modern")], from: [{ from: "gauguin", how: "파리에서 본 납작한 색면" }, { from: "vangogh", how: "마음속을 그대로 드러내는 붓" }] },
         ],
       ],
@@ -318,7 +315,7 @@ export const eras: Era[] = [
         { id: "magritte", name: "르네 마그리트", years: "1898–1967", text: "평범한 물건을 평범하게 그렸는데 이상합니다. 잠든 사람 아래 거울, 새, 모자, 촛불이 비석처럼 박혀 있습니다.", works: [w("tate-modern/magritte-the-reckless-sleeper", "무모한 잠꾸러기", "1928", "modern")], from: [{ from: "chirico", how: "그의 그림을 인쇄물로 보고 눈물을 흘렸다고 합니다" }, { from: "ernst", how: "엉뚱한 것끼리 붙이는 콜라주" }] },
         [
           { id: "ernst", rank: "minor", name: "막스 에른스트", years: "1891–1976", text: "곡식 저장통이 코끼리가 되었습니다. 상관없는 것들을 이어 붙여 악몽을 만들었습니다. 그는 전쟁에 나갔던 군인입니다.", works: [w("tate-modern/ernst-celebes", "셀레베스", "1921", "modern")], from: [{ from: "chirico", how: "잡지에서 보고 그림의 방향을 바꾸었습니다" }, { from: "war", how: "참호에서 돌아온 사람의 꿈" }, { from: "freud", how: "대학에서 심리학을 공부했습니다" }, { from: "bosch", how: "사람과 짐승이 뒤섞인 악몽의 조상" }] },
-          { id: "miro", rank: "minor", name: "호안 미로", years: "1893–1983", text: "손이 가는 대로 그리다 별과 눈과 새가 되었습니다. 이 자유로운 선이 바다 건너 뉴욕으로 갑니다.", works: [w("tate-modern/miro-women-and-bird-in-the-moonlight", "달빛 속의 여인과 새", "1949", "modern")], from: [{ from: "freud", how: "생각하지 않고 그리는 자동기술" }, { from: "picasso", how: "파리에 오자마자 찾아간 고향 선배" }] },
+          { id: "miro", rank: "minor", name: "호안 미로", years: "1893–1983", text: "손이 가는 대로 그리다 별과 눈과 새가 되었습니다. 이 자유로운 선이 바다 건너 뉴욕으로 갑니다.", works: [w("tate-modern/miro-women-and-bird-in-the-moonlight", "달빛 속의 여인들과 새", "1949", "modern")], from: [{ from: "freud", how: "생각하지 않고 그리는 자동기술" }, { from: "picasso", how: "파리에 오자마자 찾아간 고향 선배" }] },
         ],
       ],
     ],
@@ -337,7 +334,7 @@ export const eras: Era[] = [
       ],
       [
         { id: "pollock", name: "잭슨 폴록", years: "1912–1956", text: "캔버스를 바닥에 놓고 물감을 흘리고 뿌렸습니다. 그림은 결과이면서 몸이 지나간 기록입니다.", works: [w("tour/tate-modern-pollock", "넘버 14", "1951", "modern")], from: [{ from: "miro", how: "손이 먼저 가는 선" }, { from: "picasso", how: "넘어서야 했던 거인", pair: [null, w("tate-modern/pollock-naked-man-with-knife", "칼을 든 벌거벗은 남자", "1938–40년경", "modern")] }, { from: "war2", how: "뉴욕으로 피난 온 초현실주의자들" }] },
-        { id: "giacometti", name: "알베르토 자코메티", years: "1901–1966", text: "깎고 깎아 바늘만 남은 사람. 그런데도 서 있습니다. 초현실주의에서 돌아와 다시 사람을 보았습니다.", works: [w("tour/tate-modern-giacometti", "탱크스에 선 조각", "전후", "modern")], from: [{ from: "war2", how: "전쟁 뒤의 가느다란 인간" }] },
+        { id: "giacometti", name: "알베르토 자코메티", years: "1901–1966", text: "깎고 깎아 바늘만 남은 사람. 그런데도 서 있습니다. 초현실주의에서 돌아와 다시 사람을 보았습니다.", works: [w("tour/tate-modern-giacometti", "받침대 위의 네 인물상", "1950–65, 사진 왼쪽", "modern")], from: [{ from: "war2", how: "전쟁 뒤의 가느다란 인간" }] },
         { id: "morandi", name: "조르조 모란디", years: "1890–1964", text: "모두가 크고 격렬해질 때 볼로냐의 작은 방에서 병과 그릇을 평생 그렸습니다. 유파와는 거리를 두었습니다. 조금씩 자리를 바꾼 그릇들 사이로 조용한 빛이 고입니다.", works: [w("history/morandi-still-life", "정물", "1946", "modern")], from: [{ from: "cezanne", how: "흔한 물건을 오래 보아 단단한 형태로 세웠습니다" }, { from: "chirico", how: "젊은 시절 한때 그의 고요하고 낯선 정물을 따랐습니다" }] },
       ],
     ],

@@ -46,7 +46,6 @@ import w42 from "@/public/museum/national-gallery/botticelli-venus-and-mars.jpg"
 import w43 from "@/public/museum/national-gallery/bruegel-elder-the-adoration-of-the-kings.jpg";
 import w44 from "@/public/museum/national-gallery/claude-lorrain-the-embarkation-of-the-queen-of-sheba.jpg";
 import w45 from "@/public/museum/national-gallery/constable-the-hay-wain.jpg";
-import w46 from "@/public/museum/national-gallery/goya-portrait-of-dona-isabel-de-porcel.jpg";
 import w47 from "@/public/museum/national-gallery/holbein-the-ambassadors.jpg";
 import w48 from "@/public/museum/national-gallery/medieval-wilton-diptych.jpg";
 import w49 from "@/public/museum/national-gallery/michelangelo-manchester-madonna.jpg";
@@ -74,7 +73,6 @@ import w70 from "@/public/museum/orsay/degas-the-ballet-class.jpg";
 import w71 from "@/public/museum/orsay/degas-the-bellelli-family.jpg";
 import w72 from "@/public/museum/orsay/gauguin-tahitian-women-on-the-beach.jpg";
 import w73 from "@/public/museum/orsay/manet-berthe-morisot-with-a-bouquet-of-violets.jpg";
-import w74 from "@/public/museum/orsay/manet-the-balcony.jpg";
 import w75 from "@/public/museum/orsay/manet-the-fifer.jpg";
 import w76 from "@/public/museum/orsay/millet-the-angelus.jpg";
 import w77 from "@/public/museum/orsay/millet-the-gleaners.jpg";
@@ -155,7 +153,6 @@ import fragonard from "@/public/museum/history/faces/fragonard.jpg";
 import boucher from "@/public/museum/history/faces/boucher.jpg";
 import david from "@/public/museum/history/faces/david.jpg";
 import ingres from "@/public/museum/history/faces/ingres.jpg";
-import goya from "@/public/museum/history/faces/goya.jpg";
 import gericault from "@/public/museum/history/faces/gericault.jpg";
 import delacroix from "@/public/museum/history/faces/delacroix.jpg";
 import constable from "@/public/museum/history/faces/constable.jpg";
@@ -248,7 +245,6 @@ export const images = {
   "national-gallery/bruegel-elder-the-adoration-of-the-kings": w43,
   "national-gallery/claude-lorrain-the-embarkation-of-the-queen-of-sheba": w44,
   "national-gallery/constable-the-hay-wain": w45,
-  "national-gallery/goya-portrait-of-dona-isabel-de-porcel": w46,
   "national-gallery/holbein-the-ambassadors": w47,
   "national-gallery/medieval-wilton-diptych": w48,
   "national-gallery/michelangelo-manchester-madonna": w49,
@@ -276,7 +272,6 @@ export const images = {
   "orsay/degas-the-bellelli-family": w71,
   "orsay/gauguin-tahitian-women-on-the-beach": w72,
   "orsay/manet-berthe-morisot-with-a-bouquet-of-violets": w73,
-  "orsay/manet-the-balcony": w74,
   "orsay/manet-the-fifer": w75,
   "orsay/millet-the-angelus": w76,
   "orsay/millet-the-gleaners": w77,
@@ -361,7 +356,6 @@ export const faces: Record<string, StaticImageData> = {
   boucher,
   david,
   ingres,
-  goya,
   gericault,
   delacroix,
   constable,

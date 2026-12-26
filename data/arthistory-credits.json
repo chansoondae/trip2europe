@@ -216,13 +216,6 @@
   "by": "Jean-Auguste-Dominique Ingres"
  },
  {
-  "id": "goya",
-  "kind": "artists",
-  "page": "https://commons.wikimedia.org/wiki/File:Vicente_L%C3%B3pez_Porta%C3%B1a_-_el_pintor_Francisco_de_Goya.jpg",
-  "license": "Public domain",
-  "by": "Vicente López Portaña"
- },
- {
   "id": "gericault",
   "kind": "artists",
   "page": "https://commons.wikimedia.org/wiki/File:Horace_Vernet,_Jean-Louis-Andr%C3%A9-Th%C3%A9odore_Gericault,_probably_1822_or_1823,_1998.84,_MET.jpg",
