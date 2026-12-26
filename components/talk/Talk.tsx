@@ -310,6 +310,7 @@ export function Talk({ speech }: { speech: Speech[] }) {
             <FullButton />
             {index > 0 && <button onClick={() => show(0)} title="Home">처음부터</button>}
             {/* 강연 화면의 스타일이 돌아간 페이지와 섞이지 않게 새로 연다 */}
+            <a href="/arthistory/story">글로 읽기</a>
             <a href="/arthistory" onClick={leave}>종료</a>
           </>
         ) : (
