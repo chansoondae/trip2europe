@@ -401,20 +401,21 @@
   .remote { right: 8px; max-width: calc(100% - 16px); }
   .remote[data-open] { gap: 8px 12px; padding: 12px; border-radius: 28px; }
   .stage { font-size: 4.4cqw; }
-  .cover[data-cover=open] { justify-content: flex-start; padding: 6cqh 6cqw 0; }
+  .cover[data-cover=open] { justify-content: flex-start; padding: 4cqh 6cqw 0; }
+  .cover[data-cover=open] p { margin-top: .5em; font-size: 1.35em; }
+  .cover[data-cover=open] .brand { margin-top: .6em; font-size: 1.1em; }
   .cover[data-cover=open] h1 { font-size: 13cqw; }
   .artwall { inset: 46% 0 0; }
   .cities { background: linear-gradient(#c8102e 50%, #1f3f8f 50%); }
-  .cities > h2 { left: 50%; top: 1cqh; font-size: 20cqw; }
+  .cities > h2 { left: 50%; top: 1cqh; font-size: min(20cqw, 10cqh); }
   .cities > h2 + h2 { left: 50%; top: 51cqh; }
-  .postcard { left: calc(var(--y) * 1%); top: calc(var(--x) * 1%); width: 44cqw; }
-  .postcard:not(.ticket) { top: calc(var(--x) * .75% + 13%); }
-  .postcard:not(.ticket):nth-of-type(n + 4) { top: calc(var(--x) * .75% + 24%); }
-  .postcard[data-tall] { width: 28cqw; }
-  .ticket { width: 62cqw; }
+  .postcard { left: calc(var(--px) * 1%); top: calc(var(--py) * 1%); width: min(50cqw, 31cqh); }
+  .postcard[data-tall] { width: min(32cqw, 20cqh); }
+  .ticket { width: 50cqw; }
+  .ticket figcaption { font-size: .9em; }
   .why b { font-size: 48cqw; }
   .why b + b { font-size: 21cqw; }
-  .plan { inset: 5cqh auto auto 5cqw; width: 90cqw; margin: 0; padding: 1em; font-size: .85em; }
+  .plan { inset: 4cqh auto auto 5cqw; width: 90cqw; margin: 0; padding: 1em; font-size: min(3.74cqw, 2.2cqh); }
   .stage .faces { inset: 64% 0 0; }
   .faces .crop { width: 34cqw; height: 34cqw; }
   .faces b { font-size: 9cqw; }

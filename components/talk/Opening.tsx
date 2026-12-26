@@ -70,23 +70,24 @@ export function ArtWall({ bitten, area: [W, H] }: { /** 지금까지 베어 문 
 
 /* ── 둘째 화면: 엽서 → 미술관 입장권 → 왜? → (계보도) → 일정표와 "미쳤다!" → 갸웃 ── */
 
-/** 다 아는 런던과 파리. x, y는 가로 화면에서 가운데가 놓일 곳이고, 세로 화면에서는 둘을 바꾸어 위아래로 나눈다 */
-const cards = [
-  { src: "london-big-ben", x: 11, y: 62, turn: -8, tall: true },
-  { src: "london-eye-red-bus", x: 33, y: 47, turn: 5 },
-  { src: "london-tower-bridge", x: 32, y: 80, turn: -4 },
-  { src: "paris-eiffel-night", x: 64, y: 48, turn: -6 },
-  { src: "paris-arc-de-triomphe", x: 86, y: 58, turn: 6 },
-  { src: "paris-notre-dame-seine", x: 66, y: 81, turn: 4 },
+type Card = { src: string; x: number; y: number; turn: number; phone: Size; tall?: true };
+/** 다 아는 런던과 파리. x, y는 가로 화면, phone은 세로 화면(위 런던, 아래 파리)에서 가운데가 놓일 곳 */
+const cards: Card[] = [
+  { src: "london-big-ben", x: 11, y: 62, turn: -8, phone: [20, 31], tall: true },
+  { src: "london-eye-red-bus", x: 33, y: 47, turn: 5, phone: [63, 24] },
+  { src: "london-tower-bridge", x: 32, y: 80, turn: -4, phone: [68, 39] },
+  { src: "paris-eiffel-night", x: 64, y: 48, turn: -6, phone: [28, 73] },
+  { src: "paris-arc-de-triomphe", x: 86, y: 58, turn: 6, phone: [72, 75] },
+  { src: "paris-notre-dame-seine", x: 66, y: 81, turn: 4, phone: [49, 88] },
 ];
 /** 그 위로 쏟아지는 미술관. 날짜는 투어 일정을 따른다 */
-const tickets: { src: string; at: Museum; x: number; y: number; turn: number }[] = [
-  { src: "national-gallery-london-facade", at: "ng", x: 18, y: 28, turn: 4 },
-  { src: "louvre-pyramid-courtyard", at: "louvre", x: 81, y: 28, turn: -4 },
-  { src: "tate-modern-turbine-hall", at: "modern", x: 20, y: 73, turn: -5 },
-  { src: "orsay-clock", at: "orsay", x: 80, y: 74, turn: 5 },
-  { src: "wallace-collection-great-gallery", at: "wallace", x: 43, y: 48, turn: -2 },
-  { src: "orangerie-oval-room", at: "orangerie", x: 60, y: 56, turn: 3 },
+const tickets: (Card & { at: Museum })[] = [
+  { src: "national-gallery-london-facade", at: "ng", x: 18, y: 28, turn: 4, phone: [27, 15] },
+  { src: "louvre-pyramid-courtyard", at: "louvre", x: 81, y: 28, turn: -4, phone: [73, 52] },
+  { src: "tate-modern-turbine-hall", at: "modern", x: 20, y: 73, turn: -5, phone: [73, 20] },
+  { src: "orsay-clock", at: "orsay", x: 80, y: 74, turn: 5, phone: [27, 73] },
+  { src: "wallace-collection-great-gallery", at: "wallace", x: 43, y: 48, turn: -2, phone: [27, 43] },
+  { src: "orangerie-oval-room", at: "orangerie", x: 60, y: 56, turn: 3, phone: [73, 84] },
 ];
 const photo = (name: string) => `/photos/londonparis-tour/${name}.jpg`;
 
@@ -127,13 +128,13 @@ export default function Opening({ step }: { step: number }) {
       <div className="scene cities" data-on={on(0, 6)}>
         <h2>런던</h2>
         <h2>파리</h2>
-        {cards.map(({ src, x, y, turn, tall }, i) => (
-          <figure key={src} className="postcard" data-tall={tall} data-on={on(i < 3 ? 1 : 2)} style={vars({ "--x": x, "--y": y, "--turn": `${turn}deg`, "--i": i % 3 })}>
+        {cards.map(({ src, x, y, turn, phone, tall }, i) => (
+          <figure key={src} className="postcard" data-tall={tall} data-on={on(i < 3 ? 1 : 2)} style={vars({ "--x": x, "--y": y, "--px": phone[0], "--py": phone[1], "--turn": `${turn}deg`, "--i": i % 3 })}>
             <Image src={photo(src)} alt="" width={966} height={tall ? 1447 : 645} sizes="30vw" loading="eager" />
           </figure>
         ))}
-        {tickets.map(({ src, at, x, y, turn }, i) => (
-          <figure key={src} className="postcard ticket" data-on={on(3)} style={vars({ "--x": x, "--y": y, "--turn": `${turn}deg`, "--i": i })}>
+        {tickets.map(({ src, at, x, y, turn, phone }, i) => (
+          <figure key={src} className="postcard ticket" data-on={on(3)} style={vars({ "--x": x, "--y": y, "--px": phone[0], "--py": phone[1], "--turn": `${turn}deg`, "--i": i })}>
             <Image src={photo(src)} alt="" width={966} height={645} sizes="40vw" loading="eager" />
             <figcaption>
               <b>{museums[at].day}일차</b> {museums[at].name}
