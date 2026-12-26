@@ -4,11 +4,11 @@ import type { Speech, Take } from "@/lib/talk";
 
 export const ids = Object.keys(screens);
 /** line은 지금 읽는 문장(자막 한 장)의 순서 */
-export type State = { now: number; line: number; caption: boolean; voice: boolean; speed: number; /** 자막과 소리를 잠시 멈췄다 */ paused: boolean; /** 이 창을 연 뒤 새로 녹음하거나 지운 것 */ takes: Record<string, Take | null> };
-const first: State = { now: 0, line: 0, caption: false, voice: false, speed: 1, paused: false, takes: {} };
-/** 자막과 소리는 켜진 채로 시작한다. 바꾸면 이 브라우저에 저장해 다음에도 그대로 쓴다 */
-type Settings = Pick<State, "caption" | "voice" | "speed">;
-const usual: Settings = { caption: true, voice: true, speed: 1 };
+export type State = { now: number; line: number; caption: boolean; voice: boolean; /** 배경 음악 */ music: boolean; speed: number; /** 자막과 소리를 잠시 멈췄다 */ paused: boolean; /** 이 창을 연 뒤 새로 녹음하거나 지운 것 */ takes: Record<string, Take | null> };
+const first: State = { now: 0, line: 0, caption: false, voice: false, music: false, speed: 1, paused: false, takes: {} };
+/** 자막과 소리, 음악은 켜진 채로 시작한다. 바꾸면 이 브라우저에 저장해 다음에도 그대로 쓴다 */
+type Settings = Pick<State, "caption" | "voice" | "music" | "speed">;
+const usual: Settings = { caption: true, voice: true, music: true, speed: 1 };
 const saved = (): Settings => ({ ...usual, ...JSON.parse(localStorage.getItem("talk-settings") ?? "{}") });
 /** 보던 곳은 48시간 동안 이 브라우저에 남긴다. 마지막 화면까지 봤으면 처음부터 */
 const KEEP = 48 * 60 * 60 * 1000;
@@ -42,6 +42,7 @@ export const toggleCaption = () => set({ caption: !state.caption });
 /** 멈추거나 이어 간다. 자막도 소리도 꺼져 있으면 멈출 것이 없다 */
 export const togglePause = () => change({ paused: !state.paused });
 export const toggleVoice = () => set({ voice: !state.voice });
+export const toggleMusic = () => set({ music: !state.music });
 
 /** 발표 화면과 발표자 화면은 같은 브라우저 안에서 서로 상태를 알린다. 새로 열면 보던 곳에서 시작한다 */
 function subscribe(run: () => void) {

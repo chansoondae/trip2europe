@@ -3,6 +3,7 @@
  * 좌표는 모두 그림의 왼쪽 위를 0, 오른쪽 아래를 100으로 본 퍼센트다.
  */
 import type { Museum } from "@/data/arthistory";
+import type lengths from "@/data/talk-music.json";
 
 type Point = [x: number, y: number];
 export type Mark =
@@ -164,6 +165,36 @@ export const screens: Record<string, Screen> = {
   "end-2": { wall: "florence", title: "세 가지 질문", checked: true, board: ["빛은 금박에서, 조명에서, 햇빛에서, ==색 자체==에서", "사람은 무게를 얻고, 조각나고, ==물보라==만 남기고", "누구에게 배우고 맞섰는지, 이제 ==선을 따라가면== 보인다"] },
   "end-3": { wall: "flanders", title: "런던·파리, 두 도시 여덟 개 미술관", checked: true, board: ["# 런던", "내셔널 갤러리", "테이트 브리튼", "코톨드 갤러리", "테이트 모던", "월리스 컬렉션", "# 파리", "루브르 박물관", "오르세미술관", "오랑주리미술관"] },
   "end-4": { wall: "contemporary", cover: "end" },
+};
+
+/** 배경 음악. 적힌 화면에서 곡이 바뀌고 다음에 적힌 화면까지 이어진다. 곡은 scripts/talk-music.mjs에서 만든다 */
+export type Tune = keyof typeof lengths;
+export const music: Record<string, Tune | undefined> = {
+  "open-1": "open",
+  "giotto-1": "giotto",
+  "piero-1": "florence",
+  "mona-1": "mona",
+  "raphael-1": "florence",
+  "north-1": "flanders",
+  "holbein-1": "skull",
+  "titian-1": "venice",
+  "baroque-1": "baroque",
+  "rembrandt-1": "rembrandt",
+  "swing-1": "rococo",
+  "horatii-1": "horatii",
+  "liberty-1": "liberty",
+  "angelus-1": "angelus",
+  "photo-1": "paris",
+  "impression-1": "water",
+  "sun-1": "sun",
+  "modern-1": "modern",
+  "weeping-1": "weeping",
+  "kandinsky-1": "kandinsky",
+  "duchamp-1": "duchamp",
+  "rothko-1": "rothko",
+  "warhol-1": "warhol",
+  "hockney-1": "hockney",
+  "end-1": "end",
 };
 
 /**

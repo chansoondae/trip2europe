@@ -3,8 +3,9 @@
 import { useEffect, useRef, useState, useSyncExternalStore, type MouseEvent } from "react";
 import Recorder from "@/components/talk/Recorder";
 import { useListen } from "@/components/talk/listen";
+import { useMusic } from "@/components/talk/music";
 import Stage from "@/components/talk/Stage";
-import { change, cutsOf, ids, now, paceOf, set, show, takeOf, toggleCaption, togglePause, toggleVoice, useTalk, type State } from "@/components/talk/store";
+import { change, cutsOf, ids, now, paceOf, set, show, takeOf, toggleCaption, toggleMusic, togglePause, toggleVoice, useTalk, type State } from "@/components/talk/store";
 import { arts, extras, screens } from "@/data/talk";
 import type { Speech } from "@/lib/talk";
 
@@ -67,6 +68,7 @@ function useKeys(speech: Speech[]) {
       } else if (event.key === "Home") show(0);
       else if (event.code === "KeyC") toggleCaption();
       else if (event.code === "KeyS") toggleVoice();
+      else if (event.code === "KeyM") toggleMusic();
       else if (event.code === "KeyN") return void openNotes();
       else if (event.code === "KeyF") return void fullScreen();
       else return;
@@ -215,12 +217,13 @@ function Deck({ index, stopped, onPlay, onNext }: { index: number; stopped: bool
   );
 }
 
-/** 자막, 소리, 빠르기. 두 화면이 같은 것을 쓴다 */
-function Switches({ caption, voice, speed }: State) {
+/** 자막, 소리, 음악, 빠르기. 두 화면이 같은 것을 쓴다 */
+function Switches({ caption, voice, music, speed }: State) {
   return (
     <>
       <button onClick={toggleCaption} aria-pressed={caption} title="C">자막 {caption ? "끄기" : "켜기"}</button>
       <button onClick={toggleVoice} aria-pressed={voice} title="S">소리 {voice ? "끄기" : "켜기"}</button>
+      <button onClick={toggleMusic} aria-pressed={music} title="M">음악 {music ? "끄기" : "켜기"}</button>
       <span className="speeds" role="group" aria-label="말하는 빠르기">
         {speeds.map((value) => (
           <button key={value} onClick={() => set({ speed: value })} aria-pressed={speed === value}>{value.toFixed(1)}배</button>
@@ -233,7 +236,7 @@ function Switches({ caption, voice, speed }: State) {
 /** 관객이 보는 화면 */
 export function Talk({ speech }: { speech: Speech[] }) {
   const talk = useTalk(speech);
-  const { now: index, caption, line, voice, speed, paused } = talk;
+  const { now: index, caption, line, voice, music, speed, paused } = talk;
   const captions = speech[index].captions;
   const [awake, setAwake] = useState(false);
   const timer = useRef<number>(undefined);
@@ -284,6 +287,7 @@ export function Talk({ speech }: { speech: Speech[] }) {
   const runs = caption || voice;
   const stopped = waiting || (paused && runs);
   const play = waiting ? start : togglePause;
+  useMusic(index, music && !stopped, voice);
   useListen(speech, index, runs && !stopped, speed);
   const wake = () => {
     setAwake(true);
@@ -378,7 +382,8 @@ export function Notes({ speech }: { speech: Speech[] }) {
           <button
             onClick={() => {
               setRecording(!recording);
-              change({ voice: false });
+              // 옆 창의 음악이 마이크에 들어가지 않게 함께 끈다
+              change({ voice: false, music: false });
             }}
             aria-pressed={recording}
           >
